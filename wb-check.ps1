@@ -38,6 +38,10 @@ $StateFile = Join-Path $Lab "wb-check-state.json"
 # Gate suites. `core` always runs; `full` are the slow packaging/lifecycle ones
 # that build archives and are not needed to answer "is it green right now".
 $coreSuites = @(
+  # The workbench audits ITSELF here. This suite was missing until 2026-10-11,
+  # which is why wb-audit.ps1 could sit at 7 FAIL in the global config without
+  # anyone noticing: it existed, it worked, nothing ran it.
+  @{ name = "wb-audit"; path = (Join-Path $Global_ "scripts\wb-audit.ps1"); why = "the global workbench audits itself: frontmatter, dangling refs, tripwires" },
   @{ name = "verify";              path = "verify.ps1";                                  why = "floor bloat guard, agent anchors, headings, canary manifest" },
   @{ name = "truthfulness";        path = "truthfulness-hardening\verify-truthfulness.ps1"; why = "87 claim-ladder / autonomy / dangling-reference checks" },
   @{ name = "outcome";             path = "outcome-engineering\verify-outcome.ps1";       why = "overlay checks, headroom, autonomy counterweight" },
@@ -74,9 +78,18 @@ if (Test-Path $floorPath) {
 Write-Output ("suites     : " + $suites.Count + $(if ($args -contains "-Full") { " (core + full)" } else { " (core only; -Full adds packaging suites)" }))
 Write-Output ""
 
+# A suite path may be lab-relative or absolute. The workbench's own audit lives
+# in the global config, outside the lab tree, so Join-Path alone cannot reach it
+# -- and a gate that cannot see the global workbench is how 7 unnoticed FAILs
+# accumulated there.
+function Resolve-SuitePath($s) {
+    if ([System.IO.Path]::IsPathRooted($s.path)) { return $s.path }
+    return (Join-Path $Lab $s.path)
+}
+
 # ---------------------------------------------------------------- preflight
 $missing = @()
-foreach ($s in $suites) { if (-not (Test-Path (Join-Path $Lab $s.path))) { $missing += $s.name } }
+foreach ($s in $suites) { if (-not (Test-Path (Resolve-SuitePath $s))) { $missing += $s.name } }
 if ($missing.Count -gt 0) {
   Write-Output "ABORTED - these suites are named but absent, so 'green' would be a lie:"
   $missing | ForEach-Object { Write-Output ("  - " + $_) }
@@ -116,7 +129,7 @@ for ($bStart = 0; $bStart -lt $suites.Count; $bStart += $cap) {
 
   $live = @()
   foreach ($s in $batch) {
-    $full = Join-Path $Lab $s.path
+    $full = Resolve-SuitePath $s
     # Which suites read the floor? Ask the script, do not maintain a list by hand.
     $readsFloor = (Select-String -LiteralPath $full -Pattern 'AGENTS\.md' -Quiet)
     $stale = $false
@@ -132,8 +145,16 @@ for ($bStart = 0; $bStart -lt $suites.Count; $bStart += $cap) {
     # Deliberately the same switches the sequential runner used (profile loaded,
     # no -NoProfile): changing that changes what a suite sees, not just how fast
     # it runs, and would make this comparison meaningless.
+    #
+    # $full is quoted because it may contain a space. The lab path
+    # (C:\laragon\...) has none, so this only bit when a suite pointed outside
+    # the lab -- at the global workbench, whose path contains "DELLLATITUDE
+    # 5300". Start-Process does not quote -ArgumentList entries for you: the
+    # unquoted form became `-File C:\Users\DELLLATITUDE`, powershell exited
+    # non-zero with "does not have a .ps1 extension", and the suite reported
+    # UNKNOWN. Quoting makes an absolute, space-containing path work.
     $p = Start-Process -FilePath "powershell" `
-         -ArgumentList @('-ExecutionPolicy','Bypass','-File',$full) `
+         -ArgumentList @('-ExecutionPolicy','Bypass','-File',"`"$full`"") `
          -RedirectStandardOutput $so -RedirectStandardError $se `
          -NoNewWindow -PassThru
     # Touch .Handle before waiting. PowerShell 5.1 leaves ExitCode null on a
