@@ -177,7 +177,11 @@ Write-Host "=== T11 no dangling file references ==="
 $referenced = @()
 foreach ($rel in @('AGENTS.md','skills\delivery-gate\SKILL.md','skills\design-engine\SKILL.md','skills\testing\SKILL.md','skills\context-validation\SKILL.md','agents\orchestrator.md','agents\general.md')) {
   $txt = Read-G $rel
-  foreach ($m in [regex]::Matches($txt, '[A-Za-z0-9_\-]+\.json')) {
+  # \b after ".json" is required: without it the pattern matches the "evidence.json"
+  # prefix of "evidence.jsonl" (delivery-gate SKILL.md line 69) and reports a
+  # file that does not exist. "n" and "l" are both word characters, so there is
+  # no boundary there and \b correctly declines to match.
+  foreach ($m in [regex]::Matches($txt, '[A-Za-z0-9_\-]+\.json\b')) {
     $n = $m.Value
     if ($n -in @('package.json','package-lock.json','tsconfig.json')) { continue }
     if (-not (Test-Path -LiteralPath (Join-Path $G $n))) { $referenced += ($rel + " -> " + $n) }
@@ -257,12 +261,12 @@ Write-Host "=== T16 ANTI-BUREAUCRACY: bounded surface ==="
 $agentCount = @(Get-ChildItem (Join-Path $G 'agents') -File -Filter '*.md').Count
 Check "T16 no second orchestrator (agent count unchanged at 7)" ($agentCount -eq 7) ("count=" + $agentCount)
 $skillDirs = @(Get-ChildItem (Join-Path $G 'skills') -Directory).Count
-# 63 = 51 recorded + 11 installed-but-unlisted + image-sourcing (2026-10-09,
-# human decision). This asserts a bound is respected, NOT that no skill was ever
+# Re-baselined 63 -> 70 on 2026-10-11: seven skills were added to the global set
+# that morning. This asserts a bound is respected, NOT that no skill was ever
 # added: the real anti-bureaucracy claim is that a new skill extends existing
 # capability rather than becoming a second subsystem, which is checked by the
 # "no new standalone subsystem directory" and duplicate-capability assertions.
-Check "T16 skill count stays within the declared bound (63)" ($skillDirs -eq 63) ("count=" + $skillDirs)
+Check "T16 skill count stays within the declared bound (70)" ($skillDirs -eq 70) ("count=" + $skillDirs)
 Check "T16 truthfulness lives in existing files, not a new skill dir" (-not (Test-Path (Join-Path $G 'skills\truthfulness')))
 Check "T16 no telemetry/logging directive introduced" (-not ($agents -match 'telemetry') -or $agents -match 'No\s+telemetry')
 

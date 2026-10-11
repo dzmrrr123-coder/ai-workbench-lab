@@ -19,15 +19,15 @@ PASS R5 orchestrator carries the voice section
 PASS R5 anti-slop is a filter with a mandatory replacement
 PASS R6 no permission config, secrets, locks, harness or evidence shipped
 PASS R7 runtime blocks without its core folder
-PRE-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261007141113\doctrine] len=66 exists=True
+PRE-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261012005337\doctrine] len=66 exists=True
 PRE-INSTALL Doc children=agents,skills,AGENTS.md,capability-graph.json,RELEASE-NOTES.md,verification-map.json,version.txt
-POST-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261007141113\doctrine] len=66
+POST-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261012005337\doctrine] len=66
 PASS R8 install from the package
-R8 workroot=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261007141116
-R8 source  =C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261007141113\doctrine
+R8 workroot=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261012005341
+R8 source  =C:\Users\DELLLA~1\AppData\Local\Temp\rel15-20261012005337\doctrine
 R8 source file count=28
 R8 source has doctrine subdir=False
-R8 target=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261007141116\wb
+R8 target=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261012005341\wb
 R8 target exists=True
 R8 target file count=30
 PASS R8 diagnose HEALTHY

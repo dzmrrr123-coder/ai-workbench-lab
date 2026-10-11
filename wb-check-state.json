@@ -1,21 +1,21 @@
 ﻿{
-    "ranAt":  "2026-10-07T14:13:21.6105715+07:00",
-    "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
+    "ranAt":  "2026-10-12T00:54:46.6213677+07:00",
+    "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
     "suites":  [
                    {
                        "name":  "verify",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  52876,
-                       "summary":  "RESULT: 602 passed, 0 failed",
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  56514,
+                       "summary":  "RESULT: 659 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  true
                    },
                    {
                        "name":  "truthfulness",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  6393,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  4095,
                        "summary":  "TOTAL: 87 PASSED: 87 FAILED: 0 WARN: 0",
                        "exit":  0,
                        "readsFloor":  true
@@ -23,8 +23,8 @@
                    {
                        "name":  "outcome",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  3651,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  2170,
                        "summary":  "RESULT: 77 passed, 0 failed, 4 resolved, 0 pending",
                        "exit":  0,
                        "readsFloor":  true
@@ -32,8 +32,8 @@
                    {
                        "name":  "reality",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  41495,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  50789,
                        "summary":  "RESULT: 32 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  false
@@ -41,8 +41,8 @@
                    {
                        "name":  "design-v3",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2222,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3733,
                        "summary":  "TOTAL: 50 PASSED: 50 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  true
@@ -50,8 +50,8 @@
                    {
                        "name":  "decision-ui",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2236,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3368,
                        "summary":  "TOTAL: 19 PASSED: 19 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  false
@@ -59,8 +59,8 @@
                    {
                        "name":  "design-direction",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2175,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  4086,
                        "summary":  "RESULT: 18 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -68,8 +68,8 @@
                    {
                        "name":  "design-commitment",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2163,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3806,
                        "summary":  "RESULT: 26 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -77,8 +77,8 @@
                    {
                        "name":  "track-belajar",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  31852,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  38581,
                        "summary":  "RESULT: 21 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -86,17 +86,17 @@
                    {
                        "name":  "skills-spec",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2943,
-                       "summary":  "TOTAL: 12 PASSED: 12 FAILED: 0",
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3304,
+                       "summary":  "TOTAL: 12 PASSED: 12 FAILED: 0 :: 1 recommendation(s) not met (non-blocking)",
                        "exit":  0,
                        "readsFloor":  false
                    },
                    {
                        "name":  "evidence-ledger",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2956,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3064,
                        "summary":  "RESULT: 16 passed, 0 blocked, 1 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -104,8 +104,8 @@
                    {
                        "name":  "problem-brief",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  2897,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  3041,
                        "summary":  "RESULT: 20 passed, 0 blocked, 1 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -113,8 +113,8 @@
                    {
                        "name":  "solution-mvp",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  3142,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  2230,
                        "summary":  "RESULT: 21 passed, 0 blocked, 0 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -122,8 +122,8 @@
                    {
                        "name":  "anti-fabrication",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  9281,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  8890,
                        "summary":  "RESULT: 3 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  false
@@ -131,8 +131,8 @@
                    {
                        "name":  "lifecycle-drills",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  32483,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  31151,
                        "summary":  "TOTAL: 14 PASSED: 14 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  false
@@ -140,12 +140,12 @@
                    {
                        "name":  "release-v15",
                        "status":  "PASS",
-                       "floorSha":  "86270B6C632315BFD5D5F7B1E05604FFBD5431F129C1C4233E2F3B83A75D941C",
-                       "durationMs":  128629,
+                       "floorSha":  "D7E3124F295840B9801140626768A0594B692D93E03F8083243BED7868CE6BDE",
+                       "durationMs":  70812,
                        "summary":  "TOTAL: 64 PASSED: 64 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  true
                    }
                ],
-    "alwaysLoadedBytes":  70758
+    "alwaysLoadedBytes":  75406
 }

@@ -10,3 +10,4 @@ PASS required field 'description' present and non-empty
 PASS description is at most 1024 characters
 PASS description contains no XML tags
 PASS skill names are unique
+WARN SKILL.md over the 500-line recommendation :: visual-regression-testing=539 lines; move detail into references/
