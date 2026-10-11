@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A — generic defaults</title>
+<style>
+  /* VARIANT A: what the workbench's rules produced BEFORE grounding.
+     Every value here is defensible individually and wrong as a system:
+     a display face with no opinion, letter-spacing 0 at every size, a type
+     scale generated mechanically from one ratio, durations nobody scaled,
+     spacing values invented per component, and one measure for every kind
+     of content. */
+  :root{
+    --s1:4px; --s2:8px; --s3:13px; --s4:0.85rem; --s5:17px; --s6:24px;
+    --d1:120ms; --d2:220ms; --d3:420ms;
+    --ink:#374151; --ink-2:#6b7280; --line:#e5e7eb; --accent:#6366f1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  .wrap{max-width:896px;margin:0 auto;padding:48px 24px}
+  h1{font-size:2.25rem;font-weight:700;letter-spacing:0;margin:0 0 16px}
+  h2{font-size:1.25rem;font-weight:600;letter-spacing:0;margin:40px 0 12px}
+  p{font-size:1rem;line-height:1.6;letter-spacing:0;color:var(--ink-2);margin:0 0 var(--s3)}
+  .hero{
+    background:linear-gradient(135deg,#6366f1,#3b82f6);color:#fff;
+    padding:64px 32px;border-radius:12px;text-align:center;margin-bottom:40px;
+  }
+  .hero h1{color:#fff;margin-bottom:12px}
+  .hero p{color:#e0e7ff}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:12px 24px;border-radius:8px;font-weight:600;font-size:0.9rem;
+    border:0;cursor:pointer;transition:background var(--d1),transform var(--d2);
+  }
+  .btn:hover{background:#4f46e5;transform:translateY(-2px)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:20px;box-shadow:0 4px 6px rgba(0,0,0,.05);
+  }
+  .card h3{font-size:1rem;font-weight:600;margin:0 0 8px;letter-spacing:0}
+  .card p{font-size:0.875rem;line-height:1.5;margin:0}
+  .stat{display:flex;gap:var(--s5);margin-top:32px}
+  .stat div{flex:1;background:#f9fafb;border-radius:8px;padding:16px;border:1px solid var(--line)}
+  .stat b{display:block;font-size:1.5rem;font-weight:700}
+  .stat span{font-size:0.75rem;color:var(--ink-2);letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Ship faster with confidence</h1>
+    <p>The modern platform for teams who care about quality.</p>
+    <button class="btn">Get started</button>
+  </div>
+
+  <h2>Why teams choose us</h2>
+  <div class="cards">
+    <div class="card"><h3>Fast</h3><p>Optimised for performance from the first request.</p></div>
+    <div class="card"><h3>Reliable</h3><p>Built on proven infrastructure you can trust.</p></div>
+    <div class="card"><h3>Simple</h3><p>An API that stays out of your way.</p></div>
+  </div>
+
+  <h2>Numbers</h2>
+  <div class="stat">
+    <div><b>99.9%</b><span>UPTIME</span></div>
+    <div><b>12ms</b><span>P50 LATENCY</span></div>
+    <div><b>4.2B</b><span>REQUESTS / DAY</span></div>
+  </div>
+
+  <h2>Ready to start?</h2>
+  <p>Join thousands of teams already building on the platform. Create an
+  account and ship your first project in minutes.</p>
+  <button class="btn">Create account</button>
+</div>
+</body>
+</html>

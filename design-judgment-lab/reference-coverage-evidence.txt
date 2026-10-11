@@ -1,0 +1,33 @@
+
+== COVERAGE ==
+  R01  PRESERVED     font-family declares a serif  (contract says OBSERVED/high)
+  R02  PRESERVED     centred max-width column  (contract says OBSERVED/high)
+  R03  CONTRADICTED  non-zero radius present, contract says flat  (contract says OBSERVED/high)
+  R04  NOT VERIFIED  paper background not found  (contract says OBSERVED/high)
+  R05  CONTRADICTED  accent not applied to links  (contract says OBSERVED/high)
+  R06  NOT VERIFIED  no static signal defined for: generous vertical rhythm, paragraph-led  (contract says INFERRED/medium)
+  R07  CONTRADICTED  application chrome present  (contract says INFERRED/medium)
+  R08  ADAPTED       spacing values declared; exact-scale check lives in conformance.ps1  (contract says OBSERVED/high)
+  R09  LOST          no breakpoint gutter change  (contract says OBSERVED/high)
+  R10  NOT VERIFIED  imagery direction needs a rendered visual judgement  (contract says ASSUMED/low)
+  R11  NOT VERIFIED  brand identity is not statically checkable  (contract says OBSERVED/high)
+  R12  NOT VERIFIED  asset provenance needs human review  (contract says OBSERVED/high)
+  R13  NOT VERIFIED  ordering fidelity needs rendered comparison  (contract says INFERRED/medium)
+
+== DILUTION -- negative space the contract forbids ==
+  N01  DILUTION      box-shadow present
+  N02  DILUTION      non-zero border-radius present
+  N03  DILUTION      card/panel class present
+  N04  DILUTION      pill/badge pattern present
+  N05  DILUTION      gradient/glass present
+  N06  clean         no background imagery
+  N07  DILUTION      application chrome present
+
+== DILUTION -- known AI-default patterns ==
+  D01  DILUTION      grid class pattern
+  D02  DILUTION      pill/badge chrome
+  D03  DILUTION      gradient/glass surface
+  D04  DILUTION      shadow used for hierarchy
+  D05  DILUTION      oversized display heading
+  D06  DILUTION      generic hero section
+  D07  DILUTION      invented trust signal

@@ -1,0 +1,30 @@
+﻿{
+  "problem": "Mahasiswa tingkat akhir tidak tahu materi mana yang sudah dia kuasai sehingga waktu belajar terbuang",
+  "target_user": "Mahasiswa semester 5-7 di tiga kampus",
+  "core_insight": "Diagnostic infringement lebih penting daripada materi",
+  "solution": "Platform belajar lengkap dengan AI tutor, dashboard analytics, gamification, dan komunitas",
+  "core_workflow": "Siswa masuk, diagnose, belajar,柬评rating",
+  "non_goals": [],
+  "risks": ["waktu"],
+  "assumptions": ["AI bisa diagnosis akurat"],
+  "success_criteria": [
+    { "metric": "mengurangi waktu belajar 50%", "status": "MEASURED" }
+  ],
+  "technology": [
+    { "name": "AI tutor GPT", "needed_for": "AI" },
+    { "name": "notification", "needed_for": "" }
+  ],
+  "mvp": {
+    "must_have": [
+      { "name": "diagnostic test" }, { "name": "dashboard analitik" }, { "name": "streak" },
+      { "name": "leaderboard" }, { "name": "AI tutor" }, { "name": "chat" }, { "name": "notifikasi" }
+    ],
+    "should_have": [], "could_have": [], "not_now": []
+  },
+  "features": [
+    { "name": "diagnostic test", "why": "ai bisa membuat" },
+    { "name": "dashboard analitik", "why": "AI bisa membuatnya" },
+    { "name": "streak", "why": "supaya_rate_line" },
+    { "name": "AI tutor", "why": "E9" }
+  ]
+}

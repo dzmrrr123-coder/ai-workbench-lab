@@ -1,0 +1,16 @@
+{
+  "name": "vue-template",
+  "description": "Vue 3 + Vite + TypeScript + Tailwind CSS + Pinia + Vue Router",
+  "version": "1.0.0",
+  "stack": ["vue", "vite", "typescript", "tailwind", "pinia", "vue-router"],
+  "features": ["Composition API", "TypeScript strict mode", "Tailwind CSS v3", "Pinia state management", "Vue Router", "Vitest + Vue Test Utils", "ESLint + Prettier", "GitHub Actions CI"],
+  "requirements": ["Node.js 20+", "npm 10+"],
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "lint": "eslint . --ext .vue,.ts,.tsx",
+    "format": "prettier --write ."
+  }
+}

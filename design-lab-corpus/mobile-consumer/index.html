@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tidepool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <h1>Tidepool</h1>
+    <p class="lede">Record a reading. The scale shows whether the tide is climbing.</p>
+
+    <ul class="readings" id="readings">
+      <li><span class="time">06:12</span> <span class="height">1.4 m</span> <span class="status-pill">Climbing</span></li>
+      <li><span class="time">06:48</span> <span class="height">1.7 m</span> <span class="status-pill">Climbing</span></li>
+      <li><span class="time">07:21</span> <span class="height">1.9 m</span> <span class="status-pill">Slack</span></li>
+    </ul>
+
+    <p class="empty" id="empty" hidden>No readings yet. Add the first one below.</p>
+
+    <button type="button" class="primary-action" id="add">Add reading</button>
+  </main>
+</body>
+</html>

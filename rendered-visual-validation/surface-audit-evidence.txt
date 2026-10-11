@@ -1,0 +1,52 @@
+PASS audit: tokens resolved from the real stylesheet
+PASS A11Y body text ink/paper >= 4.5 (AA normal)
+PASS A11Y muted text >= 4.5 (AA normal)
+PASS A11Y primary button label >= 4.5 (AA normal)
+PASS A11Y control boundary >= 3:1 (WCAG 1.4.11)
+PASS A11Y decorative hairline is NOT relied on (may be < 3:1 by design)
+PASS A11Y error text >= 4.5
+PASS FOCUS focus-visible present on every interactive control
+PASS FOCUS focus-visible rule count >= 4
+PASS FOCUS outline uses 2px solid, never none
+PASS STATE css defines a hover state
+PASS STATE css defines a focus-visible state
+PASS STATE css defines a disabled state
+PASS STATE css defines a aria-invalid state
+PASS STATE pressed state expressed via aria-pressed on the toggle
+PASS STATE aria-pressed actually flips in the script
+PASS STATE loading/pending state exists
+PASS STATE success path exists
+PASS STATE error path exists
+PASS STATE empty/absent message exists (noscript + note)
+PASS RESP no fixed pixel width on the form column
+PASS RESP primary action min-height >= 44px (touch target)
+PASS RESP viewport meta present
+PASS RESP uses dvh with vh fallback
+PASS SEM one h1
+PASS SEM every input has a bound label
+PASS SEM errors use role=alert / status, not color alone
+PASS SEM toggle button exposes aria-pressed
+PASS SEM inputs carry autocomplete
+PASS MOTION prefers-reduced-motion honored
+PASS MOTION motion is functional only (spinner), no decorative keyframes
+PASS SLOP no gradient anywhere
+PASS SLOP no box-shadow stacking
+PASS SLOP no glass/blur/backdrop-filter
+PASS SLOP no generic AI purple
+FAIL SLOP accent fill count matches the surface's own stated rule (<=1) :: fills=2 (mark rule + action button)
+PASS FINDING: UI-DESIGN.md claims a single accent appearance
+PASS SLOP accent on focus ring / link is reuse, not decoration
+PASS SLOP the accent rule is a single signature motif, not a repeat
+PASS SLOP not a card grid (no grid of repeated panels)
+PASS SLOP no fake metrics / charts / badges
+PASS SLOP has hierarchy (eyebrow + title + lede)
+PASS SHOT B2-login-default-375.png captured from the real render
+PASS SHOT B2-login-default-768.png captured from the real render
+PASS SHOT B2-login-default-1024.png captured from the real render
+PASS SHOT B2-login-default-1280.png captured from the real render
+PASS SHOT B2-login-reduced-motion-1280.png captured from the real render
+PASS SHOT B2-login-default-375.png has real content (distinct colours > 20)
+PASS SHOT B2-login-default-768.png has real content (distinct colours > 20)
+PASS SHOT B2-login-default-1024.png has real content (distinct colours > 20)
+PASS SHOT B2-login-default-1280.png has real content (distinct colours > 20)
+PASS SHOT B2-login-reduced-motion-1280.png has real content (distinct colours > 20)

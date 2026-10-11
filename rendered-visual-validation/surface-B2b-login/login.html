@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Masuk — Demo</title>
+<!-- The project has no icon yet; say so rather than 404 on every load. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./login.css">
+<script type="module" src="./login.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div class="card">
+      <header class="card__head">
+        <p class="eyebrow">Demo</p>
+        <h1>Masuk ke akun</h1>
+        <p class="lede">Gunakan email atau nama pengguna yang terdaftar.</p>
+      </header>
+
+      <!--
+        One polite region for everything the form reports back: the validation
+        summary, server failures, and success. It is emptied and refilled
+        rather than swapped, so a screen reader announces the change.
+      -->
+      <div id="form-status" class="status" role="status" tabindex="-1" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="identifier">Email atau nama pengguna</label>
+          <input id="identifier" name="identifier" type="text" inputmode="email"
+                 autocomplete="username" autocapitalize="none" spellcheck="false"
+                 required aria-describedby="identifier-error">
+          <p class="field__error" id="identifier-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <label for="password">Kata sandi</label>
+            <!-- Label text carries the state, so no aria-pressed on top of it. -->
+            <button type="button" class="linkish" id="toggle-password"
+                    aria-controls="password">Lihat</button>
+          </div>
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" required
+                 aria-describedby="password-error">
+          <p class="field__error" id="password-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" name="remember">
+            <span>Ingat saya</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn" id="submit">Masuk</button>
+
+        <p class="foot" id="forgot-row">
+          <button type="button" class="linkish" id="forgot"
+                  aria-expanded="false" aria-controls="forgot-note">Lupa kata sandi?</button>
+        </p>
+        <p class="note" id="forgot-note" hidden>
+          Belum ada alur pemulihan kata sandi di demo ini.
+        </p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

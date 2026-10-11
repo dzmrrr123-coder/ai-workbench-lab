@@ -1,0 +1,50 @@
+{
+  "fixture": "conformant",
+  "url": "http://127.0.0.1:8791/conformant/index.html",
+  "settleMs": 150,
+  "viewports": [
+    { "name": "360", "w": 360, "h": 780 },
+    { "name": "375", "w": 375, "h": 812 },
+    { "name": "639", "w": 639, "h": 900 },
+    { "name": "640", "w": 640, "h": 900 },
+    { "name": "800", "w": 800, "h": 900 },
+    { "name": "1023", "w": 1023, "h": 900 },
+    { "name": "1024", "w": 1024, "h": 900 },
+    { "name": "1280", "w": 1280, "h": 900 }
+  ],
+  "targets": [
+    { "label": "page title", "selector": ".page-header h1" },
+    { "label": "table cell", "selector": ".complaints td" },
+    {
+      "label": "assignee column (declared hidden 640-1023)",
+      "selector": ".assignee",
+      "expectedByViewport": {
+        "360": "hidden",
+        "375": "hidden",
+        "639": "hidden",
+        "640": "hidden",
+        "800": "hidden",
+        "1023": "hidden",
+        "1024": "visible",
+        "1280": "visible"
+      }
+    },
+    {
+      "label": "table head (declared hidden 0-639)",
+      "selector": ".complaints thead",
+      "expectedByViewport": {
+        "360": "hidden",
+        "375": "hidden",
+        "639": "hidden",
+        "640": "visible",
+        "800": "visible",
+        "1023": "visible",
+        "1024": "visible",
+        "1280": "visible"
+      }
+    },
+    { "label": "badge in-progress (accent carrier)", "selector": ".badge-progress" },
+    { "label": "badge open", "selector": ".badge-open" }
+  ],
+  "focus": { "tabs": 4 }
+}

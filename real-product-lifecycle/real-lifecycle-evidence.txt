@@ -1,0 +1,81 @@
+WORKROOT=C:\Users\DELLLA~1\AppData\Local\Temp\wbreal-20261002T061413Z
+PASS L1 discover NOT_INSTALLED
+PASS L1 precheck ok
+PASS L1 install INSTALLED
+PASS L1 real payload file count >= 20
+PASS L1 agents installed
+PASS L1 skills installed
+PASS L1 registries installed
+PASS L1 opencode.jsonc NOT shipped (developer-owned per N1)
+PASS L1 no node_modules shipped
+PASS L1 registration written
+PASS L2 verify ok (real payload)
+PASS L2 idempotent re-install
+PASS L3 diagnose HEALTHY
+PASS L3 result-first, no tech dump
+PASS L3 --detail adds FACT
+PASS L3 --detail adds authority map
+L4 repair transcript:
+REPAIR: REPAIRED
+  - remove stale lock => ok
+  - restore mismatched capability-graph.json (backup kept) => ok
+  - restore missing skills\testing\SKILL.md => ok
+  - restore config capability-graph.json (backup kept) => ok
+  - manifest hashes rebuilt => ok
+  reason: all errors resolved, verified
+
+STATUS: HEALTHY
+Workbench install looks ready. All required checks passed.
+
+What you need to do: nothing.
+
+STATUS: HEALTHY
+Workbench install looks ready. All required checks passed.
+
+Technical details (for advanced users):
+- INFO environment [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO permission [FACT] recovery=none aiFixable=False
+- INFO installation [FACT] recovery=none aiFixable=False
+- INFO verification [FACT] recovery=none aiFixable=False
+- INFO version [FACT] recovery=none aiFixable=False
+
+== AUTHORITY MAP (X4) ==
+- [HUMAN] powershell 5.1.26100.9444
+- [HUMAN] node AVAILABLE
+- [HUMAN] python AVAILABLE
+- [HUMAN] target writable
+- [HUMAN] installed version 1.0.0, lifecycle VERIFIED
+- [HUMAN] all 23 files verified
+- [HUMAN] version matches source
+
+PASS L4 repair REPAIRED
+PASS L4 missing skill restored
+PASS L4 registry restored + valid json
+PASS L4 stale lock cleared
+PASS L4 ends HEALTHY
+PASS L5 tampered manifest blocked
+PASS L5 no escape file
+PASS L5 control install works
+PASS L6 update to 1.1.0
+PASS L6 version 1.1.0 + new file
+PASS L6 rollback to 1.0.0 identity
+PASS L6 rollback removed 1.1.0-only file
+PASS L6 cross-target rollback refused
+PASS L7 modified file detected + BROKEN
+PASS L7 tamper auto-repaired
+PASS L7 unexpected file -> DEGRADED + HUMAN
+PASS L8 uninstall UNINSTALLED
+PASS L8 installed files gone
+PASS L8 manifest metadata cleaned
+PASS L8 user file preserved
+PASS L8 snapshots moved aside
+PASS L8 diagnose no longer installed
+PASS L9 corrupt identity BROKEN + not auto-rebuilt
+PASS L9 interrupted install detected PARTIAL
+PASS L9 repair of partial -> NEEDS_APPROVAL (identity lost)
+PASS L9 fresh install after failure works
+PASS L10 exe refused from payload
+PASS L10 global target refused
+PASS L10 global dir not created

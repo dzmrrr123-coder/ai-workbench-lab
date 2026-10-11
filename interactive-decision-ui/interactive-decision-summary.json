@@ -1,0 +1,91 @@
+{
+  "feature": "interactive-decision-ui",
+  "date": "2026-10-01",
+  "verdict": "READY",
+  "gate": "READY",
+  "tier": "DEEP",
+  "domain": "mixed",
+  "risk": "medium",
+  "status": "PROMOTED_MICRO_UNIT",
+  "baseline": {
+    "configDir": "C:\\Users\\DELLLA~1\\.config\\opencode",
+    "agentsMd": "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+    "opencodeJsonc": "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+    "orchestratorPre": "11E1FE4F2FF92C7FE014AEF92903D00D892E0EFC0D4A7A799276B59C5D739083"
+  },
+  "globalChange": {
+    "filesChanged": 1,
+    "path": "agents/orchestrator.md",
+    "section": "Human communication",
+    "kind": "additive-paragraph",
+    "linesAdded": 17,
+    "snapshot": "interactive-decision-ui/evidence/snap-orchestrator-pre-ui2.md",
+    "rollback": "restore snapshot",
+    "unchanged": ["AGENTS.md", "opencode.jsonc", "agents/*", "skills/*", "mcp"]
+  },
+  "artifacts": {
+    "lab": [
+      "interactive-decision-ui/DECISION-MODEL.md",
+      "interactive-decision-ui/decision-router.ps1",
+      "interactive-decision-ui/verify-decision-ui.ps1",
+      "interactive-decision-ui/DECISION-RECORD-D01.md",
+      "interactive-decision-ui/DISTRIBUTION-READINESS-AFTER-D01.md",
+      "interactive-decision-ui/INTERACTIVE-DECISION-UI-REPORT.md",
+      "interactive-decision-ui/decision-ui-evidence.txt"
+    ],
+    "evidence": [
+      "interactive-decision-ui/evidence/UI1-bounded-decision.md",
+      "interactive-decision-ui/evidence/UI2-control-inferred.md",
+      "results/cli-agent-list.txt"
+    ]
+  },
+  "routing": {
+    "AI_INFERRED": "NONE_DECIDE",
+    "AI_RECOMMENDED": "NONE_DECIDE_RECORD",
+    "HUMAN_REQUIRED_bounded": "INTERACTIVE_SELECT",
+    "HUMAN_REQUIRED_bounded_no_capability": "NUMBERED_FALLBACK",
+    "HUMAN_REQUIRED_unbounded": "TEXT_INPUT"
+  },
+  "checks": {
+    "labDecisionValidator": "19/19",
+    "verify": "443/443",
+    "verifyV4": "204/204",
+    "productCore": "71/71",
+    "productTrack": "25/25",
+    "lifecycleDrills": "14/14",
+    "realLifecycle": "45/45",
+    "assertionsAdded": 7,
+    "assertionsWeakened": 0
+  },
+  "liveValidation": {
+    "REAL_HUMAN_REQUIRED_BOUNDED": "D-01 pilot scope via interactive selector in this session; recorded; auto-resumed",
+    "REAL_AI_INFERRED": "control probe in automation, 0 selection calls, direct execution",
+    "REAL_AI_RECOMMENDED": "bounded choices as numbered fallback in automation (selector denied there), 0 mutations pre-answer",
+    "REAL_FREE_FORM": "plain-text question, no menu",
+    "REAL_CONTINUATION": "session continued from D-01 without re-ask",
+    "REAL_CANCEL": "PARTIAL - not machine-verifiable (Esc)",
+    "tuiRenderNavEnter": "host capability, observed in interactive session, not reproducible in automation"
+  },
+  "decision": {
+    "id": "D-01",
+    "title": "Pilot Windows-first",
+    "class": "HUMAN_REQUIRED",
+    "selected": "Pilot Windows-first",
+    "scope": "project/distribution release",
+    "resume": "resume -> distribution readiness, no second confirmation",
+    "consequence": "first pilot Windows-only; cross-OS claims remain unmade"
+  },
+  "delivery": "PASS WITH NOTES",
+  "notes": [
+    "A/B/C/E/F (render, keyboard nav, Enter, Esc visuals) are host-capability properties: proven live, not automatable.",
+    "Prior report at the same path was overwritten as requested; its detail remains in evidence/UI1 + UI2.",
+    "Non-interactive runs deny the selector by design; automation uses numbered fallback."
+  ],
+  "remainingRisks": [
+    "option framing drift cannot be enforced by the rule",
+    "multi-question batching inside one selector is unspecified",
+    "single-OS pilot by decision D-01",
+    "snapshot trust (hash-chained or signed manifests) still open"
+  ],
+  "nextStep": "package and deliver the payload to a pilot machine, then the snapshot-trust decision"
+}

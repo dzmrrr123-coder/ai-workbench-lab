@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  LAB harness: drives the REAL login surface inside an iframe and dispatches
+  REAL events, so the screenshots show real handler output, not a hand-built
+  mock. The iframe loads the unmodified login.html; the parent's script talks to
+  it through same-origin http and fires the events the page itself listens for.
+
+  Each state is activated by a query flag so one capture run per state.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>state driver</title>
+<style>
+  html,body { margin:0; background:#f7f5f1; }
+  iframe { width:100vw; height:100vh; border:0; display:block; }
+</style>
+</head>
+<body>
+<iframe id="app" src="/login.html"></iframe>
+<script>
+  var state = new URLSearchParams(location.search).get('state') || 'default';
+  var frame = document.getElementById('app');
+  function q(sel) { return frame.contentDocument.querySelector(sel); }
+
+  frame.addEventListener('load', function () {
+    var doc = frame.contentDocument;
+    // Drive the page exactly as a person would: set values, dispatch the same
+    // events the page listens for, then let its own handlers run.
+    if (state === 'focus') {
+      var email = q('#email');
+      email.focus();
+      email.value = 'a';
+      email.dispatchEvent(new doc.defaultView.Event('input', { bubbles: true }));
+    }
+    if (state === 'error') {
+      var e2 = q('#email'), p2 = q('#password');
+      e2.value = 'not-an-email';
+      p2.value = 'short';
+      var submit = q('#signin-form');
+      submit.dispatchEvent(new doc.defaultView.Event('submit', { bubbles: true, cancelable: true }));
+    }
+    if (state === 'pressed') {
+      var btn = q('#reveal-password');
+      btn.dispatchEvent(new doc.defaultView.MouseEvent('mousedown', { bubbles: true }));
+      btn.focus();
+    }
+    if (state === 'loading') {
+      var s = q('#signin-form');
+      // Valid values, then submit: the page enters its pending state itself.
+      q('#email').value = 'user@example.com';
+      q('#password').value = 'correct-horse';
+      s.dispatchEvent(new doc.defaultView.Event('submit', { bubbles: true, cancelable: true }));
+    }
+    if (state === 'success' || state === 'note') {
+      var s2 = q('#signin-form');
+      q('#email').value = 'user@example.com';
+      q('#password').value = 'correct-horse';
+      s2.dispatchEvent(new doc.defaultView.Event('submit', { bubbles: true, cancelable: true }));
+    }
+    // Tell the capture script the page has settled.
+    setTimeout(function () {
+      document.title = 'ready:' + state;
+    }, 250);
+  });
+</script>
+</body>
+</html>

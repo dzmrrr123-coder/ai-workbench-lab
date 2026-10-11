@@ -1,0 +1,48 @@
+Global AI Workbench - pilot package manifest
+version   : 1.2.0
+doctrine  : 28 installed files
+runtime   : wb-runtime\ (separate component, NOT installed)
+packaged  : 2026-10-01
+platform  : Windows (pilot decision D-01: Windows-first)
+signed    : no. The checksum proves the file is unchanged, not that it
+            is authentically from the publisher.
+
+SHA256                                                            PATH
+33e5c5caf9ab14af64f70947b410908467792d099b24fb84074b07e584ef81c2  doctrine/AGENTS.md
+b41b13aef3c5fff38494b815f2bd43433ff51a12de509efd9719c402b0ef231e  doctrine/agents/backend.md
+b01483a32c617812a8db6d4b1ebed7daf07702a25ab2103691091c0dfe8371a1  doctrine/agents/frontend.md
+e494c402218b0da2a6f2ba96e90f271d7d053147a585c2ac8b93509a1dcd0444  doctrine/agents/general.md
+5827a32efd8c49b34f8a34997ce29ac6bc7bb81563dd583776d6dd9ad27ea7a4  doctrine/agents/orchestrator.md
+46a0ba24f302a9cde583e7b45b65c9a67c3301d979905bcb752e1d840da8b6ef  doctrine/agents/qa.md
+e9dd7f658aed0673deac2b57fa98b277a27212aeb17f80997c75e0f336c76ce1  doctrine/agents/reviewer.md
+501e8b9f0228c33fc37d7e9720498320012d64c0dcce64ca7bc196fb7de493e1  doctrine/agents/security.md
+cec88a2eef86e0761454ea4df71b29f25d6f362475241059342f1a684ef49ed3  doctrine/capability-graph.json
+2ba44f1ae4fac85c82650eb80b97149e93175782865ad6ea6d96fb0057a931cb  doctrine/RELEASE-NOTES.md
+1e7b2e1957d3b3fb2da3c61491911553437d684561ee8d174e131060a0cd0340  doctrine/skills/accessibility/SKILL.md
+5e6b84cd4110a8fd4abbef8bb83d94c853d68271cb405533965069206f1f737b  doctrine/skills/anti-slop/SKILL.md
+d18df1b89b02d47de311622d26f175a328a9c1b926aa3823be5ee29f5ff6aa53  doctrine/skills/architecture-decisions/SKILL.md
+88d616c0fcb9f97cd0964ab5344994985b5a415d5f759203fe9b20c6e95f32a3  doctrine/skills/context-validation/SKILL.md
+4585002db2f2c3631a68d0507ffb546043a64ff3cd9df80019a95029540080dc  doctrine/skills/delivery-gate/SKILL.md
+6593920b22f7914dc752a580ce27d53c0c2769e2c59f309c47e1459476dfb173  doctrine/skills/design-engine/DESIGN.md
+52ef33f87b185c786221a1d79ee43ac7534fbdd15cf16de099bbe229c39ef5ba  doctrine/skills/design-engine/DESIGN-SYNTHESIS.md
+758c8338a759125e2159f7d43c50f9d6d92c37f51f025f6d9c0a08c02f16fe43  doctrine/skills/design-engine/SKILL.md
+f0d0dd69caafa64d747da067b25e91637b87d13fc17019107cbbe978f80d0784  doctrine/skills/design-engine/SOUL.md
+2a1f8aa3488724bca1044d28d5f10ea797c1df9049170cfc611c0a5667fd42cf  doctrine/skills/design-engine/VISUAL-QA.md
+cc42797d5d205851da32cef36d89c34bf5575a9c9404fa3b098eb2263916f638  doctrine/skills/laravel-engineering/SKILL.md
+6210466fe9d98dabdbdd317cbef3f8308caed143dec1673bf02b19109da3aea7  doctrine/skills/mobile/SKILL.md
+22e86f031279318ef27002392a19e4e738bf53de9f1309d1f5169724f58f8985  doctrine/skills/project-discovery/SKILL.md
+c7a518fb01b5ce9978ef412224009df0f4c406d260cf0f5ce9cf49fb4133d1fc  doctrine/skills/security/SKILL.md
+282732adee354d0e45cb7ed45ec9946c5cb47267e7bafca04d70eb6259ac9a50  doctrine/skills/testing/SKILL.md
+168cf5a50c23fe86d206344c117c305171c076a9d7d5884faa23675f9e9a63e8  doctrine/skills/ui-quality/SKILL.md
+620cd63f4e028a8840fbdf74c7824e1925a93ffb14658df44e87b6113b2d312b  doctrine/verification-map.json
+a64708b010e2bcf628154ddc205ed49688a6347ef93a66a42492430f63f021b1  doctrine/version.txt
+ab6e93a906543807259c44455820de2b18e369c62a03d167a9d92665451b3702  wb-runtime/core/fixtures/mock-source/AGENTS.sample.md
+42eb3d6ee510e7e44bd6462892f1425e8d346c8be306d142f2270ed543c3e100  wb-runtime/core/fixtures/mock-source/config.sample.json
+2c77307065752fed2aedd6628de349c14e7d90cec943315540a79796a872b899  wb-runtime/core/fixtures/mock-source/skill.sample.md
+59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03  wb-runtime/core/fixtures/mock-source/version.txt
+adcb0c404272e5834d7a9b2a666e7de3add36fd55a76f5d306c05974c3d75f6c  wb-runtime/core/src/C2Ownership.ps1
+412adeb1660dbcbf4fe659d1e9015d988eaaac84691354e29b9419e0a7b1c9b3  wb-runtime/core/src/Doctor.ps1
+f06a2ac16b1c00b501c09099510c61e2f25fc7b7981b67da28218f3d6913ef5a  wb-runtime/core/src/Installer.ps1
+75c4e064476dbfd326f50329c76c5724af63df4bfb1ca1748ab0f56d83264de9  wb-runtime/core/src/ProductCore.ps1
+34c01152b90d67081800ee159923adc96414925585e44102a2cc8d86742105c4  wb-runtime/core/src/Repair.ps1
+af17837454474952436a705ca20c42a17ea338da839be16426df050045c964ed  wb-runtime/wb.ps1

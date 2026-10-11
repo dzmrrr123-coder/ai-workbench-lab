@@ -1,0 +1,520 @@
+﻿[
+    {
+        "name":  "rollback-canary",
+        "kind":  "SNAPSHOT",
+        "files":  323,
+        "bytes":  1526380,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "rollback-plain-pre",
+        "kind":  "SNAPSHOT",
+        "files":  37,
+        "bytes":  202947,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-control-pre",
+        "kind":  "SNAPSHOT",
+        "files":  33,
+        "bytes":  188999,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-outcome-pre",
+        "kind":  "SNAPSHOT",
+        "files":  9,
+        "bytes":  188698,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "rollback-reality-pre",
+        "kind":  "SNAPSHOT",
+        "files":  5,
+        "bytes":  181567,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "rollback-cont-pre",
+        "kind":  "SNAPSHOT",
+        "files":  30,
+        "bytes":  176616,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-exec-pre",
+        "kind":  "SNAPSHOT",
+        "files":  24,
+        "bytes":  152314,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-autonomy-pre",
+        "kind":  "SNAPSHOT",
+        "files":  20,
+        "bytes":  131217,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-v3b",
+        "kind":  "SNAPSHOT",
+        "files":  23,
+        "bytes":  119540,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rollback-stage2-pre",
+        "kind":  "SNAPSHOT",
+        "files":  16,
+        "bytes":  107622,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-batch-pre",
+        "kind":  "SNAPSHOT",
+        "files":  22,
+        "bytes":  104332,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-v2",
+        "kind":  "SNAPSHOT",
+        "files":  21,
+        "bytes":  74927,
+        "modified":  "2026-09-28"
+    },
+    {
+        "name":  "rollback-pre-allowall",
+        "kind":  "SNAPSHOT",
+        "files":  9,
+        "bytes":  58036,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rollback-v1",
+        "kind":  "SNAPSHOT",
+        "files":  19,
+        "bytes":  54854,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "rollback-stage1-pre",
+        "kind":  "SNAPSHOT",
+        "files":  4,
+        "bytes":  35635,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-sistem-parkir-allowall",
+        "kind":  "SNAPSHOT",
+        "files":  8,
+        "bytes":  27985,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rollback-sistem-pengaduan-allowall",
+        "kind":  "SNAPSHOT",
+        "files":  7,
+        "bytes":  24300,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rollback-template-global-allowall",
+        "kind":  "SNAPSHOT",
+        "files":  7,
+        "bytes":  24293,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rollback-control-promote-pre",
+        "kind":  "SNAPSHOT",
+        "files":  2,
+        "bytes":  19333,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-cont-promote-pre",
+        "kind":  "SNAPSHOT",
+        "files":  2,
+        "bytes":  17729,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-final-pre",
+        "kind":  "SNAPSHOT",
+        "files":  2,
+        "bytes":  15411,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-autonomy-promote-pre",
+        "kind":  "SNAPSHOT",
+        "files":  2,
+        "bytes":  12792,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "rollback-ai-inpes-allowall",
+        "kind":  "SNAPSHOT",
+        "files":  8,
+        "bytes":  11237,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "reality-gate",
+        "kind":  "REVIEW",
+        "files":  535,
+        "bytes":  12243386,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "real-product-lifecycle",
+        "kind":  "REVIEW",
+        "files":  440,
+        "bytes":  3408902,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "pilot-distribution",
+        "kind":  "REVIEW",
+        "files":  457,
+        "bytes":  2794006,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "KIRIM-KE-PILOT",
+        "kind":  "REVIEW",
+        "files":  47,
+        "bytes":  510977,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "rendered-visual-validation",
+        "kind":  "REVIEW",
+        "files":  45,
+        "bytes":  398113,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "product-maturity-program",
+        "kind":  "REVIEW",
+        "files":  113,
+        "bytes":  359702,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "pilot",
+        "kind":  "REVIEW",
+        "files":  53,
+        "bytes":  357312,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "productization-core",
+        "kind":  "REVIEW",
+        "files":  198,
+        "bytes":  248134,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "autonomous-decision-execution",
+        "kind":  "REVIEW",
+        "files":  14,
+        "bytes":  175302,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "adaptive-human-experience-v3",
+        "kind":  "REVIEW",
+        "files":  30,
+        "bytes":  174196,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "release-next",
+        "kind":  "REVIEW",
+        "files":  11,
+        "bytes":  164109,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "interactive-decision-ui",
+        "kind":  "REVIEW",
+        "files":  37,
+        "bytes":  110195,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "rak-sepatu.blend",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  103679,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "rak-sepatu.blend1",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  100585,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "outcome-engineering",
+        "kind":  "REVIEW",
+        "files":  14,
+        "bytes":  73857,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "design-judgment-lab",
+        "kind":  "REVIEW",
+        "files":  14,
+        "bytes":  71273,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "targeted-closure",
+        "kind":  "REVIEW",
+        "files":  40,
+        "bytes":  67706,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "audit-productization",
+        "kind":  "REVIEW",
+        "files":  5,
+        "bytes":  62708,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "evidence-closure",
+        "kind":  "REVIEW",
+        "files":  31,
+        "bytes":  59340,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "end-to-end-reality-check",
+        "kind":  "REVIEW",
+        "files":  32,
+        "bytes":  55290,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "gap-closure",
+        "kind":  "REVIEW",
+        "files":  38,
+        "bytes":  45509,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "human-product-decisions",
+        "kind":  "REVIEW",
+        "files":  10,
+        "bytes":  45340,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "truthfulness-hardening",
+        "kind":  "REVIEW",
+        "files":  4,
+        "bytes":  42354,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "design-lab-corpus",
+        "kind":  "REVIEW",
+        "files":  13,
+        "bytes":  32870,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "promotion-review",
+        "kind":  "REVIEW",
+        "files":  2,
+        "bytes":  27007,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "REPORT.md",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  17873,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "final-reality-review",
+        "kind":  "REVIEW",
+        "files":  2,
+        "bytes":  17569,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "REPORT-V3.md",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  14269,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "REPORT-V2.md",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  13667,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "reality-375-before.png",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  13353,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "adaptive-human-experience-design",
+        "kind":  "REVIEW",
+        "files":  3,
+        "bytes":  12566,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "reality-375-empty-state.png",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  10158,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  ".commandcode",
+        "kind":  "REVIEW",
+        "files":  6,
+        "bytes":  6075,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "README.md",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  4887,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "gate-test-config.json",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  735,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "after-cli-agents.txt",
+        "kind":  "REVIEW",
+        "files":  1,
+        "bytes":  248,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "fixtures",
+        "kind":  "LIVE",
+        "files":  487,
+        "bytes":  27331794,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "results",
+        "kind":  "LIVE",
+        "files":  116,
+        "bytes":  3495608,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "v4",
+        "kind":  "LIVE",
+        "files":  40,
+        "bytes":  219254,
+        "modified":  "2026-09-30"
+    },
+    {
+        "name":  "verify.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  68916,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "verify.pre-outcome.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  55312,
+        "modified":  "2026-10-01"
+    },
+    {
+        "name":  "canary.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  13661,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "wb-check.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  12594,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "canary",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  11105,
+        "modified":  "2026-09-29"
+    },
+    {
+        "name":  "verify-evidence.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  9864,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "run-probes.ps1",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  3010,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "wb-check-state.json",
+        "kind":  "LIVE",
+        "files":  1,
+        "bytes":  2777,
+        "modified":  "2026-10-02"
+    },
+    {
+        "name":  "baseline-v2",
+        "kind":  "BASELINE",
+        "files":  9,
+        "bytes":  7836,
+        "modified":  "2026-09-27"
+    },
+    {
+        "name":  "baseline",
+        "kind":  "BASELINE",
+        "files":  8,
+        "bytes":  2480,
+        "modified":  "2026-09-26"
+    },
+    {
+        "name":  "baseline-v3",
+        "kind":  "BASELINE",
+        "files":  5,
+        "bytes":  1530,
+        "modified":  "2026-09-28"
+    },
+    {
+        "name":  "baseline-v3b",
+        "kind":  "BASELINE",
+        "files":  1,
+        "bytes":  528,
+        "modified":  "2026-09-29"
+    }
+]

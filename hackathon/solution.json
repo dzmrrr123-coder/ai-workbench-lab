@@ -1,0 +1,39 @@
+﻿{
+  "problem": "Mahasiswa tingkat akhir tidak tahu materi mana yang sudah dia kuasai sehingga waktu belajar terbuang pada materi yang sebenarnya sudah dikuasai",
+  "target_user": "Mahasiswa semester 5-7 yang mengikuti mata kuliah Calculus di tiga kampus",
+  "core_insight": "Yang hilang bukan materi, melainkan pandangan terhadap gap-nya sendiri: mahasiswa menandai manual lalu mengulang semuanya tanpa urutan (E1, E2)",
+  "solution": "Diagnostik简短 yang menandai mana yang belum dipahami, lalu mengurutkan materi berdasarkan gap",
+  "core_workflow": "Siswa menjawab 10 soal diagnostic -> sistem menghitung gap -> menampilkan urutan belajar",
+  "non_goals": [
+    "Bukan platform belajar dengan video lengkap",
+    "Bukan pengganti penilaian resmi dosen",
+    "Tidak mencakup mata kuliah non-matematika"
+  ],
+  "risks": ["Data LMS hanya 3 kampus", "Diagnostic bisa salah overweight"],
+  "assumptions": ["Mahasiswa akan jujur menjawab diagnostic singkat"],
+  "success_criteria": [
+    { "metric": "mahasiswa tahu urutan belajar dalam <1 menit", "status": "EXPECTED_IMPACT", "basis": "E2 -erequisite observation of manual marking taking minutes" },
+    { "metric": "skor kuis pada materi gap naik", "status": "EXPECTED_IMPACT", "basis": "E5 - baseline export available for before/after" }
+  ],
+  "technology": [
+    { "name": "skoring otomatis", "needed_for": "menghemat waktu mahasiswa menghitung gap sendiri (E2)" }
+  ],
+  "mvp": {
+    "must_have": [
+      { "name": "diagnostic 10 soal" },
+      { "name": "hitung gap" },
+      { "name": "urutan belajar" }
+    ],
+    "should_have": [ { "name": "riwayat Attempt" } ],
+    "could_have": [ { "name": "ekspor catatan" } ],
+    "not_now": [ { "name": "AI tutor", "why": "bukan inti pembuktian" },
+                 { "name": "dashboard analitik", "why": "tidak menjawab masalah E2" },
+                 { "name": "streak", "why": "tidak menjawab masalah E2" } ]
+  },
+  "features": [
+    { "name": "diagnostic 10 soal", "why": "E1 - mahasiswaInterview menunjukkan tidak tahu mana yang sudah dikuasai" },
+    { "name": "hitung gap", "why": "E5 - data LMS menunjukkan menandai 100% materi, jadi penilaian diri tidak berguna" },
+    { "name": "urutan belajar", "why": "E2 - pengamatan menunjukkan materi ditandai ulang tanpa urutan prioritas" },
+    { "name": "riwayat attempt", "why": "E5 - diperlukan untuk membandingkan sebelum dan sesudah (status EXPECTED_IMPACT)" }
+  ]
+}

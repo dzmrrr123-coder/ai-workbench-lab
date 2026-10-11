@@ -1,0 +1,20 @@
+PASS T1 long base gives the exact relative path
+short=C:\Users\DELLLA~1\AppData\Local\Temp\REAB20~1\doctrine
+long =C:\Users\DELLLATITUDE 5300\AppData\Local\Temp\relpath-131322\doctrine
+lengths differ=True
+PASS T2 short(8.3) base gives the SAME relative path
+PASS T2 the old naive expression is genuinely wrong here
+PASS T3 install succeeds
+PASS T3 installed tree is FLAT (no doctrine/ nesting)
+PASS T3 orchestrator landed at the root
+PASS T3 nested skill layout preserved
+PASS T3 manifest lists flat relative paths
+T4 status=HEALTHY
+T4 finding: info | powershell 5.1.26100.9444
+T4 finding: info | node AVAILABLE
+T4 finding: info | python AVAILABLE
+T4 finding: info | target writable
+T4 finding: info | installed version 1.2.0, lifecycle VERIFIED
+T4 finding: info | all 5 files verified
+T4 finding: info | version matches source
+PASS T4 doctor reports HEALTHY on the flat layout

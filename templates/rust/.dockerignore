@@ -1,0 +1,12 @@
+# Keep the build context small and prevent host artefacts from leaking in.
+target/
+.git/
+.github/
+*.md
+!README.md
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+docker-compose.yml

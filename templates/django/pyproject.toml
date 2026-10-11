@@ -1,0 +1,49 @@
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+extend-exclude = '''
+/(
+  \.venv
+  | venv
+  | migrations
+  | staticfiles
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "venv", "migrations", "staticfiles"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # bugbear
+    "UP",   # pyupgrade
+    "DJ",   # flake8-django
+]
+ignore = [
+    "E501",    # line length is black's job
+    "B008",    # function call in default arg (common in Django settings)
+    "DJ001",   # __str__ on models is fine
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["E501", "F401", "I001"]
+"config/settings*.py" = ["E402", "F403", "F405"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_glob = [".venv/*", "migrations/*"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["mypy_django_plugin.main"]
+ignore_missing_imports = true
+exclude = ["migrations/", ".venv/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"

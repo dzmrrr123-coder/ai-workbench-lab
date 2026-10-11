@@ -1,0 +1,311 @@
+## A. Floor facts
+
+AGENTS.md = 660 lines / 43375 bytes (Batch 3 reflow, 2026-10-07; reflow is
+whitespace-only - whitespace-stripped byte stream identical to the 742-line
+backup, 36107 chars, LF murni CR=0). Byte figure corrected 2026-10-07 later
+same day: earlier records said 43377 (digit slip 75->77, now fixed in
+proposals); 43375 + 27383 orchestrator = 70758 always-loaded, which matches
+the original Batch 3 receipt, so the file itself never differed.
+Backup chain: AGENTS.md.pre-compress-b1.bak (849, sha 2130FCD2),
+AGENTS.md.pre-compress-b2.bak (843, sha 497EF70A),
+AGENTS.md.pre-compress-b3.bak (809, sha 182EDF6D),
+AGENTS.md.pre-b3-reflow.bak (742, LF, invariance baseline).
+Guard: verify.ps1 bound <=711 (Batch 3 re-baseline 900 -> 711 = floor+51;
+anti-laundering ceiling still 900, headroom >=20), D4 snapshot <=849;
+wb-audit waiver ceiling 860. Suites are the authority; this file is
+the composing checklist only.
+
+## B. Section/subsection header map (line: header, current file)
+
+1: # Global AI Workbench Rules
+7: ## 1. Operating model
+25: ### Capability discovery before capability creation
+34: ### Complexity budget
+40: ### Research-first for unfamiliar work
+48: ## 2. Global versus project ownership
+50: ### Global baseline
+62: ### Project overlay
+77: ## 3. Source of truth and project memory
+90: ### Project memory
+101: ### Pattern promotion (project to global)
+111: ## 4. Human Context Gate
+117: ### 4.1 Project context documents
+138: ### 4.2 Decision classification
+162: ### 4.3 Gate verdict
+176: ### 4.4 Recommendation mode
+211: ### 4.5 Decision ownership
+238: ### 4.6 Procedure
+253: ### 4.7 Bootstrap mode (empty or idea-only project)
+278: ## 5. Adaptive routing and planning
+328: ### Long-task continuity
+347: ## 6. Delegation contract and handoff
+377: ## 7. Adaptive verification and evidence
+382: ### 7.0 Claim states
+455: ### 7.2 Stale context
+466: ## 8. Delivery gate
+501: ### Self-audit
+511: ## 9. Design engine and UI workflow
+547: ## 10. Generic engineering standards
+563: ## 11. Tool and MCP policy
+583: ### Capability preflight
+621: ## 12. Failure and recovery
+650: ## 13. Git workflow
+(33 headers; refreshed 2026-10-07 Batch 3 di file 660 baris)
+
+## C2. Floor-anchoring check-lines in the OTHER 4 in-gate suites
+
+# CORRECTED 2026-10-07 (Batch 1): the Batch 0 scan reported "0 lines" for all
+# four suites because it looked in the wrong directories. Batch 1's first edit
+# then dropped a truthfulness anchor (T3) and the gate went RED. The inventory
+# below is re-derived from the real file paths.
+
+-- truthfulness-hardening\verify-truthfulness.ps1 (reads floor via $agents) --
+T1  'Claim state' (table/defined list present)
+T2  $PAIRS regex table (label <-> wording pairs, ~10 patterns)
+T3  'read the result, not the intention'
+T3  'applies as much to a success as it does to a failure'   <-- FAILED Batch 1
+T3  'obvious'
+T4  'no check behind it' OR 'ran nothing'
+T4  'PASS.+requires|requires evidence'
+T5  <word> + '\s*[:|-]' for each outcome word (FIXED|PASS|VERIFIED|...)
+T6  'claim, not a source' ; 're-run' AND 'resume' ; 'cheapest sufficient'
+T7  'likely' ; 'RE-EXECUT|re-execut' ; 'not upgrade|never upgrade'
+T8  'table' ; 'was absent|did not look'
+T9  'not rendered' ; 'VISUAL-QA'
+T10 'cache, not an oracle' ; 'PARTIAL'
+T15 'HUMAN REQUIRED' (floor) + orchestrator 'Question budget defaults to 0';
+    'reversible' ; 'stays autonomous|continue autonomously|Low-risk' ;
+    'ask only when' ; NOT 'telemetry' unless 'No telemetry'
+T18 also asserts a compression carve-out exists (see suite source)
+
+-- outcome-engineering\verify-outcome.ps1 (reads floor via $a/$aL/$nowLines) --
+headroom: (bound 900 parsed from verify.ps1) - floorLines >= 20
+R20 truth section (### 7.0 .. ## 8.) < 113 lines AND <= 112 lines
+R20 floor <= 849 (D4 snapshot) ; floor <= 900 ; orchestrator.md == 496 lines
+G1  'Observe after act' ; 'it now does X' ; 'render. modality' ;
+    'UNVERIFIED` by ... omission'
+G2  'Outcome status' ; 'activity, not outcome' ; 'never ... instead of it'
+G3  'Scope governor' ; IN-SCOPE + ADJACENT + OUT-OF-SCOPE ;
+    'bounded ... `HUMAN REQUIRED` decision' ; 'only ... expansion triggers a
+    question' ; 'deliberately ... did *not* do'
+autonomy: 'Low-risk reversible work stays autonomous' (case-insensitive) ;
+    NOT 'ask the human before every implementation'
+G4  '**Experiments.' ; 'coba cara lain' + 'balik' ; 'snapshot, not a commit' ;
+    'store it outside the project tree' ; 'one experiment may be ... live' ;
+    'dangling state' ; 'merged, rejected'
+
+-- adaptive-human-experience-v3\verify-design-v3.ps1 (no floor anchors) --
+line 113 matches 'AGENTS.md' inside SOUL.md ($s), not the floor. Confirmed 0.
+
+-- real-product-lifecycle\verify-release-v15.ps1 (no floor content anchors) --
+R13 hashes the dev floor before/after the run (within-run equality).
+R16/R14 compare the lab doctrine\AGENTS.md copy vs frozen payload copies.
+Confirmed 0 content anchors.
+
+## C3. FULL floor-reading check inventory from verify.ps1 (125 checks, refreshed 2026-10-07 Batch 3 + Opsi B)
+
+# CORRECTION 2026-10-07 (Batch 2): section C held only 82 label lines and missed
+# the V3b/audit \ family - Batch 2 dropped 14 of those phrases and the
+# gate went RED (588/14). The gate is the authority; THIS list is the composing
+# checklist. Extracted mechanically from verify.ps1 (Check lines matching a floor
+# read of $a / $aFlat / $agn / $ad). Line numbers = verify.ps1 source lines.
+# REFRESHED 2026-10-07 twice: after the Batch 3 bound comment (+8) and after
+# Opsi B normalized 52 strict phrase patterns to \s+ (patterns in this list
+# are the POST-B form; human decision recorded in
+# proposals\agents-md-guard-coverage-analysis.PROPOSED.md section 5).
+# BEXT 2026-10-07 (extension of B after human "lanjut"): the same \s+
+# treatment applied to the OTHER floor readers - verify-outcome.ps1 (10
+# patterns) and verify-truthfulness.ps1 (17 patterns, incl. 1 double-quoted).
+# Floor-strict remaining in those suites = 0. Labels (Check "...") and
+# other-file readers ($orch/$dg/$sec/$soul/...) stay strict BY DESIGN - those
+# files are not reflowed. verify.ps1 itself unchanged by Bext.
+
+205: Check "audit: architecture-decisions verdict is HUMAN REQUIRED (not gate BLOCKED)" (($ad -match 'verdict\s+is\s+`HUMAN\s+REQUIRED`') -and ($ad -notmatch 'gate\s+is\s+`BLOCKED`'))
+215: Check "audit: DESIGN.md alias in AGENTS.md document catalog" ($agn -match 'such\s+as\s+`DESIGN\.md`')
+216: Check "audit: AGENTS.md states no commit permission boundary" ($agn -match "no commit permission boundary anymore")
+217: Check "audit: AGENTS.md points to laravel-engineering skill" ($agn -match 'laravel-engineering`\s+skill')
+218: Check "audit: AGENTS.md points to security skill" ($agn -match 'Load\s+the\s+`security`\s+skill')
+219: Check "audit: AGENTS.md points to architecture-decisions skill" ($agn -match 'Load\s+`architecture-decisions`')
+309: Check "subsection present: $h" ($a -match [regex]::Escape($h))
+313: Check "superseded subsection absent: $h" (-not ($a -match [regex]::Escape($h)))
+317: Check "catalog lists $d" ($a -match [regex]::Escape($d))
+320: Check "gate verdict defined: $v" ($a -match [regex]::Escape("**$v**"))
+322: Check "old verdict DRAFT-OK removed" ($a -notmatch 'DRAFT-OK')
+323: Check "old gate verdict BLOCKED no longer a gate verdict" ($a -notmatch '\*\*BLOCKED\*\*')
+324: Check "old verdict HUMAN DECISION NEEDED fully renamed" ($a -notmatch 'HUMAN\s+DECISION\s+NEEDED')
+326: Check "source-of-truth precedence order present" ($a -match 'the\s+human.s\s+explicit\s+instruction\s+in\s+the\s+current\s+conversation')
+327: Check "doc-vs-code conflict is a finding" ($a -match 'is\s+a\s+finding:\s+report\s+the\s+mismatch')
+329: Check "memory status $s defined" ($a -match [regex]::Escape('`' + $s + '`'))
+332: Check "memory depth class $s defined" ($a -match [regex]::Escape('`' + $s + '`'))
+334: Check "capability discovery rule present" ($a -match 'Capability\s+discovery\s+before\s+capability\s+creation')
+335: Check "complexity budget rule present" ($a -match 'smallest\s+sufficient')
+336: Check "routing tiers FAST/STANDARD/DEEP" (($a -match 'FAST') -and ($a -match 'STANDARD') -and ($a -match 'DEEP'))
+337: Check "anti-inflation rule (most work is FAST)" ($a -match 'Most\s+work\s+is')
+338: Check "planning vs coding rule" ($a -match 'Planning\s+versus\s+coding')
+339: Check "orchestration budget rule" ($a -match 'Orchestration\s+budget')
+340: Check "handoff return content required" ($a -match 'checks\s+run,\s+with\s+their\s+results')
+341: Check "conditional docs are not mandatory" ($a -match 'conditional,\s+not\s+a\s+universal\s+checklist')
+342: Check "verification: change-type table" ($a -match '\|\s+documentation,\s+wording,\s+comments\s+\|\s+read\s+the\s+diff')
+343: Check "verification: evidence invalidation" ($a -match 'the\s+evidence\s+is\s+stale')
+344: Check "verification: never weaken tests" ($a -match 'never\s+weaken\s+an\s+assertion')
+345: Check "delivery gate: statuses" (($a -match '`PASS`') -and ($a -match '`BLOCKED`') -and ($a -match '`NOT\s+VERIFIED`'))
+346: Check "delivery gate: affected dimensions" ($a -match 'functionality,\s+user\s+experience,\s+visual\s+quality,\s+responsive')
+347: Check "delivery gate: light vs full gate" ($a -match 'light\s+gate')
+348: Check "design: readiness states" (($a -match 'DESIGN\s+READY') -and ($a -match 'DISCOVERABLE') -and ($a -match 'DESIGN\s+DECISION\s+NEEDED'))
+349: Check "design: human direction guard retained" ($a -match 'Never\s+invent\s+a\s+visual\s+identity\s+silently')
+350: Check "design: browser economy" ($a -match 'Inspect\s+source\s+before\s+using\s+the\s+browser')
+351: Check "design: asset intelligence" ($a -match 'never\s+fabricate\s+a')
+352: Check "failure: detect diagnose classify recover" (($a -match '\*\*detect\*\*') -and ($a -match '\*\*diagnose\*\*') -and ($a -match '\*\*classify\*\*') -and ($a -match '\*\*recover\*\*'))
+353: Check "git: commit only on request" ($a -match 'Commit\s+only\s+when\s+the\s+user\s+or\s+repository\s+task\s+explicitly\s+requests\s+it')
+380: Check "V3: decision hierarchy present" ($a -match 'AI INFERRED\s+\S+\s+AI RECOMMENDED\s+\S+\s+HUMAN REQUIRED')
+381: Check "V3: human-required always beats recommendation" ($a -match 'always\s+beats\s+a\s+recommendation')
+382: Check "V3: AI INFERRED class defined" ($a -match '\*\*AI\s+INFERRED\*\*')
+383: Check "V3: AI RECOMMENDATION class defined" ($a -match '\*\*AI\s+RECOMMENDATION\*\*')
+384: Check "V3: HUMAN REQUIRED class defined" ($a -match '\*\*HUMAN\s+REQUIRED\*\*')
+385: Check "V3: recommendation never masquerades as human decision" ($a -match 'never\s+reported\s+as\s+something\s+the\s+human\s+approved')
+386: Check "V3: recommendation never used to bypass HUMAN REQUIRED" ($a -match 'never\s+the\s+way\s+around')
+387: Check "V3: READY accepts AI RECOMMENDED decisions" ($a -match 'human-made,\s+`AI\s+INFERRED`,\s+or\s+`AI\s+RECOMMENDED`')
+388: Check "V3: HUMAN REQUIRED verdict never downgraded" ($a -match 'never\s+downgraded\s+to\s+a\s+recommendation')
+389: Check "V3: HUMAN REQUIRED keeps unrelated reversible work" ($a -match 'stays\s+reversible\s+may\s+continue')
+390: Check "V3: recommendation mode section present" ($a -match '(?m)^### 4\.4 Recommendation mode')
+391: Check "V3: recommendation mode has short-prompt examples" (($a -match 'buat\s+sistem\s+parkir') -and ($a -match 'tambahkan\s+dashboard'))
+392: Check "V3: recommendation mode flow is 7 steps" ($a -match '(?m)^7\. ask the human only about the `HUMAN REQUIRED` decisions')
+393: Check "V3: recommendation output block" (($a -match '(?m)^Recommendation:$') -and ($a -match '(?m)^Rationale:') -and ($a -match '(?m)^Assumptions:'))
+394: Check "V3: recommendation status line labeled" ($a -match 'Status: AI RECOMMENDED\s+Confidence: HIGH \| MEDIUM \| LOW')
+395: foreach ($lv in @("HIGH", "MEDIUM", "LOW")) { Check "V3: confidence level $lv defined" ($a -match [regex]::Escape('`' + $lv + '`:')) }
+396: Check "V3: reversibility factor easy/moderate/hard" (($a -match 'easy\s+to\s+change:\s+a\s+recommendation\s+may\s+proceed') -and ($a -match 'Moderate\s+migration cost') -and ($a -match 'Hard to\s+change: `HUMAN REQUIRED`'))
+397: Check "V3: assumption budget present" ($a -match 'Assumption\s+budget')
+398: Check "V3: assumption budget forbids quiet trust-boundary moves" ($a -match 'must\s+not\s+quietly\s+move\s+a\s+security\s+or\s+data\s+trust')
+399: Check "V3: assumption budget is bounded" ($a -match 'a\s+few\s+assumptions\s+per\s+task,\s+not\s+an\s+essay')
+400: Check "V3: recommendation mode available at every tier" ($a -match 'Recommendation\s+mode\s+exists\s+at\s+every\s+tier')
+401: Check "V3: recommendation does not change verification" ($a -match 'neither\s+buys\s+extra\s+checks\s+nor\s+excuses\s+a\s+required\s+one')
+402: Check "V3: hard stops include security" ($a -match 'security,\s+privacy,')
+403: Check "V3: hard stops include financial policy" ($a -match 'financial\s+policy,\s+authorization')
+404: Check "V3: hard stops include destructive migration" ($a -match 'destructive\s+migration')
+405: Check "V3: missing docs classified blocking/draftable/irrelevant" (($a -match '\*\*blocking\*\*') -and ($a -match '\*\*draftable\*\*') -and ($a -match '\*\*irrelevant\*\*'))
+406: Check "V3: only blocking gaps stop work" ($a -match 'Only\s+blocking\s+gaps\s+stop\s+work')
+407: Check "V3: reversible design draft allowed, identity stays human" (($a -match 'reversible draft direction may be proposed as\s+`AI RECOMMENDED`') -and ($a -match 'must\s+be\s+marked\s+`HUMAN\s+REQUIRED`'))
+408: Check "V3: recommendation lifecycle in procedure" ($a -match 'promote\s+them\s+to\s+`ACCEPTED`')
+409: Check "V3: rejected recommendations kept" ($a -match '`REJECTED`\s+when\s+refused')
+410: Check "V3: routing classification block uses HUMAN REQUIRED" ($a -match 'GATE:\s+READY\s+\|\s+DISCOVERY\s+NEEDED\s+\|\s+HUMAN\s+REQUIRED')
+411: Check "V3: tier-independence rule in routing" ($a -match 'applies\s+at\s+every\s+tier')
+437: Check "V3: architecture-decisions distinguishes reversible technical choice" ($ad -match 'AI\s+RECOMMENDED')
+448: Check "V3b: bootstrap subsection present" ($a -match '(?m)^### 4\.7 Bootstrap mode')
+449: Check "V3b: empty project is a discovery state, not an error" ($aFlat -match 'discovery state, not an error')
+450: Check "V3b: bootstrap verdict is DISCOVERY NEEDED" ($aFlat -match 'verdict is `DISCOVERY NEEDED` until the idea is understood')
+451: Check "V3b: bootstrap flow reaches scaffold" (($aFlat -match 'IDEA') -and ($aFlat -match 'DISCOVERY') -and ($aFlat -match 'AI RECOMMENDATION') -and ($aFlat -match 'DRAFT CONTEXT') -and ($aFlat -match 'HUMAN REVIEW') -and ($aFlat -match 'SCAFFOLD') -and ($aFlat -match 'IMPLEMENTATION'))
+452: Check "V3b: bootstrap covers architecture/data model stage" ($aFlat -match 'ARCHITECTURE / DATA MODEL')
+453: Check "V3b: bootstrap documents stay conditional" ($aFlat -match 'Draft only the context the project actually needs')
+454: Check "V3b: bootstrap drafts are PROPOSED" ($aFlat -match 'Label every drafted decision `PROPOSED`')
+455: Check "V3b: bootstrap never drafts human-owned decisions" (($aFlat -match 'never draft\s+product scope, business rules, security policy, or visual identity'))
+456: Check "V3b: scaffold waits for review, never past an open boundary" (($aFlat -match 'Scaffold or install only when the human continues') -and ($aFlat -match 'never scaffold past an undecided'))
+457: Check "V3b: no document set is created for completeness" ($aFlat -match 'Do not create a\s+document set for completeness')
+458: Check "V3b: an empty project never stops the work" ($aFlat -match 'never let an empty project stop the work')
+461: Check "V3b: pattern promotion subsection present" ($a -match '(?m)^### Pattern promotion \(project to global\)')
+462: Check "V3b: promotion distinguishes project-specific" ($aFlat -match '\*\*PROJECT-SPECIFIC\*\*')
+463: Check "V3b: promotion distinguishes reusable global pattern" ($aFlat -match '\*\*REUSABLE GLOBAL PATTERN\*\*')
+464: Check "V3b: promotion is human-reviewed, never automatic" ($aFlat -match 'deliberate, human-reviewed step, never automatic')
+465: Check "V3b: promotion requires recurrence evidence" ($aFlat -match 'only when the pattern recurs')
+466: Check "V3b: promotion recorded as PROPOSED with evidence" (($aFlat -match 'Record the proposal in') -and ($aFlat -match '`PROPOSED` with its evidence'))
+467: Check "V3b: promotion extends the closest existing skill" ($aFlat -match 'extend the closest existing skill')
+468: Check "V3b: promotion forbids copying a whole project" ($aFlat -match 'Never copy a\s+whole project into global rules')
+469: Check "V3b: unreviewed PROPOSED pattern is never promoted" ($aFlat -match 'never promote a pattern that is still')
+472: Check "V3b: continuity subsection present" ($a -match '(?m)^### Long-task continuity')
+473: Check "V3b: continuity block has all five fields" (($aFlat -match 'CONTINUATION:') -and ($aFlat -match 'DONE:') -and ($aFlat -match 'REMAINING:') -and ($aFlat -match 'IN FLIGHT:') -and ($aFlat -match 'NEXT:'))
+474: Check "V3b: continuity state lives in project memory" ($aFlat -match "the project's own memory")
+475: Check "V3b: continuity is not a checkpoint system" ($aFlat -match 'without inventing a checkpoint system')
+476: Check "V3b: continuity is not written after every command" ($aFlat -match 'not after every command')
+477: Check "V3b: step/context limit is a handover, not an early stop" ($aFlat -match 'is a state to hand over, not a reason to stop early')
+480: Check "V3b: capability preflight subsection present" ($a -match '(?m)^### Capability preflight')
+481: Check "V3b: preflight is adaptive, not on every task" (($aFlat -match 'Check adaptively') -and ($aFlat -match 'not on every small task'))
+482: Check "V3b: preflight never probes a tool just to test it" ($aFlat -match 'never by calling a\s+tool merely to test it')
+484: Check "V3b: preflight cause listed: $cause" ($aFlat -match [regex]::Escape($cause))
+486: Check "V3b: preflight forbids routing around a denial" ($aFlat -match 'do not retry or route around it')
+487: Check "V3b: missing capability is never a missing requirement" ($aFlat -match 'A missing capability is never a missing requirement')
+488: Check "V3b: missing capability never downgrades HUMAN REQUIRED" ($aFlat -match 'never a reason to\s+downgrade a `HUMAN REQUIRED` verdict')
+492: Check "V3b: failure cause enumerated: $c" ($aFlat -match [regex]::Escape($c))
+495: Check "V3b: unavailable tool is never unclear requirement" ($aFlat -match 'never\s+"requirement unclear"')
+498: Check "V3b: verification raises on trust/data boundary" ($aFlat -match 'when the change crosses a trust, authorization, or data boundary')
+499: Check "V3b: verification raises on dependency/architecture change" ($aFlat -match 'dependency or toolchain version')
+502: Check "V3b: self-audit subsection present" ($a -match '(?m)^### Self-audit')
+503: Check "V3b: self-audit covers duplicate capability" ($aFlat -match 'duplicated or near-duplicate skills')
+504: Check "V3b: self-audit covers routing/delegation contradiction" ($aFlat -match 'disagree with the delegation contract')
+505: Check "V3b: self-audit covers recommendation laundering" ($aFlat -match 'could read as an approved human\s+decision')
+506: Check "V3b: self-audit covers over/under verification" ($aFlat -match 'verification heavier or lighter than the risk')
+507: Check "V3b: self-audit covers expensive capability checks" ($aFlat -match 'capability check\s+that costs more than the task')
+508: Check "V3b: self-audit covers needless stopping" ($aFlat -match 'stop when it could safely continue')
+509: Check "V3b: self-audit findings get a regression check" ($aFlat -match 'Give each finding a regression check when it could')
+512: Check "V3b: no existing UI is DESIGN DECISION NEEDED" ($aFlat -match 'readiness is\s+`DESIGN DECISION NEEDED`')
+513: Check "V3b: a draft direction is enough to start" ($aFlat -match 'A draft direction is enough to start')
+736: Check "audit: bootstrap scoped to absence of substance" ($aFlat -match 'absence of \*\*substance\*\*')
+737: Check "audit: most repositories have no PRD and that is not an empty project" ($aFlat -match 'not an empty\s+project')
+738: Check "audit: bootstrap stop overrides only step 6 while nothing exists" ($aFlat -match 'overrides step 6 of 4\.4')
+739: Check "audit: bootstrap defers to recommendation mode once code exists" ($aFlat -match 'Once code or configuration\s+exists, 4\.4 applies again')
+740: Check "audit: project behavior does not promote PROPOSED to ACCEPTED" ($aFlat -match 'Code that happens to\s+match a proposal is not adoption')
+742: Check "audit: regression checks are conditional, not mandatory" ($aFlat -match 'when a finding needs none')
+743: Check "audit: capability causes referenced, not duplicated in section 12" ($aFlat -match 'Capability causes\s+are owned by section 11 and are not repeated here')
+744: Check "audit: verification trigger requires behavior change" ($aFlat -match 'alters behavior')
+
+## D. verify.ps1 literal arrays (structural pins, section 4) - source line numbers
+(287-324 of verify.ps1; refreshed 2026-10-07 Batch 3, old 279-316 stale +8)
+
+$expectedSections = @(
+    "## 1. Operating model",
+    "## 2. Global versus project ownership",
+    "## 3. Source of truth and project memory",
+    "## 4. Human Context Gate",
+    "## 5. Adaptive routing and planning",
+    "## 6. Delegation contract and handoff",
+    "## 7. Adaptive verification and evidence",
+    "## 8. Delivery gate",
+    "## 9. Design engine and UI workflow",
+    "## 10. Generic engineering standards",
+    "## 11. Tool and MCP policy",
+    "## 12. Failure and recovery",
+    "## 13. Git workflow")
+foreach ($h in $expectedSections) { Check "section present: $h" ($h2 -contains $h) }
+Check "exactly 13 sections (idempotent)" ($h2.Count -eq 13) "found $($h2.Count)"
+
+foreach ($h in @("### 4.1 Project context documents", "### 4.2 Decision classification",
+                 "### 4.3 Gate verdict", "### 4.4 Recommendation mode",
+                 "### 4.5 Decision ownership", "### 4.6 Procedure",
+                 "### Capability discovery before capability creation",
+                 "### Complexity budget", "### Project memory")) {
+    Check "subsection present: $h" ($a -match [regex]::Escape($h))
+}
+# V2 subsections that were renumbered/renamed by V3 must not linger
+foreach ($h in @("### 4.2 Verdict", "### 4.3 Decision ownership", "### 4.4 Procedure")) {
+    Check "superseded subsection absent: $h" (-not ($a -match [regex]::Escape($h)))
+}
+foreach ($d in @("PRD.md", "UI-DESIGN.md", "DOMAIN-RULES.md", "DATA-MODEL.md",
+                 "SECURITY-REQUIREMENTS.md", "ACCEPTANCE-CRITERIA.md")) {
+    Check "catalog lists $d" ($a -match [regex]::Escape($d))
+}
+foreach ($v in @("READY", "DISCOVERY NEEDED", "HUMAN REQUIRED")) {
+    Check "gate verdict defined: $v" ($a -match [regex]::Escape("**$v**"))
+}
+Check "old verdict DRAFT-OK removed" ($a -notmatch 'DRAFT-OK')
+Check "old gate verdict BLOCKED no longer a gate verdict" ($a -notmatch '\*\*BLOCKED\*\*')
+Check "old verdict HUMAN DECISION NEEDED fully renamed" ($a -notmatch 'HUMAN DECISION NEEDED')
+
+## E. verify.ps1 heading-preservation machinery (lines 355-373; refreshed 2026-10-07 Batch 3, old 347-365 stale +8)
+
+# No V1 heading lost (documented renames only)
+$headNow = Select-String -LiteralPath (Join-Path $Global "AGENTS.md") -Pattern '^#{2,3} ' |
+    ForEach-Object { ($_.Line -replace '^## \d+\. ', '' -replace '^### \d+\.\d+ ', '') }
+$headBase = Get-Content -LiteralPath (Join-Path $BaselineV1 "agents-md-headings.txt") |
+    ForEach-Object { ($_ -replace '^## \d+\. ', '' -replace '^### \d+\.\d+ ', '') }
+$renames = @{
+    "Adaptive multi-agent routing"  = "Adaptive routing and planning"
+    "Verification policy"           = "Adaptive verification and evidence"
+    "Frontend, accessibility, and browser policy" = "Design engine and UI workflow"
+    "Failure handling"              = "Failure and recovery"
+    "Delegation contract"           = "Delegation contract and handoff"
+}
+$headBase = $headBase | ForEach-Object { if ($renames.ContainsKey($_)) { $renames[$_] } else { $_ } }
+# Documented removals: the FAST/STANDARD/DEEP subsection headings collapsed
+# into the tier table + bullets in AGENTS.md section 5 (detail kept in the
+# orchestrator prompt). Everything else from the original file must survive.
+$removals = @("### FAST", "### STANDARD", "### DEEP")
+$missing = $headBase | Where-Object { ($headNow -notcontains $_) -and ($removals -notcontains $_) }
+Check "no original heading lost (5 renames, 3 documented removals)" ($missing.Count -eq 0) ("missing: " + ($missing -join ", "))

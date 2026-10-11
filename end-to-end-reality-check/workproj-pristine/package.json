@@ -1,0 +1,1 @@
+{"name":"reality-tasks","version":"1.0.0","description":"Disposable validation project for end-to-end reality check (LAB ONLY, no secrets)","type":"module","scripts":{"test":"node --test test/tasks.test.js","start":"node src/cli.js"},"engines":{"node":">=18"}}

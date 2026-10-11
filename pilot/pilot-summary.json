@@ -1,0 +1,113 @@
+{
+  "status": "PILOT_BLOCKED",
+  "statusReason": "all technical phases complete and evidenced; publishing the private repository requires human account access",
+  "packageReady": true,
+  "distributed": false,
+  "installed": false,
+  "verified": true,
+  "channel": "private-repository",
+  "integrity": {
+    "packageId": "wb-doctrine-pilot-1.1.0",
+    "archiveSha256": "c451247afb63a411ffeb5641013538a27b93784cbcf91f0c6968b0fa6cfce9ba",
+    "archiveBytes": 80719,
+    "checksumVerifiableByPilot": true,
+    "manifestShipsInsideArchive": true,
+    "installedDoctrineFiles": 24,
+    "shippedRuntimeFiles": 10,
+    "totalPackageEntries": 35,
+    "signed": false,
+    "signatureLimitation": "checksum proves unchanged, not publisher authenticity",
+    "repoCopyMatchesReleaseManifest": true,
+    "globalBaselineUnchanged": {
+      "agentsMd": "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+      "opencodeJsonc": "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+      "orchestrator": "0BFA9C884E506C59D6E8EFCF5291A09081BAEFED71EFBC01362C59DA75B1BA28"
+    }
+  },
+  "smokeTest": {
+    "result": "27/27",
+    "A_install": "PASS",
+    "B_ai_inferred": "PASS",
+    "C_ai_recommended": "PASS",
+    "D_human_required": "PASS",
+    "E_interactive_decision_ui": "PASS (doctrine shipped + live D-01; no runtime menu on pilot machine)",
+    "F_diagnose": "PASS",
+    "G_safe_repair": "PASS",
+    "H_rollback_integrity": "PASS (fails closed on broken chain, recovers after honest restore)",
+    "I_uninstall": "PASS",
+    "runThrough": "shipped wb command against the staged repository copy"
+  },
+  "diagnose": {
+    "status": "HEALTHY",
+    "shape": "result-first, plain language, ends with what to do",
+    "detailMode": "technical layer + FACT/GUESS + authority map on request",
+    "knownIssueFixed": "false version drift when -Source omitted; documented in README"
+  },
+  "repair": {
+    "auto": "missing/damaged allowlisted files restored after backup; byte-identical result verified",
+    "humanBlocked": ["extra file not in manifest", "corrupt/incomplete install-manifest", "unsafe path", "path escapes target", "target not writable"],
+    "authority": "X4 balanced",
+    "snapshotChainNeverRepaired": true
+  },
+  "rollback": {
+    "requiresConfirm": true,
+    "failClosedOnBrokenChain": true,
+    "silentRollbackOverTamperedHistory": false,
+    "versionResidueMovedAside": true,
+    "detects": ["content tampering", "middle restore-point removal", "locally rewritten chain with broken later links"],
+    "doesNotDetect": ["deletion of the newest restore point (indistinguishable from retention)"],
+    "mechanism": "hash-chain (D-02); no signing, no external trust anchor, no certificates"
+  },
+  "feedback": {
+    "captured": false,
+    "reason": "pilot not yet distributed",
+    "template": "pilot/PILOT-FEEDBACK.md",
+    "separatesUserFeedbackFromEngineeringObservation": true
+  },
+  "humanDecisions": [
+    { "id": "N1", "decision": "local-first, Windows-first, no telemetry; developer mode separate", "status": "ACCEPTED" },
+    { "id": "X1", "decision": "wb diagnose / -Detail / -Repair as the diagnostics surface", "status": "ACCEPTED" },
+    { "id": "X4", "decision": "balanced bounded auto-repair; ambiguous classes stay human-required", "status": "ACCEPTED" },
+    { "id": "D-01", "decision": "Pilot Windows-first", "status": "ACCEPTED", "channel": "interactive selector" },
+    { "id": "D-02", "decision": "Snapshot trust via hash-chain, not signing", "status": "ACCEPTED", "channel": "interactive selector" },
+    { "id": "D-03", "decision": "Distribution channel: private repository", "status": "ACCEPTED", "channel": "interactive selector" }
+  ],
+  "pendingHumanAction": [
+    "create the private repository and push pilot/dist/repo/wb-doctrine-pilot",
+    "tag v1.1.0",
+    "invite pilot users (read access only)"
+  ],
+  "bugs": [
+    { "id": 1, "title": "payload shipped stale pre-routing doctrine", "class": "BUG", "status": "FIXED", "guard": "build fails if pilot payload is not current" },
+    { "id": 2, "title": "empty archive from Copy-Item -LiteralPath 'dir\\*'", "class": "BUG", "status": "FIXED", "guard": "staged-file-count check" },
+    { "id": 3, "title": "runtime core/ flattened; wb silently fell back to a lab path", "class": "DISTRIBUTION ISSUE", "status": "FIXED", "guard": "runtime layout check fails loudly" },
+    { "id": 4, "title": "diagnose reported false version drift without -Source", "class": "UX ISSUE", "status": "FIXED", "guard": "smoke test asserts HEALTHY" },
+    { "id": 5, "title": "unknown extra file filed as 'can wait' instead of needing a decision", "class": "UX ISSUE", "status": "FIXED", "guard": "smoke test asserts the human route" },
+    { "id": 6, "title": "no way for a pilot to save a restore point", "class": "UX ISSUE", "status": "FIXED", "guard": "wb snapshot added and exercised" },
+    { "id": 7, "title": "stale repo copy risk after archive rebuild", "class": "DISTRIBUTION ISSUE", "status": "FIXED", "guard": "repo verification cross-checks the release manifest checksum" }
+  ],
+  "verification": {
+    "verify": "443/443",
+    "verifyV4": "204/204",
+    "productCore": "71/71",
+    "snapshotChain": "27/27",
+    "productTrack": "25/25",
+    "lifecycleDrills": "14/14",
+    "realLifecycle": "45/45",
+    "pilotPackage": "24/24",
+    "decisionUI": "19/19",
+    "pilotRepo": "14/14",
+    "pilotSmoke": "27/27",
+    "assertionsWeakened": 0,
+    "allFresh": true
+  },
+  "unknowns": [
+    "whether real pilot users find the plain-language diagnosis clear",
+    "whether pilots understand when -Source is needed",
+    "whether an unsigned package is acceptable to pilot users",
+    "whether doctrine+diagnostics scope matches pilot expectations of a Workbench",
+    "cross-OS behaviour (untested by decision D-01)",
+    "Esc-level cancel behavior is not machine-exercised"
+  ],
+  "nextAction": "human publishes the private repository; pilot installs from it and returns diagnose -Detail output"
+}

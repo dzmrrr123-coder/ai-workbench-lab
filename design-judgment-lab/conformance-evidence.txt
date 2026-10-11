@@ -1,0 +1,20 @@
+=== baseline conformance: C:\laragon\www\ai-workbench-lab\design-lab-corpus\editorial-longform ===
+PASS  B1  2 declared range(s) (Narrow, Wide) covered by 1 @media rule(s)
+        count only; range-to-query mapping not proven
+PASS  B2  no token carries two named roles in the note (4 hexes across 4 clauses)
+        each recorded colour has one role
+PASS  B3  accent #7a2e2e is carried by its declared role (link)
+        colour actually applied to that element: needs render
+PASS  B4  base type 18px matches the note
+        
+PASS  B5  all spacing on the declared scale (8/16/24/32/48)
+        
+PASS  B5  radius discipline held (0px)
+        
+PASS  B7  no placeholder or fabricated trust content found
+        regex sweep only; not exhaustive
+
+NOTE: this layer is deterministic and source-level. Overflow, contrast,
+      focus order and layout need a rendered pass -- see the reality layer.
+
+RESULT: 7 pass, 0 fail, 0 ambiguous, 0 unverifiable, checks=7

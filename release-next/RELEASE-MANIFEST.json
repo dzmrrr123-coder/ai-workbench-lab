@@ -1,0 +1,143 @@
+{
+    "product":  "Global AI Workbench",
+    "version":  "1.2.0",
+    "releaseId":  "wb-workbench-pilot-1.2.0",
+    "date":  "2026-10-01",
+    "previousVersion":  "1.1.0",
+    "versionRationale":  "Bounded enhancement: new shipped capability (Design Intelligence V3 companions, SOUL, decision-routing rule, output-integrity guard) plus one critical runtime fix. No breaking change to any public contract, no removal, no behavior a pilot must migrate to. MINOR is the smallest semantically correct increment.",
+    "immutability":  {
+                         "v1_1_0":  "IMMUTABLE - not rebuilt from the current global, restored and verified byte-identical to the published artifact, tag never repointed",
+                         "v1_1_0_orchestrator":  "0BFA9C884E506C59D6E8EFCF5291A09081BAEFED71EFBC01362C59DA75B1BA28 (pre-V3 baseline, as published)",
+                         "forcedPush":  false,
+                         "retagged":  false
+                     },
+    "sourceBaseline":  {
+                           "AGENTS.md":  "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+                           "opencodeJsonc":  "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+                           "orchestrator":  "5827A32EFD8C49B34F8A34997CE29AC6BC7BB81563DD583776D6DD9AD27EA7A4",
+                           "designEngineSkill":  "758C8338A759125E2159F7D43C50F9D6D92C37F51F025F6D9C0A08C02F16FE43",
+                           "soulMd":  "F0D0DD69CAAFA64D747DA067B25E91637B87D13FC17019107CBBE978F80D0784",
+                           "antiSlopSkill":  "5E6B84CD4110A8FD4ABBEF8BB83D94C853D68271CB405533965069206F1F737B",
+                           "note":  "built from the CURRENT global baseline; no LAB doctrine was packaged"
+                       },
+    "artifact":  {
+                     "archive":  "wb-workbench-pilot-1.2.0.zip",
+                     "archiveSha256":  "ba3f013ad2ace2d06f2805c42986194e48d6ce8081c0e2d3a0ea73e39179dc41",
+                     "archiveBytes":  100361,
+                     "checksumFile":  "wb-workbench-pilot-1.2.0.zip.sha256",
+                     "checksumManifest":  "RELEASE-CHECKSUMS.txt",
+                     "checksumManifestSha256":  "484f391a693e88defb6ae60920cf46b3371f207dc691a0f916983dcbd0186aa2",
+                     "installedDoctrineFiles":  28,
+                     "shippedRuntimeFiles":  10,
+                     "totalEntries":  39,
+                     "signed":  false,
+                     "signatureLimitation":  "the checksum proves the file is unchanged relative to a known artifact; it does NOT prove publisher authenticity. Private repository access control is the only publisher control."
+                 },
+    "layout":  {
+                   "doctrine":  "installed by the pilot; .md/.json/.txt only, no executable content, installer allowlist unchanged",
+                   "wb-runtime":  "separate component the pilot runs (wb CLI + core modules); NOT installed",
+                   "why":  "the installer refuses executable content by design; widening that allowlist would be a security-posture change, not a packaging fix"
+               },
+    "fileInventory":  {
+                          "agents":  7,
+                          "skills":  12,
+                          "designEngineCompanions":  4,
+                          "registries":  2,
+                          "root":  3,
+                          "runtimeComponent":  10,
+                          "totalShipped":  38,
+                          "note":  "totalShipped counts files listed in the checksum manifest; the manifest itself is entry 38"
+                      },
+    "buildMetadata":  {
+                          "builtFrom":  "the configured global workbench directory (exact path intentionally not recorded in a shipped artifact)",
+                          "builtOn":  "Windows, PowerShell 5.1",
+                          "reproducible":  "yes - payload rebuilt from global each run; archive is byte-reproducible (sorted entries, fixed timestamps), proven by two consecutive builds producing the same sha256",
+                          "guards":  [
+                                         "payload guard: v1.2.0 must carry the current promoted orchestrator",
+                                         "companion guard: every design-engine companion shipped and byte-identical",
+                                         "fixture guard: v1.0.0 stays frozen so update/rollback stays a real change",
+                                         "path guard: release verification fails closed on any build-machine absolute path",
+                                         "reproducibility: two consecutive builds must produce the same archive sha256"
+                                     ]
+                      },
+    "excludedArtifacts":  [
+                              "opencode.jsonc (permission model is developer-owned, N1)",
+                              "package.json / package-lock.json / node_modules (dev dependencies, gitignored upstream)",
+                              "LAB harnesses, verifiers, and evidence dumps",
+                              "transcripts, snapshots, fixtures, probe workdirs",
+                              "secrets, .env, keys, certificates",
+                              "machine-specific paths, QA logs"
+                          ],
+    "releaseFixInThisCycle":  {
+                                  "id":  "REL-1",
+                                  "title":  "installer produced a corrupt nested layout when the payload path was an 8.3 short path",
+                                  "severity":  "critical - wrong files installed, yet reported INSTALLED and HEALTHY",
+                                  "rootCause":  "$f.FullName.Substring($SourceDir.Length) mixed a short-form base path with Get-ChildItem\u0027s long FullName, slicing the path mid-string",
+                                  "fix":  "new Get-WbCoreRelPath canonicalizes both sides; used at all 5 substring sites across Installer, Doctor, and the snapshot hash",
+                                  "regression":  "productization-core/tests/verify-relpath.ps1 (9 checks, including a self-test proving the old expression was wrong)",
+                                  "sameBugFamilyAs":  "the earlier snapshot content-hash instability, now closed at the source with one helper"
+                              },
+    "knownLimitations":  [
+                             "Windows only. Not tested on macOS or Linux.",
+                             "unsigned: checksum is integrity, not authenticity",
+                             "removing the newest restore point cannot be distinguished from retention truncation",
+                             "the Workbench itself has no native web surface, so the flagship decision surface has no rendered screenshot; behaviour is proven, appearance is not",
+                             "this payload ships doctrine and diagnostics, not a full assistant runtime",
+                             "V3-B2 output-tail degeneration is mitigated at doctrine level; the inference-layer cause is outside this repository"
+                         ],
+    "verification":  {
+                         "releaseV12":  "46/46",
+                         "verify":  "443/443",
+                         "verifyV4":  "204/204",
+                         "productCore":  "71/71",
+                         "snapshotChain":  "27/27",
+                         "relPathRegression":  "9/9",
+                         "productTrack":  "25/25",
+                         "lifecycleDrills":  "14/14",
+                         "realLifecycle":  "45/45",
+                         "pilotPackageV110":  "24/24",
+                         "decisionUI":  "19/19",
+                         "designDoctrine":  "50/50",
+                         "surfaceAudit":  "51/52 - 1 deliberate open finding (D1)",
+                         "v3b2Detector":  "10/11 - 1 deliberate open finding (stray escapes in A2/A3)",
+                         "assertionsWeakened":  0,
+                         "deliberatelyFailing":  2,
+                         "allFresh":  true
+                     },
+    "snapshotTrust":  {
+                          "mechanism":  "hash-chain (D-02), not signing",
+                          "record":  "chain.json { seq, prev, contentHash }",
+                          "rollbackFailsClosed":  true,
+                          "doctorEscalates":  true,
+                          "repairNeverRepairsAChainBreak":  true,
+                          "detects":  [
+                                          "content tampering",
+                                          "middle restore-point removal",
+                                          "locally rewritten chain with broken later links"
+                                      ],
+                          "doesNotDetect":  [
+                                                "deletion of the newest restore point"
+                                            ],
+                          "signed":  false,
+                          "externalTrustAnchor":  false
+                      },
+    "decisionRouting":  {
+                            "AI_INFERRED":  "silent",
+                            "AI_RECOMMENDED":  "acts and records the assumption when permitted",
+                            "HUMAN_REQUIRED_bounded":  "interactive selector, numbered-text fallback",
+                            "HUMAN_REQUIRED_unbounded":  "plain text",
+                            "cancel":  "USER_CANCELLED, never approval",
+                            "authorityBypass":  "none - no new capability was introduced in this release",
+                            "semanticsVerified":  true,
+                            "hostRenderedAppearance":  "not captured; host-native menu cannot be screenshotted from this session"
+                        },
+    "state":  {
+                  "RELEASE_READY":  true,
+                  "RELEASE_VERIFIED":  true,
+                  "PILOT_PACKAGE_READY":  true,
+                  "DISTRIBUTION_READY":  true,
+                  "DISTRIBUTED":  false,
+                  "INSTALLED":  false,
+                  "PILOT_ACTIVE":  false
+              }
+}

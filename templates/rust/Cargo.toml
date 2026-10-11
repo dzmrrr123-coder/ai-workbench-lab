@@ -1,0 +1,69 @@
+[package]
+name = "rust-template"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+description = "Rust async HTTP API with Axum, SQLx and PostgreSQL"
+license = "MIT"
+
+[dependencies]
+# Web
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = [
+    "cors",
+    "trace",
+    "compression-gzip",
+    "limit",
+    "timeout",
+] }
+
+# Database. NOTE: "offline" enables .sqlx cached queries; see README on the
+# difference between query_as! macros and runtime-checked query_as::<_, T>.
+sqlx = { version = "0.7", default-features = false, features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "chrono",
+    "uuid",
+    "migrate",
+    "macros",
+] }
+
+# Serialization / validation
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+validator = { version = "0.18", features = ["derive"] }
+async-trait = "0.1"
+
+# Config
+config = "0.14"
+dotenvy = "0.15"
+
+# Errors
+thiserror = "1"
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Types
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# OpenAPI schema derivation (Swagger UI is not mounted by default)
+utoipa = { version = "5", features = ["axum_extras", "uuid", "chrono"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+pretty_assertions = "1"
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1

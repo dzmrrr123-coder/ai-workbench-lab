@@ -1,0 +1,400 @@
+{
+  "fixture": "project:conformant",
+  "url": "http://127.0.0.1:8801/index.html",
+  "probedAt": "2026-10-03T08:28:26.325Z",
+  "engine": "msedge (installed channel, no browser download)",
+  "viewports": [
+    {
+      "name": "360",
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "scrollHeight": 780,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "375",
+      "width": 375,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 812,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "639",
+      "width": 639,
+      "innerWidth": 639,
+      "scrollWidth": 639,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "640",
+      "width": 640,
+      "innerWidth": 640,
+      "scrollWidth": 640,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "800",
+      "width": 800,
+      "innerWidth": 800,
+      "scrollWidth": 800,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "1023",
+      "width": 1023,
+      "innerWidth": 1023,
+      "scrollWidth": 1023,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    },
+    {
+      "name": "1280",
+      "width": 1280,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "body text",
+          "selector": "p",
+          "verdict": "NOT_APPLICABLE",
+          "reason": "element is not rendered at this viewport"
+        },
+        {
+          "label": "heading",
+          "selector": "h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "secondary text",
+          "selector": "small",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        },
+        {
+          "label": "link",
+          "selector": "a",
+          "verdict": "UNVERIFIED",
+          "reason": "element not present at this viewport"
+        }
+      ],
+      "breakpoint": [],
+      "notMeasured": []
+    }
+  ],
+  "focus": [
+    {
+      "tab": 1,
+      "target": "input#search",
+      "outline": "auto 1px",
+      "visible": true
+    },
+    {
+      "tab": 2,
+      "target": "body",
+      "visible": false
+    },
+    {
+      "tab": 3,
+      "target": "input#search",
+      "outline": "auto 1px",
+      "visible": true
+    },
+    {
+      "tab": 4,
+      "target": "body",
+      "visible": false
+    },
+    {
+      "tab": 5,
+      "target": "input#search",
+      "outline": "auto 1px",
+      "visible": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notMeasured": [
+    "focus visibility is a computed-style check; it does not prove the indicator is perceivable",
+    "contrast is computed from the composited colour chain; images, gradients-as-background-image and canvas are not sampled",
+    "no visual-regression baseline is compared, so \"looks wrong\" beyond these numbers is out of scope"
+  ],
+  "mainStatus": 200,
+  "mainUrl": "http://127.0.0.1:8801/index.html"
+}

@@ -1,0 +1,19 @@
+PASS A decision model valid
+PASS C single recommendation visible
+PASS J AI_INFERRED surface NONE
+PASS J AI_INFERRED cannot carry selection
+PASS K AI_RECOMMENDED no surface by default
+PASS L HUMAN_REQUIRED bounded -> INTERACTIVE_SELECT
+PASS free-form -> TEXT_INPUT
+PASS I fallback -> NUMBERED_FALLBACK
+PASS I fallback result-first + plain
+PASS D selection recorded
+PASS M resumes automatically (no re-ask)
+PASS H custom accepted + recorded
+PASS H custom empty rejected
+PASS H custom refused when not allowed
+PASS G cancel state distinct
+PASS G cancel names next action
+PASS guard: two recommendations rejected
+PASS guard: single option rejected
+PASS guard: Custom without permission rejected

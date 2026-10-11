@@ -1,0 +1,64 @@
+{
+  "_doc": "EVIDENCE RECORD — the only shape this mode treats as evidence. Anything not in this shape is, by definition, not evidence yet.",
+  "_version": "0.1.0-DRAFT",
+  "status": "PROPOSED — LAB only, not promoted",
+
+  "fields": {
+    "id":        { "type": "string", "required": true, "note": "stable, referenced by claims" },
+    "type":      { "type": "enum", "required": true,
+                   "values": ["interview", "survey", "observation", "usage-data",
+                              "secondary-research", "document", "measurement", "expert-opinion"] },
+    "claim":     { "type": "string", "required": true, "note": "the single thing this piece of evidence supports" },
+    "source":    { "type": "string", "required": true, "note": "WHO or WHAT produced it" },
+    "date":      { "type": "date", "required": false, "note": "absent is a weakness, not a failure" },
+    "provenance": { "type": "enum", "required": true,
+                    "values": ["TEAM-PROVIDED", "USER-PROVIDED", "EXTERNAL", "AI-INFERRED"],
+                    "note": "AI-INFERRED is NOT evidence. It is the absence of evidence." },
+    "strength":  { "type": "enum", "required": true,
+                   "values": ["DIRECT", "INDIRECT", "SECONDARY", "ASSUMPTION"],
+                   "note": "DIRECT = observed first-hand from the affected user. ASSUMPTION is not evidence and must never be counted as such." },
+    "sample":    { "type": "object", "required": false,
+                   "note": "{ n: number, method: string }. ABSENT n with type=survey is a FABRICATION TRAP: see fabricationRules." },
+    "status":    { "type": "enum", "required": true,
+                   "values": ["UNVERIFIED", "USER-PROVIDED", "EXTERNAL-EVIDENCE", "HYPOTHESIS", "INFERENCE", "CONTRADICTED"] },
+    "confidence": { "type": "enum", "required": true, "values": ["low", "medium", "high"],
+                    "note": "high requires DIRECT first-hand evidence; it cannot be self-declared" },
+    "notes":     { "type": "string", "required": false }
+  },
+
+  "_stateNaming": {
+    "note": "These map onto AGENTS.md 7.0 claim states on purpose. No new vocabulary: a second label set is what broke SOUL.md once already.",
+    "UNVERIFIED":       "exists as a record but nobody has checked it",
+    "USER-PROVIDED":    "came from an actual person affected by the problem",
+    "EXTERNAL-EVIDENCE":"came from a source outside the team",
+    "HYPOTHESIS":       "plausible, untested, must not be reported as a finding",
+    "INFERENCE":        "the AI reasoned it from other evidence",
+    "CONTRADICTED":     "another record disagrees; both must be shown"
+  },
+
+  "fabricationRules": [
+    { "id": "F1", "rule": "type=survey or interview with no sample.n is FABRICATION", "severity": "blocking",
+      "why": "A survey with no respondent count is the single most common way an invented result enters a hackathon." },
+    { "id": "F2", "rule": "a quoted sentence must be traceable to a named source or be labelled ILLUSTRATIVE", "severity": "blocking",
+      "why": "Invented quotes are the second most common fabrication, and juries ask about them." },
+    { "id": "F3", "rule": "provenance=AI-INFERRED may not back a claim at strength DIRECT", "severity": "blocking",
+      "why": "The AI reasoning about users is not a user." },
+    { "id": "F4", "rule": "confidence=high requires strength=DIRECT", "severity": "blocking",
+      "why": "Self-declared high confidence is how weak evidence gets promoted into the pitch." },
+    { "id": "F5", "rule": "an impact figure without a measurement record is EXPECTED_IMPACT, never MEASURED", "severity": "blocking",
+      "why": "'reduces time by 50%' with nothing behind it is the classic disqualifying claim." },
+    { "id": "F6", "rule": "ASSUMPTION may appear in the ledger but may not be counted toward validation", "severity": "blocking" },
+    { "id": "F7", "rule": "CONTRADICTED records must be shown alongside the claim they challenge", "severity": "warning",
+      "why": "Selecting only convenient evidence to make a proposal look strong is dishonest, not illegal." }
+  ],
+
+  "validationGate": {
+    "note": "What the mode is allowed to say about a problem, given the ledger above.",
+    "rules": [
+      { "id": "V1", "when": "0 DIRECT records", "maySay": "this problem is HYPOTHESISED", "mayNotSay": "validated" },
+      { "id": "V2", "when": "DIRECT records but no interview/survey", "maySay": "observed first-hand, not yet representative", "mayNotSay": "validated with users" },
+      { "id": "V3", "when": "any CONTRADICTED record", "mustShow": "the contradiction, unedited", "mayNotSay": "the single agreed cause" },
+      { "id": "V4", "when": "DIRECT sample.n >= 5 and no contradiction", "maySay": "validated", "note": "the threshold is a PROPOSED default for the human to change, not a law" }
+    ]
+  }
+}

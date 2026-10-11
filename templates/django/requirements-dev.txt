@@ -1,0 +1,25 @@
+# Development and test dependencies.
+# Requires requirements.txt as well:
+#   pip install -r requirements.txt -r requirements-dev.txt
+
+# Testing
+pytest>=7.4,<8.0
+pytest-django>=4.5,<5.0
+pytest-cov>=4.1,<5.0
+factory-boy>=3.3,<4.0
+faker>=20.0,<21.0
+
+# Formatting & linting
+black>=23.12,<24.0
+ruff>=0.3,<1.0
+isort>=5.13,<6.0
+
+# Hooks & REPL
+pre-commit>=3.6,<4.0
+ipython>=8.18,<9.0
+ipdb>=0.13,<1.0
+
+# Type checking
+mypy>=1.8,<2.0
+django-stubs>=4.2,<5.0
+djangorestframework-stubs>=3.14,<4.0

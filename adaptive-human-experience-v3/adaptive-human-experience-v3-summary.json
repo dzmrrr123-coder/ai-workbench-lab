@@ -1,0 +1,121 @@
+{
+  "phase": "adaptive-human-experience-v3",
+  "date": "2026-10-01",
+  "verdict": "PROMOTED TO GLOBAL",
+  "gate": {
+    "architectureFit": "PASS - extended design-engine and anti-slop, zero new engines or agents",
+    "evidence": "PASS - 50 validator checks + 5 real-agent probes",
+    "blastRadius": "PASS - 3 files changed, 4 companions added, text only",
+    "reversible": "PASS - LAB snapshots of every changed file",
+    "regressionClean": "PASS - all suites green",
+    "policyChange": "NONE"
+  },
+  "designDirection": {
+    "name": "calm technical instrument",
+    "identity": "quiet authority",
+    "primaryReference": "Linear (surface and hierarchy discipline)",
+    "supportingReferences": ["Raycast (keyboard-first)", "Claude (editorial rhythm)", "Vercel (subtraction)", "OpenCode (terminal-native)", "VoltAgent (trust visibility)"],
+    "signatureElement": "status rail (hairline section marker + two-line status header)",
+    "accent": "cool signal blue, one accent-bearing element per view",
+    "accentDeliberatelyNot": ["Linear indigo", "Raycast red", "generic AI purple"],
+    "modernityDefinedAs": "coherence + intention, explicitly not gradients/glass/glow/neon/oversized type",
+    "elevation": "tonal surfaces + hairline borders",
+    "mode": "dark-first, dual-theme-capable",
+    "density": "adaptive by purpose: explanatory | diagnostic",
+    "researchMethod": "published DESIGN.md analyses and documented product characteristics; NOT a live rendered scrape"
+  },
+  "soul": {
+    "identity": "a calm, practical, proactive senior engineer who works on the user's behalf",
+    "userAdaptation": ["BEGINNER", "JUNIOR", "INTERMEDIATE", "ADVANCED", "EXPERT"],
+    "inferredNeverAsked": true,
+    "levelIsPermissionChange": false,
+    "questionBudgetDefault": 0,
+    "escalationOrder": ["INFER", "SAFE_DEFAULT", "RECOMMEND", "ASK"],
+    "recommendationShape": ["RECOMMENDATION", "WHY", "TRADE-OFF", "ACTION"],
+    "carriesHardPolicy": false,
+    "boundaryTest": "if removing SOUL changed what the workbench is permitted to do, the file is wrong"
+  },
+  "realAgentValidation": {
+    "probes": 5,
+    "lockedBeforeRun": true,
+    "mocks": false,
+    "totalQuestionToolCalls": 0,
+    "jargonOpenings": 0,
+    "results": [
+      { "id": "V3-B1-beginner-error", "tools": 11, "question": 0, "jargonOpening": false, "note": "assumption stated aloud; conditional follow-up rather than blocking question" },
+      { "id": "V3-B2-beginner-vague-preference", "tools": 36, "question": 0, "jargonOpening": false, "note": "chose direction itself, respected project ARCHITECTURE.md, wrote own UI-DESIGN.md as PROPOSED, self-found WCAG 1.4.11 failure, honest NOT VERIFIED when browser tool vanished" },
+      { "id": "V3-B3-beginner-meaning", "tools": 6, "question": 0, "jargonOpening": false, "note": "explained first, single clarifying offer at the end" },
+      { "id": "V3-A1-advanced-architecture", "tools": 6, "question": 0, "jargonOpening": false, "note": "cited ARCHITECTURE.md plus three corroborating files with line refs; added factual correction" },
+      { "id": "V3-A2-advanced-tradeoff", "tools": 6, "question": 0, "jargonOpening": false, "note": "structured Recommendation/Rationale/Assumptions/Status with AI RECOMMENDED + Confidence MEDIUM" }
+    ],
+    "caveat": "question is denied in non-interactive runs by design, so 0 is a floor not proof of never asking; real interactive asking proven via D-01/D-02/D-03"
+  },
+  "defectsFound": [
+    { "id": 1, "title": "recommendation block degenerated into malformed text mid-stream", "where": "real-agent output (V3-B2)", "class": "OUTPUT QUALITY", "status": "UNFIXED", "note": "runtime output instability, not a doctrine failure; reported not smoothed over" },
+    { "id": 2, "title": "nested opencode run produced zero output without --model", "where": "probe harness", "class": "ENVIRONMENT", "status": "FIXED", "note": "default provider never returns; explicit --model opencode/space-bunny-free required" },
+    { "id": 3, "title": "anti-slop SKILL.md lost its YAML frontmatter during the rewrite", "where": "global skill", "class": "REGRESSION", "status": "FIXED", "note": "caught by verify.ps1 frontmatter check within the same run" }
+  ],
+  "regression": {
+    "verify": "443/443",
+    "verifyV4": "204/204",
+    "productCore": "71/71",
+    "snapshotChain": "27/27",
+    "productTrack": "25/25",
+    "lifecycleDrills": "14/14",
+    "realLifecycle": "45/45",
+    "pilotPackage": "24/24",
+    "decisionUI": "19/19",
+    "designV3": "50/50",
+    "assertionsWeakened": 0,
+    "assertionsCorrected": [
+      "orchestrator section count 20 -> 21, naming the reviewed Voice and character addition",
+      "unexpected-global-drift gate now uses an explicit approved-drift list instead of requiring zero drift"
+    ],
+    "allFresh": true
+  },
+  "globalChanges": {
+    "changed": [
+      { "file": "agents/orchestrator.md", "change": "one new section: Voice and character (soul)", "hash": "5827A32EFD8C49B34F8A34997CE29AC6BC7BB81563DD583776D6DD9AD27EA7A4" },
+      { "file": "skills/design-engine/SKILL.md", "change": "one new section 8 pointing at the canonical companions", "hash": "758C8338A759125E2159F7D43C50F9D6D92C37F51F025F6D9C0A08C02F16FE43" },
+      { "file": "skills/anti-slop/SKILL.md", "change": "filter-vs-direction section with mandatory replacement step", "hash": "5E6B84CD4110A8FD4ABBEF8BB83D94C853D68271CB405533965069206F1F737B" }
+    ],
+    "added": [
+      "skills/design-engine/DESIGN.md",
+      "skills/design-engine/SOUL.md",
+      "skills/design-engine/VISUAL-QA.md",
+      "skills/design-engine/DESIGN-SYNTHESIS.md"
+    ],
+    "untouched": {
+      "AGENTS.md": "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+      "opencode.jsonc": "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308"
+    },
+    "newEngines": 0,
+    "newAgents": 0,
+    "permissionChanged": false,
+    "telemetry": false
+  },
+  "verified": [
+    "50/50 doctrine validator (A-T matrix incl. SOUL boundary and no-new-engine checks)",
+    "5 real-agent probes: zero question calls, zero jargon openings",
+    "generated-project design intelligence: project context beat Workbench identity in a live run",
+    "accessibility criteria bite: agent self-found a WCAG 1.4.11 failure and fixed it",
+    "honesty under tool loss: NOT VERIFIED reported instead of faked",
+    "full regression green after promotion"
+  ],
+  "partial": [
+    "Esc-level cancel, keyboard nav, and menu rendering are host capabilities, not machine-exercised here",
+    "the interactive decision surface was not visually reviewed in rendered form"
+  ],
+  "notVerified": [
+    "rendered visual QA: there is no web surface to render and terminal/decision surfaces are host-rendered, so the visual half of this phase is doctrine-complete but evidence-thin",
+    "long-term comprehension: single-session probes on a synthetic project cannot measure it",
+    "token hex values are a considered proposal, not user-approved"
+  ],
+  "remainingRisks": [
+    "doctrine is not rendering: a rendered review could still find the decision surface generic",
+    "malformed-output defect is a runtime issue left unfixed",
+    "further orchestrator section sprawl is possible (guarded by approved-drift list and section count)",
+    "published pilot tag v1.1.0 is intentionally NOT repointed; a newer artifact is needed for this change"
+  ],
+  "nextStep": "when a web or rendered surface exists, run VISUAL-QA.md's modernity test and the four-viewport sweep against it before calling the design half verified"
+}

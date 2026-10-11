@@ -1,0 +1,247 @@
+/* REFERENCE IMPLEMENTATION of DESIGN-DIRECTION.md -- study tracker.
+   Values trace to a numbered commitment in that file. Where this and the
+   direction disagree, the direction is right.
+
+   House standard borrowed from the corpus projects that pass conformance:
+   a centred measure, FLAT elevation with hairline rules, and no stacked
+   white-box pattern. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  /* 4. Palette by role. Warm paper, achromatic-first, ONE accent. */
+  --canvas:    #faf9f7;
+  --surface:   #ffffff;
+  --hairline:  #e4e0d9;
+  --rule:      #c9c2b8;
+  --text:      #1c1917;
+  --text-2:    #57534e;
+  --text-3:    #6b645c;
+  --accent:    #9a3412;
+  --accent-bg: #fdf1e7;
+
+  /* 3. Scales. 4px base. */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  --r: 4px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A centred measure, not a stretched table. 720px from the house corpus. */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s8) var(--s5) 96px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---- masthead ------------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s6);
+}
+
+.masthead h1 {
+  /* 3. 25px, never a display size. */
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.streak-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* ---- 5. THE ANCHOR: one thread, visibly torn ------------------------ */
+/* A CONTINUOUS LINE with day ticks standing on it. The line is the thread and
+   it must be the thing you see; the ticks are only markers along it. The
+   previous version drew tall blocks on a hairline and read as a bar chart,
+   not a thread. The tear is a real break in that line. */
+
+.thread-region { margin: 0 0 var(--s6); }
+
+.thread {
+  display: flex;
+  align-items: flex-end;
+  height: 40px;
+  padding-bottom: 18px;      /* room for the sparse day labels */
+}
+
+.run {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--rule);   /* THE THREAD */
+}
+
+.run + .run { margin-left: 16px; }         /* the tear: one gap, not one per day */
+
+.seg {
+  position: relative;
+  width: 3px;
+  height: 12px;
+  background: var(--rule);
+  border-radius: 1px;
+}
+
+/* A missed day keeps its slot but loses its tick: the thread runs visibly past
+   it, and the two slots left empty are where it tore. */
+.seg-missed {
+  background: transparent;
+  height: 12px;
+  border-left: 1px dashed var(--hairline);
+}
+
+.seg-day {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The day the run resumed: the only accent on the thread, and it carries
+   meaning rather than decoration. */
+.seg-resumed { background: var(--accent); height: 20px; }
+
+.thread-note {
+  margin: var(--s5) 0 0;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ---- 2. TODAY ------------------------------------------------------- */
+/* Flat: a rule above, no white box. One primary action on the whole page. */
+
+.due {
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s4);
+  margin: 0 0 var(--s6);
+}
+
+.due-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+
+.due h2, .recent h2 {
+  /* Sentence case, medium weight. No uppercase-and-letterspaced labels:
+     that is a dated dashboard tell. */
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.due-meta { margin: 0; font-size: 14px; color: var(--text-3); }
+
+.due-question {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: var(--s1) 0 var(--s4);
+}
+
+.start {
+  font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--surface);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--r);
+  padding: 0 var(--s5);
+  min-height: 48px;              /* 7. airy region */
+  cursor: pointer;
+}
+
+.start:hover { background: #83300f; border-color: #83300f; }
+
+.start:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---- 3. RECENT SESSIONS --------------------------------------------- */
+/* Open rows on hairline rules. Row content sits together, the date sits at the
+   measure edge -- a stretched row with a gulf in the middle is what made the
+   previous version look dated. */
+
+.recent { margin: 0; }
+
+.recent h2 { margin-bottom: var(--s2); }
+
+
+.rows { list-style: none; margin: 0; padding: 0; }
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 40px;              /* 7. dense region */
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.row-main { color: var(--text); min-width: 0; }
+
+.row-side {
+  color: var(--text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Never colour alone. */
+.row-gap .row-main { color: var(--text-3); font-style: italic; }
+
+/* ---- narrow --------------------------------------------------------- */
+
+@media (max-width: 420px) {
+  .page { padding: var(--s6) var(--s4) 72px; }
+  .thread { height: 40px; }
+  .run + .run { margin-left: 12px; }
+  .seg { height: 10px; }
+  .seg-resumed { height: 16px; }
+  .masthead h1 { font-size: 19px; }
+  .due-question { font-size: 16px; }
+  .row { font-size: 14px; gap: var(--s3); }
+  /* Day labels are the first thing to go: they are the only part of the anchor
+     that can push the page wider than the phone. The tear stays legible. */
+  .seg-day { display: none; }
+  .thread { padding-bottom: 0; }
+}

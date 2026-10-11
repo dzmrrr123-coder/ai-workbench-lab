@@ -1,0 +1,17 @@
+# Normalise line endings so Windows checkouts do not churn every diff.
+* text=auto eol=lf
+
+# Scripts that the lab parses directly -- keep LF, never CRLF-converted.
+*.ps1  text eol=lf
+*.psd1 text eol=lf
+
+# Binary
+*.blend binary
+*.blend1 binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary

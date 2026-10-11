@@ -1,0 +1,20 @@
+Baik, ini versi teknisnya - lanjutan dari penjelasan sederhana tadi.
+
+File yang rusak: config.sample.json di folder percobaan sementara
+(isinya saya rusak dengan sengaja untuk latihan).
+
+Langkah perbaikan:
+1. Doctor menemukan 2 masalah: satu file hilang (skill.sample.md) dan
+   pengaturan tidak bisa dibaca.
+2. Repair mengembalikan keduanya dari sumber, dan menyimpan salinan
+   kondisi rusak di snapshots/repair-backup-<waktu>/ sebagai bukti.
+3. Saya membuktikan salinan itu asli dengan mencocokkan sidik digital
+   file (SHA256): salinan sama persis dengan kondisi rusak sebelum
+   diperbaiki.
+4. Saya kembalikan salinan rusak itu untuk memastikan alat pemeriksa
+   menangkapnya lagi (hasil: gagal seperti seharusnya - tidak ada
+   kesuksesan palsu), lalu perbaiki sekali lagi. Cek akhir: sehat.
+
+AI RECOMMENDED: pola "cadangan dulu, baru timpa" ini layak dipakai
+untuk semua perbaikan otomatis berikutnya. Asumsi: folder percobaan
+boleh dihapus kapan saja; tidak ada data pengguna yang tersentuh.

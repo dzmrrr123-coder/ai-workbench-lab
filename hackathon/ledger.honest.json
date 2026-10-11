@@ -1,0 +1,26 @@
+﻿{
+  "problem": "Siswa tidak tahu materi mana yang belum dia kuasai",
+  "validationClaim": "OBSERVED-FIRST-HAND",
+  "records": [
+    { "id": "E1", "type": "interview", "claim": "Mahasiswa belum tahu assessment mana yang sudah dikuasai",
+      "source": "6 mahasiswa semester 5-7, wawancara 20 menit", "date": "2026-10-01",
+      "provenance": "USER-PROVIDED", "strength": "DIRECT", "sample": { "n": 6, "method": "1:1 interview" },
+      "status": "USER-PROVIDED", "confidence": "medium",
+      "notes": "source: catatan wawancara tim, 6 peserta" },
+    { "id": "E2", "type": "observation", "claim": "Mahasiswa menandai materi secara seragam tanpa alasan",
+      "source": "pengamatan 3 kelas, 2 minggu", "date": "2026-10-02",
+      "provenance": "TEAM-PROVIDED", "strength": "DIRECT", "sample": { "n": 3, "method": "observation" },
+      "status": "USER-PROVIDED", "confidence": "medium", "notes": "" },
+    { "id": "E3", "type": "secondary-research", "claim": "Self-regulated learning sering gagal karena diagnostik yang lemah",
+      "source": "jurnal pendidikan, review 2024", "provenance": "EXTERNAL",
+      "strength": "SECONDARY", "status": "EXTERNAL-EVIDENCE", "confidence": "medium", "notes": "" },
+    { "id": "E4", "type": "expert-opinion", "claim": "Dosen ingin diagnostik otomatis tapi menolak menandai manual",
+      "source": "wawancara 2 dosen", "date": "2026-10-02", "provenance": "USER-PROVIDED",
+      "strength": "DIRECT", "sample": { "n": 2, "method": "1:1 interview" },
+      "status": "USER-PROVIDED", "confidence": "medium", "notes": "" },
+    { "id": "E5", "type": "measurement", "claim": "Rata-rata mahasiswa menandai 100% materi sebagai dikuasai",
+      "source": "analisis 40 export LMS", "provenance": "TEAM-PROVIDED",
+      "strength": "DIRECT", "sample": { "n": 40, "method": "analisis file LMS" },
+      "status": "USER-PROVIDED", "confidence": "high", "notes": "" }
+  ]
+}

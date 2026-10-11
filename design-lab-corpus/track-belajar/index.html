@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+  REFERENCE IMPLEMENTATION of DESIGN-DIRECTION.md -- study tracker.
+
+  House standard taken from the corpus projects that pass conformance:
+  editorial-longform (680px measure, flat rules, no chrome) and
+  mobile-consumer (centred 720px, hairline elevation, one 48px primary action).
+
+  So: a centred reading column, FLAT with hairline rules, and NOT the stacked
+  white-box pattern. The signature anchor is the dominant element.
+
+  Structure and class names are deliberately unchanged from the version the
+  commitment checks were written against, so those checks stay meaningful while
+  the visual design improves.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker Belajar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="masthead">
+      <h1>Rentang belajar</h1>
+      <p class="streak-status" id="streak-status">28 hari terakhir</p>
+    </header>
+
+    <!-- 5. SIGNATURE ANCHOR. The run of days is one thread, and it is visibly
+         torn where a day was missed. The tear is a real gap in a real line,
+         not a missing dot: the line stops and restarts. -->
+    <section class="thread-region" aria-labelledby="thread-h">
+      <h2 class="sr-only" id="thread-h">Kehadiran 28 hari terakhir</h2>
+      <div class="thread" role="img" aria-label="Rentang belajar, terputus pada 14 dan 15 September"></div>
+      <p class="thread-note" id="thread-note"></p>
+    </section>
+
+    <!-- 2. TODAY. One question, one session, one primary action. -->
+    <section class="due" aria-labelledby="due-h">
+      <div class="due-head">
+        <h2 id="due-h">Sesi berikutnya</h2>
+        <p class="due-meta">45 menit · 12 kartu baru</p>
+      </div>
+      <p class="due-question">Limit &amp; Turunan</p>
+      <button class="start" type="button">Mulai sesi</button>
+    </section>
+
+    <!-- 3. RECENT SESSIONS. Open rows on hairline rules, not a boxed list. -->
+    <section class="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h">Sesi terakhir</h2>
+      <ul class="rows" role="list">
+        <li class="row"><span class="row-main">Limit &amp; Turunan · 45 menit</span><span class="row-side">11 Sep</span></li>
+        <li class="row"><span class="row-main">Integral Parsial II · 62 menit</span><span class="row-side">10 Sep</span></li>
+        <li class="row"><span class="row-main">Limit &amp; Turunan · 30 menit</span><span class="row-side">09 Sep</span></li>
+        <li class="row row-gap"><span class="row-main">— tidak ada sesi —</span><span class="row-side">08 Sep</span></li>
+        <li class="row"><span class="row-main">Barisan &amp; Deret · 55 menit</span><span class="row-side">07 Sep</span></li>
+        <li class="row"><span class="row-main">Integral Parsial I · 40 menit</span><span class="row-side">06 Sep</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+<script>
+  // The thread is DATA. A missed day is a data fact, so the tear is necessarily
+  // correct rather than hand-drawn and hand-hoped.
+  const DAYS = [
+    ['06','Sep'],['07','Sep'],['08','Sep'],['09','Sep'],['10','Sep'],['11','Sep'],
+    ['12','Sep'],['13','Sep'],['14','Sep'],['15','Sep'],['16','Sep'],['17','Sep'],
+    ['18','Sep'],['19','Sep'],['20','Sep'],['21','Sep'],['22','Sep'],['23','Sep'],
+    ['24','Sep'],['25','Sep'],['26','Sep'],['27','Sep'],['28','Sep'],['29','Sep'],
+    ['30','Sep'],['01','Okt'],['02','Okt'],['03','Okt']
+  ];
+  const MISSED = new Set([8, 9]);   // 14 and 15 Sep
+
+  const thread = document.querySelector('.thread');
+  let broken = false, resumed = false;
+  let run = null;
+
+  function newRun() {
+    run = document.createElement('div');
+    run.className = 'run';
+    thread.appendChild(run);
+    return run;
+  }
+
+  DAYS.forEach(([d, mon], i) => {
+    const missed = MISSED.has(i);
+
+    // A missed day is still a POSITION on the calendar, so it is rendered as an
+    // empty slot rather than deleted. All 28 days exist; the missing ones have
+    // no thread under them, which is what makes the tear legible as a gap.
+    if (missed && !broken) { broken = true; run = null; }
+
+    if (!run) {
+      run = newRun();
+      if (broken) resumed = false;
+    }
+
+    const li = document.createElement('div');
+    let cls = 'seg';
+    if (missed) cls += ' seg-missed';
+    if (broken && !missed) cls += ' seg-after-break';
+    if (broken && !missed && !resumed) { cls += ' seg-resumed'; resumed = true; }
+    li.className = cls;
+
+    // Label sparingly. Twenty-eight numbers in one line is unreadable, which is
+    // exactly what the first version looked like.
+    if (i === 0 || i === 27 || i % 7 === 0) {
+      li.innerHTML = '<span class="seg-day">' + d + ' ' + mon + '</span>';
+    }
+    run.appendChild(li);
+  });
+
+  // The status line states what is true, including when it is not flattering.
+  const n = MISSED.size;
+  document.getElementById('streak-status').textContent =
+    n === 0 ? '28 hari terakhir · utuh'
+            : '28 hari terakhir · terputus ' + n + ' hari';
+  document.getElementById('thread-note').textContent =
+    'Benangnya putus di 14–15 Sep. Besok masih bisa disambung, tapi rentangnya ' +
+    'jadi dua bagian.';
+</script>
+</body>
+</html>

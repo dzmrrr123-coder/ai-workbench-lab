@@ -1,0 +1,121 @@
+{
+  "product": "Global AI Workbench - Windows Pilot Distribution",
+  "version": "1.1.0",
+  "date": "2026-10-01",
+  "release": {
+    "commit": "e6e1849c982102c7da73c9cb6a076bf802e6b8f6",
+    "tag": "v1.1.0",
+    "tagObject": "5db4353397100d942dcbbff5f78083f6313f5094",
+    "branch": "main",
+    "commitMessage": "Workbench pilot release v1.1.0",
+    "filesInRepository": 42,
+    "workingTreeClean": true
+  },
+  "artifact": {
+    "packageId": "wb-doctrine-pilot-1.1.0",
+    "archiveSha256": "d82ce8bd884553cb39873da6a81ae3fa9af15faadc8b2c7ea8cb0a2275e7fa38",
+    "archiveBytes": 81042,
+    "installableDoctrineFiles": 24,
+    "shippedRuntimeFiles": 10,
+    "manifest": "PACKAGE-MANIFEST.txt",
+    "checksumFile": "wb-doctrine-pilot-1.1.0.zip.sha256",
+    "signed": false,
+    "signatureNote": "the checksum proves the file is unchanged relative to a known artifact; it does not prove publisher authenticity. Repository access control is the only publisher control."
+  },
+  "repository": {
+    "remote": "local bare repository at pilot-distribution/private-remote/wb-doctrine-pilot.git",
+    "hostedProvider": false,
+    "hostedProviderReason": "no provider CLI, no credential store, no credential helper; authentication is a human-owned external boundary",
+    "privacy": "no network exposure on the local remote; a hosted repository must be PRIVATE",
+    "remoteContentVerified": true,
+    "verificationMethod": "fresh clone compared file-by-file against the verified artifact; push success was not treated as proof",
+    "byteExactCheckout": ".gitattributes (* -text); without it a Windows clone rewrites LF->CRLF and every manifest hash mismatches, reading as a tampered download"
+  },
+  "cleanClone": {
+    "performed": true,
+    "verificationChecks": 22,
+    "result": "22/22",
+    "failClosedGuards": [
+      "any build-machine absolute path in shipped code",
+      "runtime layout flattening",
+      "file inventory drift",
+      "non-byte-identical payload",
+      "archive checksum mismatch"
+    ],
+    "removedAfterVerification": true
+  },
+  "consumerInstall": {
+    "source": "clean clone only",
+    "labRuntimeUsedAsFallback": false,
+    "checks": 31,
+    "result": "31/31",
+    "install": "installed 24 files, verified",
+    "diagnose": "HEALTHY, result-first, plain language; -Detail adds technical layer",
+    "safeRepair": "damaged file restored byte-identical",
+    "riskyClass": "refused, routed to a human decision",
+    "rollback": "refuses without -Confirm; fails closed on a broken chain; allowed again after an honest restore",
+    "uninstall": "refuses without -Confirm, then completes; user file preserved"
+  },
+  "security": {
+    "secrets": 0,
+    "telemetry": false,
+    "autoUpdate": false,
+    "credentialsInRepository": false,
+    "networkBehavior": "none",
+    "buildMachinePathsInShippedCode": 0,
+    "installerAllowlistWidened": false,
+    "executableContentInInstallablePayload": 0,
+    "labRuntimeFallback": "removed; the shipped runtime refuses to run without its own core folder"
+  },
+  "globalImmutability": {
+    "agentsMd": "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+    "opencodeJsonc": "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+    "orchestrator": "0BFA9C884E506C59D6E8EFCF5291A09081BAEFED71EFBC01362C59DA75B1BA28",
+    "byteIdenticalToPrePilot": true,
+    "registrationArtifact": "absent",
+    "installArtifact": "absent",
+    "pilotInstallInLocalAppData": "absent",
+    "permissionChanged": false
+  },
+  "verification": {
+    "releaseArtifactPrecheck": "22/22",
+    "cleanCloneVerification": "22/22",
+    "consumerInstallAndSmoke": "31/31",
+    "verify": "443/443",
+    "verifyV4": "204/204",
+    "productCore": "71/71",
+    "snapshotChain": "27/27",
+    "productTrack": "25/25",
+    "lifecycleDrills": "14/14",
+    "realLifecycle": "45/45",
+    "pilotPackage": "24/24",
+    "decisionUI": "19/19",
+    "pilotRepo": "14/14",
+    "pilotSmoke": "27/27",
+    "assertionsWeakened": 0,
+    "allFresh": true
+  },
+  "humanDecisions": [
+    { "id": "N1", "decision": "local-first, Windows-first, no telemetry; developer mode separate", "status": "ACCEPTED" },
+    { "id": "X1", "decision": "wb diagnose / -Detail / -Repair as the diagnostics surface", "status": "ACCEPTED" },
+    { "id": "X4", "decision": "balanced bounded auto-repair; ambiguous classes stay human-required", "status": "ACCEPTED" },
+    { "id": "D-01", "decision": "Pilot Windows-first", "status": "ACCEPTED", "channel": "interactive selector" },
+    { "id": "D-02", "decision": "Snapshot trust via hash-chain, not signing", "status": "ACCEPTED", "channel": "interactive selector" },
+    { "id": "D-03", "decision": "Distribution channel: private repository", "status": "ACCEPTED", "channel": "interactive selector" }
+  ],
+  "pendingHumanAction": [
+    "create the private hosted repository and authenticate git to it",
+    "push main and tag v1.1.0 unchanged from pilot-distribution/staging/wb-doctrine-pilot",
+    "verify hosted visibility is PRIVATE before inviting anyone",
+    "name the pilot user",
+    "invite with read-only access only and verify the grant afterwards"
+  ],
+  "unknowns": [
+    "whether real pilot users find the plain-language diagnosis clear",
+    "whether pilots understand when -Source is needed",
+    "whether an unsigned package is acceptable to pilot users",
+    "whether doctrine+diagnostics scope matches pilot expectations of a Workbench",
+    "cross-OS behaviour (untested by decision D-01)",
+    "Esc-level cancel is not machine-exercised"
+  ]
+}

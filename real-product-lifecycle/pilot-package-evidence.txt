@@ -1,0 +1,24 @@
+PASS P1 checksum file present
+PASS P1 declared == actual checksum
+PASS P2 sha256sum-compatible format
+PASS P3 manifest inside archive
+PASS P3 doctrine has version.txt
+PASS P3 runtime ships as a separate component
+PASS P3 runtime keeps its core/ layout
+PASS P4 no permission config / secrets / lockfiles
+PASS P5 extracted version readable
+PASS P5 extracted file count matches
+PASS P6 all manifest files present + hash-matching
+PASS P7 promoted routing ships in the package
+PASS P7 release notes present and current
+PASS P8 install from extracted package
+PASS P8 installed tree HEALTHY
+PASS P8 registration version 1.1.0
+PASS P9 installed copy carries promoted routing
+PASS P10 installed == package content
+PASS P10 shipped v1.1.0 orchestrator == published v1.1.0 bytes
+PASS P11 product runtime ships (wb.ps1 + core)
+PASS P11 runtime is NOT inside the installed tree
+PASS P11 shipped wb diagnose runs standalone
+PASS P11 shipped wb reports the installed tree
+PASS P12 no harness/transcript/log artifacts in package

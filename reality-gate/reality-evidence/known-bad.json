@@ -1,0 +1,954 @@
+{
+  "fixture": "known-bad",
+  "url": "http://127.0.0.1:8791/known-bad/index.html",
+  "probedAt": "2026-10-09T13:15:24.182Z",
+  "engine": "msedge (installed channel, no browser download)",
+  "viewports": [
+    {
+      "name": "360",
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 900,
+      "scrollHeight": 780,
+      "overflowPx": 540,
+      "hasHorizontalOverflow": true,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "375",
+      "width": 375,
+      "innerWidth": 375,
+      "scrollWidth": 900,
+      "scrollHeight": 812,
+      "overflowPx": 525,
+      "hasHorizontalOverflow": true,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "639",
+      "width": 639,
+      "innerWidth": 639,
+      "scrollWidth": 900,
+      "scrollHeight": 900,
+      "overflowPx": 261,
+      "hasHorizontalOverflow": true,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "640",
+      "width": 640,
+      "innerWidth": 640,
+      "scrollWidth": 900,
+      "scrollHeight": 900,
+      "overflowPx": 260,
+      "hasHorizontalOverflow": true,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "800",
+      "width": 800,
+      "innerWidth": 800,
+      "scrollWidth": 900,
+      "scrollHeight": 900,
+      "overflowPx": 100,
+      "hasHorizontalOverflow": true,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "1023",
+      "width": 1023,
+      "innerWidth": 1023,
+      "scrollWidth": 1023,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "hidden",
+          "actual": "visible",
+          "verdict": "FAIL"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        }
+      ],
+      "notMeasured": []
+    },
+    {
+      "name": "1280",
+      "width": 1280,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "scrollHeight": 900,
+      "overflowPx": 0,
+      "hasHorizontalOverflow": false,
+      "contrast": [
+        {
+          "label": "page title",
+          "selector": ".page-header h1",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 32,
+          "bold": true,
+          "large": true,
+          "ratio": 16.975,
+          "required": 3,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table cell",
+          "selector": ".complaints td",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "fg": "rgb(107, 114, 128)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 4.626,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "fg": "rgb(17, 24, 39)",
+          "bg": "rgb(249, 250, 251)",
+          "stackedLayers": 1,
+          "fontPx": 16,
+          "bold": false,
+          "large": false,
+          "ratio": 16.975,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "badge in-progress (accent carrier)",
+          "selector": ".badge-progress",
+          "fg": "rgb(37, 99, 235)",
+          "bg": "rgb(219, 234, 254)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.236,
+          "required": 4.5,
+          "verdict": "FAIL"
+        },
+        {
+          "label": "badge open",
+          "selector": ".badge-open",
+          "fg": "rgb(180, 83, 9)",
+          "bg": "rgb(254, 243, 199)",
+          "stackedLayers": 1,
+          "fontPx": 12,
+          "bold": false,
+          "large": false,
+          "ratio": 4.51,
+          "required": 4.5,
+          "verdict": "PASS"
+        },
+        {
+          "label": "promo strip (gradient surface)",
+          "selector": ".promo",
+          "fg": "rgb(107, 114, 128)",
+          "verdict": "UNVERIFIED",
+          "reason": "background-image is present, so the painted colour behind this text cannot be derived from computed style",
+          "backgroundImage": "linear-gradient(90deg, rgb(238, 242, 255) 0%, rgb(253, 230, 138) 100%)"
+        }
+      ],
+      "breakpoint": [
+        {
+          "label": "assignee column (declared hidden 640-1023)",
+          "selector": ".assignee",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        },
+        {
+          "label": "table head (declared hidden 0-639)",
+          "selector": ".complaints thead",
+          "expected": "visible",
+          "actual": "visible",
+          "verdict": "PASS"
+        }
+      ],
+      "notMeasured": []
+    }
+  ],
+  "focus": [
+    {
+      "tab": 1,
+      "target": "input#search",
+      "outline": "auto 1px",
+      "visible": true
+    },
+    {
+      "tab": 2,
+      "target": "body",
+      "visible": false
+    },
+    {
+      "tab": 3,
+      "target": "input#search",
+      "outline": "auto 1px",
+      "visible": true
+    },
+    {
+      "tab": 4,
+      "target": "body",
+      "visible": false
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "notMeasured": [
+    "focus visibility is a computed-style check; it does not prove the indicator is perceivable",
+    "contrast is computed from the composited colour chain; images, gradients-as-background-image and canvas are not sampled",
+    "no visual-regression baseline is compared, so \"looks wrong\" beyond these numbers is out of scope"
+  ],
+  "mainStatus": 200,
+  "mainUrl": "http://127.0.0.1:8791/known-bad/index.html"
+}

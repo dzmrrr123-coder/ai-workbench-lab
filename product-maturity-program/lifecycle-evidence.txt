@@ -1,0 +1,15 @@
+WORKROOT=C:\Users\DELLLA~1\AppData\Local\Temp\pcdrill-20261007T071113Z
+PASS D1 install
+PASS D1 update ok and self-verified
+PASS D1 rollback restores version
+PASS D2 major update needs approval
+PASS D3 true snapshots capped at 3
+PASS D3 repair backups preserved separately
+PASS D4 repair backup file exists
+PASS D4 restore from backup then re-repair
+PASS D5 bad config -> BROKEN
+PASS D5 repair restores config
+PASS D5 uninstall manifest-scoped
+PASS D5 uninstall marker written
+PASS D6 corrupt manifest -> BROKEN
+PASS D6 corrupt identity not auto-rebuilt

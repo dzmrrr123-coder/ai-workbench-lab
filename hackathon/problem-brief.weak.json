@@ -1,0 +1,14 @@
+﻿{
+  "problem": "Membantu siswa belajar lebih baik",
+  "affected_user": "siswa",
+  "context": "sekolah",
+  "observed_symptoms": "siswa malas belajar",
+  "possible_root_causes": "motivasi rendah",
+  "impact": "nilai menurun",
+  "current_workaround": "belajar sendiri",
+  "unknowns": [],
+  "assumptions": "siswa butuh bantuan AI",
+  "evidence_status": "VALIDATED",
+  "non_goals": [],
+  "pressure_test": []
+}

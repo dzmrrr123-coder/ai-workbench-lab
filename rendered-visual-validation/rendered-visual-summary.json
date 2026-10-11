@@ -1,0 +1,193 @@
+{
+  "phase": "rendered-visual-validation",
+  "date": "2026-10-01",
+  "verdict": "PROMOTED (minimum safe change) with two open findings and one honestly closed evidence gap",
+  "v3b2": {
+    "reproduced": false,
+    "runs": [
+      { "run": 1, "tools": 36, "elapsedSec": 585, "malformedTail": true },
+      { "run": 2, "tools": 71, "elapsedSec": 799, "malformedTail": false }
+    ],
+    "rootCause": "model-side generation degeneracy at the tail of a long stream",
+    "rootCauseBasis": "negative finding: no Workbench-side renderer, template, transform hook, or post-processor exists; the model emits the final message directly",
+    "fixApproach": "doctrine guard + detector; post-processing explicitly rejected as suppression",
+    "doctrineGuard": "skills/design-engine/SOUL.md - new Output integrity subsection: close short, never think aloud, never invent references, one numbered list per reply, prefer shorter complete answer",
+    "detector": "verify-v3b2.ps1 - scans probe transcripts for 5 signatures and self-tests against a seeded corruption",
+    "grantsAuthority": false,
+    "fixesUnderlyingFault": false,
+    "secondFinding": "milder same-family corruption in probes A2 (_andai) and A3 (_failednewline); detected and left failing"
+  },
+  "renderedSurface": {
+    "demoCreatedToCloseGap": false,
+    "surface": "real output of the Workbench itself, generated during UX probe V3-B2 (prompt: bikinin login, yang bagus aja)",
+    "surfaces": [
+      { "id": "surface-B2-login", "provenance": "V3-B2 run 1, captured unmodified" },
+      { "id": "surface-B2b-login", "provenance": "V3-B2 run 2, independently generated, adds dark mode and its own server" }
+    ],
+    "browser": "Microsoft Edge headless=new",
+    "serving": "http on loopback (ES modules require it; file:// would block)",
+    "screenshotCount": 11,
+    "contentIntegrity": "each PNG decoded and sampled; >20 distinct colours, so nothing blank or fabricated",
+    "designIndependence": "run 2 produced a different design (centred card, blue accent, dark mode) - Workbench did not force its identity on generated work"
+  },
+  "modernityTest": {
+    "hierarchyInTwoSeconds": true,
+    "notTemplated": true,
+    "recognizableIdentity": true,
+    "notGenericAI": "no gradient, no purple/indigo, no glow, no glass",
+    "densityAppropriate": true,
+    "interactionsObvious": true,
+    "typographyCurrent": true,
+    "spacingDeliberate": true,
+    "decorationJustified": "zero decorative elements found",
+    "survivesRemovingDecoration": true,
+    "note": "point 10 passes for a non-obvious reason: there was nothing decorative to begin with"
+  },
+  "responsive": {
+    "viewports": [375, 768, 1024, 1280],
+    "surfaces": 2,
+    "horizontalOverflow": false,
+    "touchTarget": "primary action min-height 44px",
+    "inputFontSize": "16px, prevents iOS zoom",
+    "alsoCaptured": ["reduced-motion", "error state at 375"]
+  },
+  "accessibility": {
+    "standard": "WCAG 2.2 AA",
+    "contrastComputedFromRealTokens": true,
+    "ratios": {
+      "inkOnPaper": "PASS >= 4.5",
+      "mutedOnPaper": "PASS >= 4.5",
+      "buttonLabelOnAccent": "PASS >= 4.5",
+      "controlBoundary": "PASS >= 3 (SC 1.4.11)",
+      "errorText": "PASS >= 4.5",
+      "decorativeHairline": "below 3 by design and not relied upon"
+    },
+    "focusVisiblePerControl": "verified per selector, not by total",
+    "outlineNeverNone": true,
+    "semantics": ["bound label per input", "role=alert", "role=status", "aria-invalid", "aria-pressed", "aria-busy", "autocomplete", "single h1"],
+    "reducedMotion": "honored; capture byte-identical to default, which is correct since no decorative motion exists",
+    "keyframesCount": 1,
+    "keyboardOnlyErrorRecovery": "focus ring lands on first invalid field, visible in the error capture"
+  },
+  "interactionStates": {
+    "default": "captured",
+    "focus": "captured via real .focus()",
+    "error": "captured via real submit with invalid values",
+    "loading": "captured via real submit with valid values",
+    "pressed": "captured via real mousedown on the toggle",
+    "success": "page note path captured",
+    "disabled": "asserted in CSS",
+    "empty": "noscript and empty-field paths",
+    "method": "events dispatched to the page's own listeners; no hand-built mock DOM"
+  },
+  "decisionUI": {
+    "renderedProof": false,
+    "reason": "host-rendered native selector, not a web component; this session cannot screenshot a host-native menu",
+    "behaviourProof": "decision UI harness 19/19 plus real interactive D-01/D-02/D-03 decisions",
+    "honestStatement": "behaviour is evidenced; visual appearance is NOT"
+  },
+  "antiSlop": {
+    "runAsFilter": true,
+    "replacementsSupplied": true,
+    "violations": {
+      "gradient": 0, "boxShadowStacks": 0, "blurOrGlass": 0, "purpleOrViolet": 0,
+      "cardGrids": 0, "fakeMetricsOrBadges": 0, "oversizedHeadings": 0, "purposelessAnimation": 0
+    },
+    "notSterileMinimalism": "has hierarchy, a real signature, useful density, designed error and empty states"
+  },
+  "openFindings": [
+    {
+      "id": "D1",
+      "title": "run 1 uses the accent fill twice (28x2 rule and primary button) while its own UI-DESIGN.md states the accent appears once per view",
+      "class": "design-system consistency",
+      "status": "OPEN, reported not doctored",
+      "why": "editing the artifact to make an audit green would destroy the evidence under review"
+    },
+    {
+      "id": "D2",
+      "title": "run 2 ships a centred card with a drop shadow and has no UI-DESIGN.md, so a real visual decision exists with no recorded rationale",
+      "class": "design memory gap",
+      "status": "OPEN, reported not doctored"
+    }
+  ],
+  "realAgentValidation": {
+    "probes": 7,
+    "mocks": false,
+    "totalQuestionCalls": 0,
+    "newThisPhase": [
+      "B4 beginner broken: deliberately refused to add a fake passing npm start script and named the missing business decision instead",
+      "A3 design rationale: admitted the documented reason is one line, not a real trade-off analysis"
+    ]
+  },
+  "regression": {
+    "verify": "443/443",
+    "verifyV4": "204/204",
+    "designV3": "50/50",
+    "surfaceAudit": "51/52 - 1 intentional open finding (D1)",
+    "v3b2Detector": "10/11 - 1 intentional open finding (stray escapes in A2/A3)",
+    "productCore": "71/71",
+    "snapshotChain": "27/27",
+    "productTrack": "25/25",
+    "lifecycleDrills": "14/14",
+    "realLifecycle": "45/45",
+    "pilotPackage": "24/24",
+    "decisionUI": "19/19",
+    "assertionsWeakened": 0,
+    "deliberatelyFailingSuites": 2,
+    "allOtherFresh": true
+  },
+  "promotion": {
+    "performed": true,
+    "gate": {
+      "architectureFit": "PASS - extended SOUL, no new engine",
+      "bounded": "PASS - one subsection in one file",
+      "reversible": "PASS - LAB snapshot exists",
+      "regressionClean": "PASS - no suite regressed",
+      "policyChange": "NONE"
+    },
+    "promoted": ["skills/design-engine/SOUL.md (new Output integrity subsection)"],
+    "keptLabOnly": ["detector", "surface audit harness", "screenshots", "captured surfaces", "state driver"]
+  },
+  "globalVerification": {
+    "AGENTS.md": "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+    "opencodeJsonc": "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+    "orchestrator": "5827A32EFD8C49B34F8A34997CE29AC6BC7BB81563DD583776D6DD9AD27EA7A4",
+    "designEngineSkill": "758C8338A759125E2159F7D43C50F9D6D92C37F51F025F6D9C0A08C02F16FE43",
+    "antiSlopSkill": "5E6B84CD4110A8FD4ABBEF8BB83D94C853D68271CB405533965069206F1F737B",
+    "soulMd": "F0D0DD69CAAFA64D747DA067B25E91637B87D13FC17019107CBBE978F80D0784",
+    "changedThisPhase": ["skills/design-engine/SOUL.md"],
+    "permission": "unchanged (allow)",
+    "newAgents": 0,
+    "newSkills": 0,
+    "newEngines": 0,
+    "telemetry": false,
+    "globalRegistrationArtifact": "absent",
+    "pilotTagV110Repointed": false
+  },
+  "verified": [
+    "real browser render of real generated bytes",
+    "four viewports on two surfaces with no overflow",
+    "contrast computed from real token values, all thresholds met",
+    "focus-visible verified per interactive control",
+    "six interaction states captured via real dispatched events",
+    "anti-slop clean with replacements supplied",
+    "seven real-agent probes with zero question burden"
+  ],
+  "partial": [
+    "host-rendered decision surface has no screenshot: behaviour proven, appearance not",
+    "reference research remains documentation-level rather than screenshot-derived",
+    "5 of 7 probe transcripts are clean of output-integrity signatures"
+  ],
+  "unknown": [
+    "whether tail-degeneration rate scales with session length; 7 probes is a small sample for a probabilistic fault",
+    "whether the accent-fill inconsistency is systematic in generated work or a one-off",
+    "whether generated work reliably writes design memory; run 2 did not"
+  ],
+  "remainingRisks": [
+    "the output-integrity guard reduces conditions but does not eliminate an upstream tail fault",
+    "two deliberately failing checks could be normalized by editing evidence rather than fixing the cause",
+    "no rendered proof of the decision surface",
+    "generated work can ship a visual decision with no recorded rationale"
+  ],
+  "finalVerdict": "evidence gap closed for web-rendered surfaces using real generated output; two documented open findings left failing on purpose; V3-B2 root cause honestly placed outside this repository's authority"
+}

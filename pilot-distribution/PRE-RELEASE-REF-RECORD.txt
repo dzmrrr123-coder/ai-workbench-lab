@@ -1,0 +1,12 @@
+Discarded pre-release remote ref record
+========================================
+timestamp : 2026-10-01
+reason    : the pre-release commit shipped a runtime whose fallback pointed
+            at a developer-machine absolute path. Clean-clone verification
+            failed closed on it (C7).
+commit    : abfe20735b140b5da120b0ef41e44cdaed1e624a (root, never tagged as a release)
+tag state : refs/tags/v1.1.0 pointed at that commit and was replaced
+consumers : NONE. DISTRIBUTED was NO; no clone, remote, or pilot user ever
+            fetched this ref. No pilot-visible history is destroyed.
+action    : remote repository re-initialized from the corrected release commit
+replacement: e6e1849c982102c7da73c9cb6a076bf802e6b8f6

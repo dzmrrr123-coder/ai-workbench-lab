@@ -1,0 +1,30 @@
+STATUS: BROKEN
+Workbench install cannot run reliably. See errors below; safe repair or approval path is listed per finding.
+
+Problems (must fix):
+- [verification] hash mismatch: config.sample.json => AI can repair safely.
+- [verification] missing: skill.sample.md => AI can repair safely.
+- [verification] config unparsable: Invalid object passed in, ':' or '}' expected. (10): { broken json,,, => AI can repair safely.
+
+Warnings (can wait):
+- [installation] extra file not in manifest: target-b\AGENTS.sample.md.
+- [installation] extra file not in manifest: target-b\config.sample.json.
+- [installation] extra file not in manifest: target-b\install-manifest.json.
+- [installation] extra file not in manifest: target-b\registration.json.
+- [installation] extra file not in manifest: target-b\version.txt.
+
+Technical details (for advanced users):
+- INFO environment [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO permission [FACT] recovery=none aiFixable=False
+- INFO installation [FACT] recovery=none aiFixable=False
+- ERROR verification [FACT] recovery=auto-safe aiFixable=True
+- ERROR verification [FACT] recovery=auto-safe aiFixable=True
+- ERROR verification [FACT] recovery=auto-safe aiFixable=True
+- INFO version [FACT] recovery=none aiFixable=False
+- WARN installation [FACT] recovery=needs-approval aiFixable=False
+- WARN installation [FACT] recovery=needs-approval aiFixable=False
+- WARN installation [FACT] recovery=needs-approval aiFixable=False
+- WARN installation [FACT] recovery=needs-approval aiFixable=False
+- WARN installation [FACT] recovery=needs-approval aiFixable=False

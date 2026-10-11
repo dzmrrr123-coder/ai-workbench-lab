@@ -1,0 +1,39 @@
+﻿{
+  "problem": "Mahasiswa tingkat akhir tidak tahu materi mana yang sudah dia kuasai dan mana yang belum, sehingga waktu belajar habis pada materi yang sebenarnya sudah dikuasai (E1, E5)",
+  "affected_user": "Mahasiswa semester 5-7 yang mengambil mata kuliah matematika発見Calculus, di 3 kampus",
+  "context": "Menjelang ujian akhir, mahasiswa menandai sendiri materi yang dianggap dikuasai tanpa alat bantu, lalu fintechlearn dari awal (E2)",
+  "observed_symptoms": [
+    "Mahasiswa menandai hampir semua materi sebagai dikuasai (E5)",
+    "Materi yang ditandai ulang-ulang menunjukkan hasil kuis yang sama (E2)",
+    "Mahasiswa baru sadar materinya kurang saat sudah Ketahuan di ujian (E1)"
+  ],
+  "possible_root_causes": [
+    "Tidak ada alat bantu diagnostik yang menunjukkan gap nyata",
+    "Penandaan manual terlalu repot sehingga dilewati",
+    "Mahasiswa tidak tahu cara memvalidasiyml sendiri"
+  ],
+  "impact": "Waktu belajar terbuang pada materi yang sudah dikuasai; hasil kuis turun pada materi yang sebenarnya belum paham (E5)",
+  "current_workaround": "Menandai manual di buku catatan lalu mengulang semua materi tanpa urutan prioritas (E2)",
+  "unknowns": [
+    "Berapa persen mahasiswa yang benar-benar salah menandai, di luar 3 kampus ini?",
+    "Apakah masalah ini juga berlaku di luar bidang matematika?"
+  ],
+  "assumptions": [
+    "Mahasiswa akan memakai diagnostik bila tersedia gratis",
+    "Data LMS yang dipakai tim merepresentasikan kondisi nyata mahasiswa"
+  ],
+  "evidence_status": "VALIDATED",
+  "non_goals": [
+    "Bukan platform belajar dengan video lengkap",
+    "Bukan pengganti penilaian resmi dosen",
+    "Tidak mencakup mata kuliah non-matematika pada versi ini"
+  ],
+  "pressure_test": [
+    { "q": "Apakah ini masalah atau cuma gejala?", "answer": "Gejala dari masalah yang lebih dalam: tidak ada umpan balik diagnostik. Kami memilih menjelaskan di tingkat 'tidak ada umpan balik', bukan 'nilai jelek'." },
+    { "q": "Kenapa cara lama tidak cukup?", "answer": "Penandaan manual sekarang perlu~
+2 menit per materi dan tidak memberi urutan prioritas (E2), sehingga dilewati." },
+    { "q": "Siapa yang benar-benar mengalaminya?", "answer": "6 mahasiswa semester 5-7 yang diwawancarai (E1). Belum 일반 data; kami tidak mengklaim proporsi populasi." },
+    { "q": "Siapa yang bisa salah?", "answer": "open -- kita belum menguji apakah menandai manual juga gagal untuk mahasiswa yang sangat sistematis." },
+    { "q": "Apakah mungkin masalahnya kebijakan, bukan alat?", "answer": "unknown -- belum kami tanyakan ke bagian akademik." }
+  ]
+}

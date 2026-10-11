@@ -1,0 +1,50 @@
+PASS A beginner shape RESULT->WHY->DID->NOTE
+PASS A explicit wrong/right jargon example
+PASS A beginner: no jargon in opening
+PASS B advanced shape RATIONALE->TRADE-OFF->EVIDENCE
+PASS B do not oversimplify experts
+PASS C escalation order INFER->DEFAULT->RECOMMEND->ASK
+PASS C reversible goes to AI
+PASS D question validity list is complete and closed
+PASS D question budget defaults to zero
+PASS E recommendation structure
+PASS E never bare option list
+PASS E recommendation that asks is a failed recommendation
+PASS F forbidden question topics enumerated
+PASS G decision surface is flagship component
+PASS G decision surface has title/context/options/rec/hints
+PASS G fallback must not degrade design
+PASS H error states designed not afterthoughts
+PASS I recovery path is a design requirement
+PASS J two density modes by purpose
+PASS K mono is semantic only
+PASS L responsive viewports specified
+PASS M WCAG AA baseline stated
+PASS M no color-only status
+PASS M focus always visible
+PASS N keyboard-first declared
+PASS N keyboard hints visible in surface
+PASS O prefers-reduced-motion respected
+PASS P anti-slop is a filter not a direction
+PASS P mandatory replacement question
+PASS P generic-AI tells rejected
+PASS Q exactly one signature element
+PASS Q one accent per view budget
+PASS Q identity is calm technical instrument
+PASS R all six references analyzed
+PASS R each has OBSERVATION->PRINCIPLE->ADAPTATION
+PASS R explicit not-adopt recorded
+PASS R primary vs supporting split
+PASS S no second design engine
+PASS S project context wins
+PASS S never force identity on user app
+PASS T four trust states declared
+PASS T assumption never styled as fact
+PASS SOUL carries no hard policy rule
+PASS SOUL defers to AGENTS.md authority
+PASS SOUL deletion test stated
+PASS existing: human gate untouched in SOUL
+PASS existing: question budget still bounded by safety
+PASS VISUAL-QA has the 10-point modernity test
+PASS VISUAL-QA requires rendered evidence
+PASS VISUAL-QA forbids skipping checks silently

@@ -1,0 +1,251 @@
+﻿{
+    "version":  "1.0.0",
+    "templates":  [
+                      {
+                          "id":  "react",
+                          "name":  "React Template",
+                          "description":  "React + Vite + TypeScript + Tailwind CSS + ESLint/Prettier",
+                          "version":  "1.0.0",
+                          "path":  "templates/react",
+                          "stack":  [
+                                        "react",
+                                        "vite",
+                                        "typescript",
+                                        "tailwind"
+                                    ],
+                          "category":  "frontend",
+                          "features":  [
+                                           "Hot Module Replacement",
+                                           "TypeScript strict mode",
+                                           "Tailwind CSS v3",
+                                           "ESLint + Prettier",
+                                           "Vitest + React Testing Library",
+                                           "Path aliases (@/)",
+                                           "GitHub Actions CI"
+                                       ],
+                          "requirements":  [
+                                               "Node.js 20+",
+                                               "npm 10+"
+                                           ],
+                          "scripts":  {
+                                          "dev":  "vite",
+                                          "build":  "tsc \u0026\u0026 vite build",
+                                          "test":  "vitest",
+                                          "lint":  "eslint . --ext ts,tsx",
+                                          "format":  "prettier --write ."
+                                      },
+                          "docker":  true,
+                          "ci":  true,
+                          "verified":  "2026-10-11 VERIFIED: npm install, build, lint, 3/3 vitest, rendered; Docker image built and served via nginx (root + SPA fallback + assets 200)"
+                      },
+                      {
+                          "id":  "vue",
+                          "name":  "Vue Template",
+                          "description":  "Vue 3 + Vite + TypeScript + Tailwind CSS + Pinia + Vue Router",
+                          "version":  "1.0.0",
+                          "path":  "templates/vue",
+                          "stack":  [
+                                        "vue",
+                                        "vite",
+                                        "typescript",
+                                        "tailwind",
+                                        "pinia",
+                                        "vue-router"
+                                    ],
+                          "category":  "frontend",
+                          "features":  [
+                                           "Composition API with \u003cscript setup\u003e",
+                                           "TypeScript strict mode",
+                                           "Tailwind CSS v3",
+                                           "Pinia state management",
+                                           "Vue Router 4",
+                                           "Vitest + Vue Test Utils",
+                                           "ESLint + Prettier",
+                                           "GitHub Actions CI"
+                                       ],
+                          "requirements":  [
+                                               "Node.js 20+",
+                                               "npm 10+"
+                                           ],
+                          "scripts":  {
+                                          "dev":  "vite",
+                                          "build":  "vue-tsc \u0026\u0026 vite build",
+                                          "test":  "vitest",
+                                          "lint":  "eslint . --ext .vue,.ts,.tsx",
+                                          "format":  "prettier --write ."
+                                      },
+                          "docker":  true,
+                          "ci":  true,
+                          "verified":  "2026-10-11 VERIFIED: npm install, build, lint, 6/6 vitest, rendered; Docker image built and served via nginx (root + deep route /about 200)"
+                      },
+                      {
+                          "id":  "go",
+                          "name":  "Go Template",
+                          "description":  "Go HTTP API with Chi router, SQLC, PostgreSQL, and clean architecture",
+                          "version":  "1.0.0",
+                          "path":  "templates/go",
+                          "stack":  [
+                                        "go",
+                                        "chi",
+                                        "sqlc",
+                                        "postgresql",
+                                        "docker"
+                                    ],
+                          "category":  "backend",
+                          "features":  [
+                                           "Chi router",
+                                           "SQLC for type-safe SQL",
+                                           "PostgreSQL with pgx/v5",
+                                           "Clean architecture (cmd/internal/pkg)",
+                                           "Docker + docker-compose",
+                                           "Goose for migrations",
+                                           "Air for hot reload",
+                                           "Go test + testify",
+                                           "GitHub Actions CI",
+                                           "OpenAPI/Swagger ready"
+                                       ],
+                          "requirements":  [
+                                               "Go 1.22+",
+                                               "Docker",
+                                               "PostgreSQL (via Docker)"
+                                           ],
+                          "scripts":  {
+                                          "dev":  "air",
+                                          "build":  "go build -o bin/server ./cmd/server",
+                                          "test":  "go test -v ./...",
+                                          "sqlc":  "sqlc generate",
+                                          "docker:up":  "docker-compose up -d"
+                                      },
+                          "docker":  true,
+                          "ci":  true,
+                          "verified":  "2026-10-11 VERIFIED: go build, vet, gofmt, tests; Docker image built; server ran against real PostgreSQL (goose migration), create/list/get/404/409 exercised over HTTP"
+                      },
+                      {
+                          "id":  "rust",
+                          "name":  "Rust Template",
+                          "description":  "Rust async HTTP API with Axum, SQLx, PostgreSQL, and clean architecture",
+                          "version":  "1.0.0",
+                          "path":  "templates/rust",
+                          "stack":  [
+                                        "rust",
+                                        "axum",
+                                        "sqlx",
+                                        "postgresql",
+                                        "tokio",
+                                        "tower"
+                                    ],
+                          "category":  "backend",
+                          "features":  [
+                                           "Axum router with Tower middleware",
+                                           "SQLx compile-time checked queries",
+                                           "PostgreSQL with async pgx",
+                                           "Tokio runtime",
+                                           "Thiserror + Anyhow for errors",
+                                           "Tracing for structured logging",
+                                           "Utoipa for OpenAPI/Swagger",
+                                           "Cargo watch for hot reload",
+                                           "Docker + docker-compose",
+                                           "GitHub Actions CI"
+                                       ],
+                          "requirements":  [
+                                               "Rust 1.75+",
+                                               "Docker",
+                                               "PostgreSQL (via Docker)"
+                                           ],
+                          "scripts":  {
+                                          "dev":  "cargo watch -x run",
+                                          "build":  "cargo build --release",
+                                          "test":  "cargo test",
+                                          "sqlx:prepare":  "cargo sqlx prepare",
+                                          "sqlx:migrate":  "sqlx migrate run",
+                                          "docker:up":  "docker-compose up -d",
+                                          "fmt":  "cargo fmt",
+                                          "clippy":  "cargo clippy -- -D warnings"
+                                      },
+                          "docker":  true,
+                          "ci":  true,
+                          "verified":  "2026-10-11 VERIFIED: cargo build, 10/10 tests, clippy, fmt; Docker image built; server ran against real PostgreSQL (sqlx migrate), create/list/health exercised over HTTP"
+                      },
+                      {
+                          "id":  "django",
+                          "name":  "Django Template",
+                          "description":  "Django REST Framework API with PostgreSQL, Celery, Redis, and clean architecture",
+                          "version":  "1.0.0",
+                          "path":  "templates/django",
+                          "stack":  [
+                                        "django",
+                                        "djangorestframework",
+                                        "postgresql",
+                                        "celery",
+                                        "redis",
+                                        "docker"
+                                    ],
+                          "category":  "fullstack",
+                          "features":  [
+                                           "Django 5.x LTS",
+                                           "Django REST Framework",
+                                           "Custom user model (email-based)",
+                                           "PostgreSQL",
+                                           "Celery + Redis for async tasks",
+                                           "Django-allauth for auth",
+                                           "SimpleJWT for JWT tokens",
+                                           "drf-spectacular for OpenAPI",
+                                           "Django-filter for filtering",
+                                           "Pytest for testing",
+                                           "Black + Ruff for formatting",
+                                           "Docker + docker-compose",
+                                           "GitHub Actions CI"
+                                       ],
+                          "requirements":  [
+                                               "Python 3.11+",
+                                               "Docker",
+                                               "PostgreSQL (via Docker)",
+                                               "Redis (via Docker)"
+                                           ],
+                          "scripts":  {
+                                          "dev":  "python manage.py runserver",
+                                          "test":  "pytest",
+                                          "test:coverage":  "pytest --cov=apps --cov-report=html",
+                                          "lint":  "ruff check . \u0026\u0026 black --check .",
+                                          "format":  "ruff check --fix . \u0026\u0026 black .",
+                                          "migrate":  "python manage.py migrate",
+                                          "makemigrations":  "python manage.py makemigrations",
+                                          "celery":  "celery -A config worker -l info",
+                                          "docker:up":  "docker-compose up -d"
+                                      },
+                          "docker":  true,
+                          "ci":  true,
+                          "verified":  "2026-10-11 VERIFIED: pip install, manage.py check, ruff, black, 9/9 pytest; Docker image built; migrate applied to real PostgreSQL; gunicorn serves, OpenAPI schema 200, JWT endpoint 401 on bad creds"
+                      }
+                  ],
+    "categories":  {
+                       "frontend":  [
+                                        "react",
+                                        "vue"
+                                    ],
+                       "backend":  [
+                                       "go",
+                                       "rust"
+                                   ],
+                       "fullstack":  [
+                                         "django"
+                                     ]
+                   },
+    "usage":  {
+                  "description":  "Templates are ready-to-use project starters. Copy the template directory to your project location and customize.",
+                  "steps":  [
+                                "1. Choose a template from the list above",
+                                "2. Copy the template: `cp -r templates/\u003ctemplate-id\u003e my-project`",
+                                "3. Navigate to project: `cd my-project`",
+                                "4. Install dependencies and configure environment",
+                                "5. Start development server using the \u0027dev\u0027 script"
+                            ],
+                  "examples":  {
+                                   "react":  "cp -r templates/react my-react-app \u0026\u0026 cd my-react-app \u0026\u0026 npm install \u0026\u0026 npm run dev",
+                                   "vue":  "cp -r templates/vue my-vue-app \u0026\u0026 cd my-vue-app \u0026\u0026 npm install \u0026\u0026 npm run dev",
+                                   "go":  "cp -r templates/go my-go-api \u0026\u0026 cd my-go-api \u0026\u0026 docker-compose up -d \u0026\u0026 air",
+                                   "rust":  "cp -r templates/rust my-rust-api \u0026\u0026 cd my-rust-api \u0026\u0026 docker-compose up -d \u0026\u0026 cargo watch -x run",
+                                   "django":  "cp -r templates/django my-django-api \u0026\u0026 cd my-django-api \u0026\u0026 docker-compose up -d"
+                               }
+              }
+}

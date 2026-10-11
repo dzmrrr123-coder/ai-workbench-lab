@@ -1,0 +1,186 @@
+{
+    "status":  "PILOT_BLOCKED",
+    "statusReason":  "Distribution complete and verified against the hosted private repository. Pilot identity resolved and verified; the read-only invitation is blocked only on GitHub credentials.",
+    "repository":  {
+                       "created":  true,
+                       "kind":  "hosted private repository",
+                       "url":  "https://github.com/dzmrrr123-coder/wb-doctrine-pilot",
+                       "private":  true,
+                       "privacyEvidence":  "anonymous repository page returned 404; anonymous tag-archive download returned 404; authenticated push and clone both succeeded",
+                       "hostedProvider":  true,
+                       "hostedProviderNote":  "Git Credential Manager was already installed and authenticated at system level; no provider CLI was installed and no credentials were requested in chat",
+                       "localOfflineMirror":  "pilot-distribution/private-remote/wb-doctrine-pilot.git",
+                       "branch":  "main",
+                       "tag":  "v1.1.0",
+                       "commit":  "e6e1849c982102c7da73c9cb6a076bf802e6b8f6",
+                       "tagObject":  "5db4353397100d942dcbbff5f78083f6313f5094",
+                       "tagPeelsToCommit":  true,
+                       "remoteVerified":  true,
+                       "rejectedDestination":  {
+                                                   "url":  "https://github.com/dzmrrr123-coder/ai-inpes",
+                                                   "visibility":  "Public",
+                                                   "action":  "NOT pushed to",
+                                                   "reason":  "the package is unsigned; repository access control is the only publisher control, and a public repository removes it. Pushing first and privatizing later would create a window where the payload is already public and cannot be recalled."
+                                               },
+                       "preReleaseRefDiscarded":  {
+                                                      "commit":  "abfe20735b140b5da120b0ef41e44cdaed1e624a",
+                                                      "reason":  "runtime fell back to a developer-machine absolute path; clean-clone verification failed closed",
+                                                      "consumers":  "none; nothing had been fetched externally at that point",
+                                                      "record":  "pilot-distribution/PRE-RELEASE-REF-RECORD.txt"
+                                                  }
+                   },
+    "access":  {
+                   "invited":  false,
+                   "readOnly":  false,
+                   "blocker":  "adding a collaborator needs an authenticated GitHub API call with repo write scope; no GITHUB_TOKEN/GH_TOKEN, gh not installed, and the Git Credential Manager secret was deliberately not extracted",
+                   "preparedInstruction":  "read-only access; no admin, write, maintain, or owner; verify the level after granting and confirm no other collaborators were added",
+                   "pilotUser":  "dzamar",
+                   "identityVerified":  "yes - https://github.com/dzamar resolves (HTTP 200), real account",
+                   "inviteBlocker":  "adding a collaborator needs an authenticated GitHub API call with repo write scope; no GITHUB_TOKEN/GH_TOKEN, gh not installed, and the Git Credential Manager secret was deliberately not extracted"
+               },
+    "cleanClone":  true,
+    "cleanCloneVerifiedFrom":  "hosted URL",
+    "consumerInstall":  true,
+    "pilotVerified":  false,
+    "pilotActive":  false,
+    "globalMutation":  false,
+    "checks":  {
+                   "releaseArtifactPrecheck":  "22/22",
+                   "cleanCloneVerificationHosted":  "24/24",
+                   "consumerInstallAndSmokeHosted":  "32/32",
+                   "cleanCloneVerificationLocalMirror":  "22/22",
+                   "consumerInstallAndSmokeLocalMirror":  "31/31",
+                   "verify":  "443/443",
+                   "verifyV4":  "204/204",
+                   "productCore":  "71/71",
+                   "snapshotChain":  "27/27",
+                   "productTrack":  "25/25",
+                   "lifecycleDrills":  "14/14",
+                   "realLifecycle":  "45/45",
+                   "pilotPackage":  "24/24",
+                   "decisionUI":  "19/19",
+                   "pilotRepo":  "14/14",
+                   "pilotSmoke":  "27/27",
+                   "assertionsWeakened":  0,
+                   "allFresh":  true
+               },
+    "artifact":  {
+                     "packageId":  "wb-doctrine-pilot-1.1.0",
+                     "archiveSha256":  "d82ce8bd884553cb39873da6a81ae3fa9af15faadc8b2c7ea8cb0a2275e7fa38",
+                     "archiveBytes":  81042,
+                     "installableDoctrineFiles":  24,
+                     "shippedRuntimeFiles":  10,
+                     "repositoryFiles":  42,
+                     "signed":  false,
+                     "signatureLimitation":  "the checksum proves the file is unchanged relative to a known artifact; it does not prove publisher authenticity",
+                     "runtimeRefusesWithoutShippedCore":  true,
+                     "buildMachinePathsInShippedCode":  0,
+                     "executableContentInInstallablePayload":  0
+                 },
+    "security":  {
+                     "secrets":  0,
+                     "telemetry":  false,
+                     "autoUpdate":  false,
+                     "credentialsInRepository":  false,
+                     "credentialsRequestedInChat":  false,
+                     "networkBehavior":  "none",
+                     "lineEndingsPreserved":  "byte-exact via .gitattributes (* -text); without it a Windows clone would rewrite LF-\u003eCRLF and every manifest hash would mismatch, reading as a tampered download",
+                     "installerAllowlistWidened":  false,
+                     "labRuntimeFallback":  "removed from the released file; the shipped runtime refuses to run without its own core folder"
+                 },
+    "globalImmutability":  {
+                               "agentsMd":  "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+                               "opencodeJsonc":  "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+                               "orchestrator":  "0BFA9C884E506C59D6E8EFCF5291A09081BAEFED71EFBC01362C59DA75B1BA28",
+                               "byteIdenticalToPrePilot":  true,
+                               "registrationArtifact":  "absent",
+                               "installArtifact":  "absent",
+                               "pilotInstallInLocalAppData":  "absent",
+                               "permissionChanged":  false
+                           },
+    "state":  {
+                  "PACKAGE_READY":  "YES",
+                  "DISTRIBUTION_READY":  "YES",
+                  "DISTRIBUTED":  "YES - pushed to the hosted private repository; remote tag, remote refs, and byte-exact remote content verified from a fresh clone of the hosted URL (24/24)",
+                  "INSTALLED":  "NO - no real pilot machine; the consumer rehearsal used a disposable temp target on the developer machine",
+                  "PILOT_VERIFIED":  "NO - requires a real pilot install on a pilot machine",
+                  "PILOT_ACTIVE":  "NO - no pilot user interaction has occurred"
+              },
+    "humanBlockers":  [
+                          {
+                              "id":  "HB-1",
+                              "blocker":  "Hosted private repository authentication",
+                              "status":  "RESOLVED",
+                              "note":  "Git Credential Manager was already available. Repository created, pushed, tagged, and verified. The public repository offered earlier was deliberately rejected and NOT pushed to."
+                          },
+                          {
+                              "id":  "HB-2-PARTIAL",
+                              "blocker":  "Pilot identity resolved to dzamar (verified real account). Remaining: grant read-only access, which needs a GitHub credential or a manual invite in the repository settings.",
+                              "severity":  "external access credential",
+                              "prepared":  "Settings -\u003e Collaborators -\u003e Add people -\u003e dzamar -\u003e Read; then verify repository still private and no other collaborator added"
+                          }
+                      ],
+    "pendingHumanAction":  [
+                               "invite dzamar to dzmrrr123-coder/wb-doctrine-pilot with read-only access (Settings -\u003e Collaborators -\u003e Add people)",
+                               "verify afterwards: repository still private (anonymous page and tag archive both 404), dzamar has Read only, no other collaborators",
+                               "pilot then clones, verifies the checksum, installs, and returns wb diagnose -Detail output"
+                           ],
+    "issues":  [
+                   {
+                       "id":  1,
+                       "title":  "pre-release runtime fell back to a developer-machine absolute path",
+                       "class":  "DISTRIBUTION ISSUE",
+                       "status":  "FIXED",
+                       "guard":  "clean-clone verification fails closed on any build-machine path; the shipped runtime refuses to run without its own core folder"
+                   },
+                   {
+                       "id":  2,
+                       "title":  "core.autocrlf would rewrite LF-\u003eCRLF on clone, invalidating every manifest hash",
+                       "class":  "DISTRIBUTION ISSUE",
+                       "status":  "FIXED",
+                       "guard":  ".gitattributes with * -text; byte-exactness asserted in clean-clone verification"
+                   },
+                   {
+                       "id":  3,
+                       "title":  "consumer assertion expected the warning heading for an integrity break",
+                       "class":  "EVIDENCE GAP",
+                       "status":  "FIXED",
+                       "guard":  "assertion now checks plain language, the human route, and BROKEN status"
+                   },
+                   {
+                       "id":  4,
+                       "title":  "after removing the absolute-path fallback, the LAB harness and the shipped CLI could not agree on where the core modules live",
+                       "class":  "CONSISTENCY",
+                       "status":  "FIXED",
+                       "guard":  "an explicit -Core parameter lets the harness point at LAB modules while the released file resolves its core relative to itself and refuses to guess; pilot-visible behaviour in v1.1.0 is unchanged"
+                   },
+                   {
+                       "id":  5,
+                       "title":  "a public repository was supplied as the destination",
+                       "class":  "SECURITY",
+                       "status":  "AVOIDED",
+                       "guard":  "visibility probed before push; the public repository was rejected rather than pushed to and privatized afterwards"
+                   }
+               ],
+    "cleanup":  {
+                    "disposableTempTargetsRemoved":  true,
+                    "tempPilotDirsRemaining":  0,
+                    "hostedCleanCloneRemoved":  true,
+                    "retained":  [
+                                     "four evidence files",
+                                     "four verification harnesses",
+                                     "pre-release ref record",
+                                     "staging tree",
+                                     "local offline mirror"
+                                 ]
+                },
+    "unknowns":  [
+                     "whether real pilot users find the plain-language diagnosis clear",
+                     "whether pilots understand when -Source is needed",
+                     "whether an unsigned package is acceptable to pilot users",
+                     "whether doctrine+diagnostics scope matches pilot expectations of a Workbench",
+                     "cross-OS behaviour (untested by decision D-01)",
+                     "Esc-level cancel is not machine-exercised"
+                 ],
+    "nextOperationalStep":  "human grants dzamar read-only access; pilot installs and returns diagnose output"
+}

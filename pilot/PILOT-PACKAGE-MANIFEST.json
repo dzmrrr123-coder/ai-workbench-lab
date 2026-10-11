@@ -1,0 +1,91 @@
+{
+    "product":  "Global AI Workbench - Windows Pilot",
+    "version":  "1.1.0",
+    "targetOs":  "Windows (pilot decision D-01: Windows-first)",
+    "packageId":  "wb-doctrine-pilot-1.1.0",
+    "builtAt":  "2026-10-01",
+    "integrity":  {
+                      "archive":  "wb-doctrine-pilot-1.1.0.zip",
+                      "archiveSha256":  "7dd9aae6383061c55afb170192b76f4e05b6fe968511cbce618390ff8b5b1367",
+                      "archiveBytes":  83105,
+                      "checksumFile":  "wb-doctrine-pilot-1.1.0.zip.sha256",
+                      "checksumFormat":  "sha256sum-compatible",
+                      "manifest":  "PACKAGE-MANIFEST.txt",
+                      "manifestSha256":  "efe2078db4ecc7e205c1ac45d2347139a63e18bb95edf4b5ed41835c11430ef0",
+                      "payloadFileCount":  24,
+                      "runtimeFileCount":  10,
+                      "packageFileCount":  35,
+                      "signed":  false,
+                      "signatureNote":  "checksum proves the file is unchanged, not that it is authentically from the publisher"
+                  },
+    "layout":  {
+                   "doctrine":  "installed by the pilot (extension allowlist: .md/.json/.jsonc/.txt)",
+                   "wb-runtime":  "separate product component that the pilot runs; NOT installed",
+                   "rationale":  "the installer refuses executable content by design; widening that allowlist would be a security-posture change, so the runtime ships separately (N1 keeps product mode separate)"
+               },
+    "sourceBaseline":  {
+                           "agentsMd":  "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+                           "opencodeJsonc":  "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+                           "orchestrator":  "0BFA9C884E506C59D6E8EFCF5291A09081BAEFED71EFBC01362C59DA75B1BA28",
+                           "note":  "AGENTS.md and opencode.jsonc are byte-identical to pre-pilot state; no global mutation"
+                       },
+    "excluded":  [
+                     "opencode.jsonc (permission model is developer-owned, N1)",
+                     "secrets, .env, keys, certificates",
+                     "node_modules, lockfiles",
+                     "harness scripts, transcripts, fixtures, dev logs"
+                 ],
+    "supportPosture":  {
+                           "channel":  "one command: wb diagnose -Detail; its output is the support ticket",
+                           "firstResponse":  "ask for the diagnose output before asking questions",
+                           "escalation":  "HUMAN-class repair, trust events, and policy questions reach a human"
+                       },
+    "knownLimitations":  [
+                             "Windows-only evidence (single OS)",
+                             "unsigned package: checksum only, no publisher authenticity",
+                             "removing the newest restore point is indistinguishable from retention",
+                             "payload ships doctrine + diagnostics; it does not install a full assistant runtime",
+                             "snapshot chain head lives in the target\u0027s own snapshots dir"
+                         ],
+    "rollbackAvailability":  {
+                                 "mechanism":  "hash-chained restore points (decision D-02)",
+                                 "record":  "chain.json { seq, prev, contentHash }",
+                                 "retention":  "3 true snapshots; older ones moved to _retired-*",
+                                 "failClosed":  true,
+                                 "silentRollbackOverTamperedHistory":  false,
+                                 "verifiedBy":  "snapshot chain harness 27/27"
+                             },
+    "verification":  {
+                         "pilotPackage":  "24/24",
+                         "realLifecycle":  "45/45",
+                         "snapshotChain":  "27/27",
+                         "productCore":  "71/71",
+                         "productTrack":  "25/25",
+                         "lifecycleDrills":  "14/14",
+                         "decisionUI":  "19/19",
+                         "verify":  "443/443",
+                         "verifyV4":  "204/204"
+                     },
+    "humanDecisions":  [
+                           {
+                               "id":  "N1",
+                               "decision":  "local-first, Windows-first, no telemetry; developer mode allow-all separate from product mode"
+                           },
+                           {
+                               "id":  "X1",
+                               "decision":  "wb diagnose / --detail / --repair as the diagnostics surface"
+                           },
+                           {
+                               "id":  "X4",
+                               "decision":  "balanced bounded auto-repair; ambiguous classes stay human-required"
+                           },
+                           {
+                               "id":  "D-01",
+                               "decision":  "Pilot Windows-first"
+                           },
+                           {
+                               "id":  "D-02",
+                               "decision":  "Snapshot trust via hash-chain, not signing"
+                           }
+                       ]
+}

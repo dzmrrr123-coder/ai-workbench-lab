@@ -1,0 +1,16 @@
+{
+  "name": "react-template",
+  "description": "React + Vite + TypeScript + Tailwind CSS + ESLint/Prettier",
+  "version": "1.0.0",
+  "stack": ["react", "vite", "typescript", "tailwind"],
+  "features": ["Hot Module Replacement", "TypeScript strict mode", "Tailwind CSS v4", "ESLint + Prettier", "Vitest + React Testing Library", "Path aliases (@/)", "GitHub Actions CI"],
+  "requirements": ["Node.js 20+", "npm 10+"],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "lint": "eslint . --ext ts,tsx",
+    "format": "prettier --write ."
+  }
+}

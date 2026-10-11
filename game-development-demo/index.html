@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HENTI! — hentikan garis di zona</title>
+<style>
+  html,body{margin:0;height:100%;background:#0B0E13;overflow:hidden;
+    touch-action:none;overscroll-behavior:none;
+    font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Game HENTI: hentikan garis yang bergerak di dalam zona hijau, bisa dimainkan dengan tap atau spasi"></canvas>
+<script>
+(function(){
+"use strict";
+
+/* ---- constants: from DESIGN-DIRECTION.md ---- */
+var W=420, H=720;
+var RAIL_X=W/2, RAIL_W=26, RAIL_Y0=170, RAIL_Y1=610, L=RAIL_Y1-RAIL_Y0;
+var ZONE_START=130, ZONE_MIN=36, ZONE_STEP=7;
+var SPEED_START=300, SPEED_MAX=760, SPEED_STEP=28;
+var HIT_PTS=12, PERFECT_PTS=30, OVER_LOCK=500;
+var C={bg:"#0B0E13", rail:"#1A2029", edge:"#232A35", zone:"#35E08A",
+  perfect:"#FFC53D", marker:"#FF5C5C", danger:"#FF4757",
+  text:"#E8EDF5", muted:"#6E7889", white:"#FFFFFF"};
+var FM='ui-monospace,Consolas,"Courier New",monospace';
+var FS='-apple-system,"Segoe UI",system-ui,sans-serif';
+
+/* ---- state ---- */
+var state="ready";              /* ready | play | over */
+var score=0, best=0, newBest=false, hits=0;
+var zs=ZONE_START, zc=L/2, speed=SPEED_START;
+var marker=0, dir=1;
+var particles=[], popups=[];
+var shake=0, flashA=0, flashC=C.white;
+var overAt=0, t0=performance.now(), lastT=t0;
+var AC=null;
+
+try{ best=parseInt(localStorage.getItem("henti-best-v1")||"0",10)||0; }catch(e){}
+
+var canvas=document.getElementById("c"), ctx=canvas.getContext("2d");
+
+/* ---- sizing: logical 420x720 -> fit window, DPR-aware ---- */
+function fit(){
+  var s=Math.min(window.innerWidth/W, window.innerHeight/H);
+  var cw=Math.max(1,Math.round(W*s)), ch=Math.max(1,Math.round(H*s));
+  var dpr=window.devicePixelRatio||1;
+  canvas.style.width=cw+"px"; canvas.style.height=ch+"px";
+  canvas.width=Math.round(cw*dpr); canvas.height=Math.round(ch*dpr);
+}
+window.addEventListener("resize",fit); fit();
+
+/* ---- audio (lazy, guarded) ---- */
+function beep(freq,dur,type,vol,slide){
+  try{
+    if(!AC){ var Ctor=window.AudioContext||window.webkitAudioContext; if(!Ctor) return; AC=new Ctor(); }
+    if(AC.state==="suspended") AC.resume();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"square"; o.frequency.setValueAtTime(freq,AC.currentTime);
+    if(slide) o.frequency.exponentialRampToValueAtTime(slide,AC.currentTime+dur);
+    g.gain.setValueAtTime(vol||0.04,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+
+/* ---- game flow ---- */
+function placeZone(){
+  for(var i=0;i<10;i++){
+    var c=zs/2+14+Math.random()*(L-zs-28);
+    if(Math.abs(c-marker)>zs*0.9){ zc=c; return; }
+  }
+  zc=zs/2+14+Math.random()*(L-zs-28);
+}
+function reset(){
+  score=0; hits=0; zs=ZONE_START; speed=SPEED_START; newBest=false;
+  particles=[]; popups=[]; shake=0; flashA=0;
+  marker=Math.random()<0.5?0:L; dir=marker===0?1:-1;
+  placeZone(); state="play";
+}
+function burst(px,py,n,col){
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, v=80+Math.random()*220;
+    particles.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,
+      life:0.55,max:0.55,c:col,s:3+Math.random()*4});
+  }
+}
+function popup(txt,col){ popups.push({y:RAIL_Y0+marker,txt:txt,c:col,life:0.9,max:0.9}); }
+
+function tap(){
+  var now=performance.now();
+  if(state==="ready"){ reset(); beep(520,0.06,"square",0.05); return; }
+  if(state==="over"){ if(now-overAt<OVER_LOCK) return; reset(); beep(520,0.06,"square",0.05); return; }
+  var inZ=marker>=zc-zs/2 && marker<=zc+zs/2;
+  var perfect=inZ && Math.abs(marker-zc)<=zs*0.15;
+  if(inZ){
+    hits++;
+    score+=perfect?PERFECT_PTS:HIT_PTS;
+    burst(RAIL_X,RAIL_Y0+marker,perfect?16:9,perfect?C.perfect:C.zone);
+    popup((perfect?"+"+PERFECT_PTS+" PERFECT":"+"+HIT_PTS),perfect?C.perfect:C.zone);
+    flashC=perfect?C.perfect:C.white; flashA=perfect?0.22:0.12;
+    beep(perfect?700:420+Math.min(hits,20)*22,0.07,"square",0.045);
+    zs=Math.max(ZONE_MIN,zs-ZONE_STEP);
+    speed=Math.min(SPEED_MAX,speed+SPEED_STEP);
+    placeZone();
+  }else{
+    state="over"; overAt=now; shake=16; flashC=C.danger; flashA=0.5;
+    beep(150,0.3,"sawtooth",0.05,60);
+    if(score>best){ best=score; newBest=true; try{localStorage.setItem("henti-best-v1",String(best));}catch(e){} }
+  }
+}
+
+/* ---- input ---- */
+window.addEventListener("pointerdown",function(e){ e.preventDefault(); tap(); },{passive:false});
+window.addEventListener("keydown",function(e){
+  if(e.code==="Space"||e.code==="Enter"||e.code==="KeyJ"){ e.preventDefault(); tap(); }
+});
+
+/* ---- update ---- */
+function update(dt,t){
+  if(state!=="over"){
+    marker+=dir*speed*dt;
+    if(marker>L){ marker=L; dir=-1; }
+    if(marker<0){ marker=0; dir=1; }
+  }
+  var i;
+  for(i=particles.length-1;i>=0;i--){
+    var p=particles[i];
+    p.life-=dt; if(p.life<=0){ particles.splice(i,1); continue; }
+    p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=520*dt;
+  }
+  for(i=popups.length-1;i>=0;i--){
+    var q=popups[i]; q.life-=dt; q.y-=46*dt;
+    if(q.life<=0) popups.splice(i,1);
+  }
+  shake*=Math.exp(-dt*9); if(shake<0.3) shake=0;
+  flashA*=Math.exp(-dt*7); if(flashA<0.01) flashA=0;
+}
+
+/* ---- draw ---- */
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function txt(s,x,y,font,col,align){
+  ctx.font=font; ctx.fillStyle=col; ctx.textAlign=align||"center";
+  ctx.textBaseline="alphabetic"; ctx.fillText(s,x,y);
+}
+function draw(t){
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+  var sx=shake?(Math.random()-0.5)*shake:0, sy=shake?(Math.random()-0.5)*shake:0;
+  ctx.save(); ctx.translate(sx,sy);
+
+  ctx.fillStyle=C.bg; ctx.fillRect(-20,-20,W+40,H+40);
+  var g=ctx.createRadialGradient(RAIL_X,390,20,RAIL_X,390,300);
+  g.addColorStop(0,"rgba(232,237,245,0.05)"); g.addColorStop(1,"rgba(232,237,245,0)");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  /* rail */
+  rr(RAIL_X-RAIL_W/2,RAIL_Y0,RAIL_W,L,RAIL_W/2);
+  ctx.fillStyle=C.rail; ctx.fill();
+  ctx.strokeStyle=C.edge; ctx.lineWidth=2; ctx.stroke();
+
+  /* zone + perfect core */
+  rr(RAIL_X-22,RAIL_Y0+zc-zs/2,44,zs,9);
+  ctx.fillStyle=C.zone; ctx.fill();
+  var pw=Math.max(14,zs*0.3);
+  rr(RAIL_X-15,RAIL_Y0+zc-pw/2,30,pw,5);
+  ctx.fillStyle=C.perfect; ctx.fill();
+
+  /* marker */
+  var my=RAIL_Y0+marker;
+  rr(RAIL_X-40,my-5,80,10,5);
+  ctx.fillStyle=C.marker; ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.85)";
+  ctx.fillRect(RAIL_X-14,my-1,28,2);
+
+  /* particles */
+  for(var i=0;i<particles.length;i++){
+    var p=particles[i];
+    ctx.globalAlpha=Math.max(0,p.life/p.max);
+    ctx.fillStyle=p.c; ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
+  }
+  ctx.globalAlpha=1;
+
+  /* popups */
+  for(var j=0;j<popups.length;j++){
+    var q=popups[j];
+    ctx.globalAlpha=Math.max(0,q.life/q.max);
+    txt(q.txt,RAIL_X,q.y,"700 20px "+FM,q.c);
+  }
+  ctx.globalAlpha=1;
+
+  /* HUD */
+  txt("BEST "+best,24,42,"600 14px "+FS,C.muted,"left");
+  txt(String(score),RAIL_X,106,"800 64px "+FM,C.text);
+  if(hits>0){
+    var pulse=1+0.08*Math.sin((t-t0)/160);
+    ctx.save(); ctx.translate(RAIL_X,655); ctx.scale(pulse,pulse);
+    txt("x"+hits,0,0,"800 28px "+FM,C.perfect);
+    ctx.restore();
+  }
+  if(state==="play"){
+    txt("TAP / SPASI — berhenti di zona",
+        RAIL_X,692,"500 15px "+FS,C.muted);
+  }
+
+  /* overlays */
+  if(state==="ready"){
+    ctx.fillStyle="rgba(11,14,19,0.86)"; ctx.fillRect(0,0,W,H);
+    txt("HENTI!",RAIL_X,300,"800 84px "+FM,C.text);
+    txt("berhentikan garis di zona hijau",RAIL_X,352,"500 17px "+FS,C.zone);
+    if(best>0) txt("rekor: "+best,RAIL_X,412,"600 16px "+FM,C.muted);
+    ctx.globalAlpha=0.55+0.45*Math.sin((t-t0)/380);
+    txt("TAP ATAU SPASI UNTUK MULAI",RAIL_X,560,"700 18px "+FS,C.perfect);
+    ctx.globalAlpha=1;
+  }else if(state==="over"){
+    ctx.fillStyle="rgba(11,14,19,0.87)"; ctx.fillRect(0,0,W,H);
+    txt("MELESET!",RAIL_X,290,"800 62px "+FM,C.danger);
+    txt(String(score),RAIL_X,390,"800 72px "+FM,C.text);
+    txt("skor",RAIL_X,424,"500 14px "+FS,C.muted);
+    if(newBest) txt("REKOR BARU!",RAIL_X,470,"800 22px "+FM,C.perfect);
+    else txt("rekor: "+best,RAIL_X,470,"600 16px "+FM,C.muted);
+    ctx.globalAlpha=0.55+0.45*Math.sin((t-t0)/380);
+    txt("TAP UNTUK MAIN LAGI",RAIL_X,560,"700 18px "+FS,C.text);
+    ctx.globalAlpha=1;
+  }
+
+  /* flash */
+  if(flashA>0){ ctx.globalAlpha=flashA; ctx.fillStyle=flashC; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1; }
+  ctx.restore();
+}
+
+/* ---- loop ---- */
+function frame(t){
+  var dt=Math.min(0.05,(t-lastT)/1000); lastT=t;
+  update(dt,t); draw(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---- read-only hook for automated verification ---- */
+window.__henti=function(){
+  return {state:state,score:score,best:best,hits:hits,
+    marker:marker,zone:[zc-zs/2,zc+zs/2],speed:speed};
+};
+})();
+</script>
+</body>
+</html>

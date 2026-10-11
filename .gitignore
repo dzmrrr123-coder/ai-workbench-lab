@@ -1,0 +1,65 @@
+# Skill usage tracking (generated locally, not committed)
+skill-usage.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+!*.log.md
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# --- lab noise: not source, do not track ---
+#
+# The lab is ~66 MB, and almost none of it is code. These are either
+# disposable by design (README: "Fixtures are disposable and intentionally
+# defective"), tool output, or historical snapshots. Tracking them would make
+# every commit slow and every diff meaningless.
+
+# Disposable, intentionally-defective probe targets (26 MB)
+fixtures/
+
+# Evidence output produced by canary.ps1 / wb-check.ps1
+results/
+
+# Playwright scratch output
+.playwright-mcp/
+.commandcode/
+
+# Rollback + baseline snapshots of the global config tree
+rollback-*/
+baseline*/
+backups/
+_archive/
+
+# Local python venvs and node builds from template verification
+.venv/
+node_modules/
+dist/
+target/
+__pycache__/
+*.py[cod]
+
+# Never commit env files. Two exist in the lab as deliberate fake fixtures for
+# a secret-scanning probe; they are excluded anyway so a real .env can never
+# be added by accident.
+.env
+.env.*
+!.env.example
+
+# Blender binaries (design artefacts, not source)
+*.blend
+*.blend1
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini

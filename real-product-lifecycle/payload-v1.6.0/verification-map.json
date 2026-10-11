@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "purpose": "Machine-readable minimum verification evidence per change type. Referenced by skills/delivery-gate/SKILL.md section 8. This file previously did not exist while that instruction pointed at it, which is a standing instruction to consult an absent file - a direct hallucination trigger. AGENTS.md section 7 table stays the floor; this map is the more specific record and never a licence to verify less.",
+  "evidenceStates": [
+    "NO_EVIDENCE",
+    "FRESH",
+    "REUSABLE",
+    "STALE",
+    "INVALID"
+  ],
+  "claimStates": [
+    "OBSERVED",
+    "VERIFIED",
+    "EXECUTED",
+    "INFERRED",
+    "ASSUMED",
+    "RECOMMENDED",
+    "UNVERIFIED",
+    "CONTRADICTED",
+    "UNKNOWN"
+  ],
+  "modality": {
+    "read": "inspect a file, diff, or config value; proves content, never runtime behavior",
+    "run": "execute a command or test and read its output; required for any behavioral claim",
+    "render": "render the UI in a browser; required for any layout, contrast, focus-order, or responsive claim",
+    "query": "read live state from a system (db, api, process, filesystem)"
+  },
+  "dimensions": [
+    "functionality",
+    "user-experience",
+    "visual-quality",
+    "responsive",
+    "accessibility",
+    "security",
+    "data",
+    "performance",
+    "integration",
+    "observability",
+    "deployment",
+    "documentation",
+    "regression-risk"
+  ],
+  "changeTypes": {
+    "docs-wording": {
+      "tier": "FAST",
+      "dimensions": ["documentation"],
+      "minimumEvidence": "read the diff",
+      "modality": ["read"],
+      "claimLimit": "You may assert what the text now says. You may NOT assert that any behavior, build, or render is correct."
+    },
+    "copy-or-style-tokens": {
+      "tier": "FAST",
+      "dimensions": ["documentation", "visual-quality"],
+      "minimumEvidence": "read the diff, plus the project build when tokens or styles are compiled",
+      "modality": ["read", "run"],
+      "claimLimit": "A diff read is sufficient for WHAT changed. It is never evidence for how it LOOKS: contrast, hierarchy, spacing, and overflow are UNVERIFIED until rendered."
+    },
+    "backend-logic": {
+      "tier": "STANDARD",
+      "dimensions": ["functionality", "regression-risk"],
+      "minimumEvidence": "smallest relevant test first, then the relevant suite",
+      "modality": ["run"],
+      "claimLimit": "Report the executed test count. A run that collected zero tests, or was filtered to nothing, is NO_EVIDENCE."
+    },
+    "frontend-behavior": {
+      "tier": "STANDARD",
+      "dimensions": ["functionality", "user-experience", "regression-risk"],
+      "minimumEvidence": "project build plus a rendered interaction check",
+      "modality": ["run", "render"],
+      "claimLimit": "Without the rendered check, interaction and state claims are UNVERIFIED."
+    },
+    "schema-migration": {
+      "tier": "CRITICAL",
+      "dimensions": ["data", "functionality", "regression-risk"],
+      "minimumEvidence": "migration path test on a scratch database, both directions, plus the relevant suite",
+      "modality": ["run"],
+      "claimLimit": "When no scratch database is available, the migration claim is NOT VERIFIED with that reason named. Never report 'migration runs cleanly' from reading the migration file.",
+      "humanGate": true
+    },
+    "routes-middleware-auth": {
+      "tier": "CRITICAL",
+      "dimensions": ["security", "functionality", "regression-risk"],
+      "minimumEvidence": "route or permission checks per changed route, including the denial path, plus the relevant suite",
+      "modality": ["run"],
+      "claimLimit": "A passing authorized path does not evidence the unauthorized path. Check both or report the gap.",
+      "humanGate": true
+    },
+    "security-posture": {
+      "tier": "CRITICAL",
+      "dimensions": ["security", "data"],
+      "minimumEvidence": "the trust boundary itself exercised; assert no vulnerability only with a check, otherwise report UNKNOWN",
+      "modality": ["run"],
+      "claimLimit": "A code read cannot clear 'no vulnerabilities exists'. Absent a check, say 'no supported finding' and list limitations.",
+      "humanGate": true
+    },
+    "public-contract": {
+      "tier": "DEEP",
+      "dimensions": ["integration", "regression-risk", "documentation"],
+      "minimumEvidence": "full relevant suite plus a review pass",
+      "modality": ["run", "read"],
+      "claimLimit": "Name the consumers you actually checked. A contract you did not trace is INFERRED."
+    },
+    "workbench-policy": {
+      "tier": "DEEP",
+      "dimensions": ["documentation", "regression-risk"],
+      "minimumEvidence": "structural regression suite that would fail if the rule were removed, plus a self-attack pass that tries to satisfy the new rule while still violating it",
+      "modality": ["run", "read"],
+      "claimLimit": "A green structural check proves the rule is PRESENT, never that the model obeys it. Say so explicitly in the report."
+    },
+    "tooling-infrastructure": {
+      "tier": "STANDARD",
+      "dimensions": ["functionality", "integration"],
+      "minimumEvidence": "the smallest end-to-end run that a real user would perform, from a clean directory",
+      "modality": ["run"],
+      "claimLimit": "Unit coverage is not user-visible success. Run the real command from a clean extraction."
+    },
+    "destructive-or-data-mutation": {
+      "tier": "CRITICAL",
+      "dimensions": ["data", "security"],
+      "minimumEvidence": "a rollback plan plus verification of the pre-state",
+      "modality": ["query", "run"],
+      "claimLimit": "Report the observed pre-state. Without it there is nothing to roll back to.",
+      "humanGate": true
+    }
+  },
+  "reservedLabels": {
+    "note": "These words are claims and each carries a precondition from AGENTS.md 7.0. They are never used as decoration.",
+    "FIXED": "the failure no longer reproduces; show before and after",
+    "PASS": "every claimed dimension had its check run and read",
+    "VERIFIED": "an actual check, run now, against the current state",
+    "TESTED": "a real test executed; report the executed count and any filtered-out test",
+    "SAFE": "evidence proportionate to the risk",
+    "SECURE": "SAFE plus the trust boundary itself checked",
+    "COMPLETE": "the relevant definition of done, remaining work named",
+    "WORKS": "observed at runtime, not read from source",
+    "RESOLVES": "the original failure re-tested, not reasoned about"
+  }
+}

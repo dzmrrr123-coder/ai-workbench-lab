@@ -1,0 +1,22 @@
+PASS A1 all required release files present
+PASS A2 VERSION == manifest version
+PASS A3 archive checksum == release manifest
+PASS A3 .sha256 file agrees
+PASS A3 manifest records it unsigned
+PASS A4 no secrets, logs, locks, or .git in release tree
+PASS A5 no harness or fixture files in release tree
+PASS A6 runtime keeps wb-runtime/core/src/*.ps1
+PASS A6 shipped wb.ps1 present
+PASS A6 shipped fixtures present
+PASS A6 runtime NOT nested inside installable doctrine
+PASS A7 doctrine file count == manifest
+PASS A7 doctrine contains no executable content
+PASS A7 doctrine carries no permission config
+PASS A8 promoted decision routing ships
+PASS A9 README references doctrine and wb-runtime
+PASS A9 README documents checksum verification
+PASS A9 README is beginner-first (no internal jargon dump)
+PASS A9 README states the package is unsigned
+PASS A10 no build-machine absolute path in any shipped script
+PASS A10 wb refuses loudly when its core is missing
+PASS A10 wb resolves core relative to itself only

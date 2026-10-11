@@ -1,0 +1,1 @@
+{"name":"gap-tasks","version":"1.0.0","description":"Disposable fixture for E.1 thin-ambiguous validation (LAB ONLY, no secrets)","type":"module","scripts":{"test":"node --test test/tasks.test.js","start":"node src/cli.js"},"engines":{"node":">=18"}}

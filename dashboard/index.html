@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workbench Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="8" fill="#1e1e2e"/>
+        <path d="M8 12h16M8 16h12M8 20h8" stroke="#cdd6f4" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>AI Workbench</h1>
+      <span class="version">v4.0.0-lab</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-tab="skills">Skills</button>
+      <button class="nav-btn" data-tab="config">Config</button>
+      <button class="nav-btn" data-tab="patterns">Patterns</button>
+      <button class="nav-btn" data-tab="templates">Templates</button>
+      <button class="nav-btn" data-tab="ci-cd">CI/CD</button>
+    </nav>
+    <div class="header-right">
+      <span class="status-indicator" id="global-status">
+        <span class="dot"></span>
+        <span>Checking...</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Skills Tab -->
+    <section class="tab-panel active" id="tab-skills" role="tabpanel">
+      <div class="panel-header">
+        <h2>Skill Catalog</h2>
+        <div class="panel-actions">
+          <input type="text" class="search-input" id="skills-search" placeholder="Search skills...">
+          <select class="filter-select" id="skills-category">
+            <option value="">All Categories</option>
+            <option value="agent">Agents</option>
+            <option value="skill">Skills</option>
+            <option value="MCP">MCP Servers</option>
+            <option value="tool">Tools</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-grid" id="skills-stats"></div>
+      <div class="table-container">
+        <table class="data-table" id="skills-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Availability</th>
+              <th>Risk</th>
+              <th>Expected Use</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Config Tab -->
+    <section class="tab-panel" id="tab-config" role="tabpanel">
+      <div class="panel-header">
+        <h2>Configuration Viewer</h2>
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="refresh-config">Refresh</button>
+          <button class="btn btn-secondary" id="download-config">Download JSON</button>
+        </div>
+      </div>
+      <div class="config-sections" id="config-sections"></div>
+    </section>
+
+    <!-- Patterns Tab -->
+    <section class="tab-panel" id="tab-patterns" role="tabpanel">
+      <div class="panel-header">
+        <h2>Pattern Miner Results</h2>
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="refresh-patterns">Refresh</button>
+          <span class="last-updated" id="patterns-updated">Not loaded</span>
+        </div>
+      </div>
+      <div class="stats-grid" id="patterns-stats"></div>
+      <div class="patterns-content" id="patterns-content">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <p>No pattern analysis data available</p>
+          <small>Run the Pattern Miner workflow to generate data</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates Tab -->
+    <section class="tab-panel" id="tab-templates" role="tabpanel">
+      <div class="panel-header">
+        <h2>Project Templates</h2>
+      </div>
+      <div class="template-grid" id="template-grid"></div>
+    </section>
+
+    <!-- CI/CD Tab -->
+    <section class="tab-panel" id="tab-ci-cd" role="tabpanel">
+      <div class="panel-header">
+        <h2>CI/CD Status</h2>
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="refresh-ci">Refresh Status</button>
+        </div>
+      </div>
+      <div class="workflow-grid" id="workflow-grid"></div>
+      <div class="recent-runs" id="recent-runs">
+        <h3>Recent Runs</h3>
+        <div class="empty-state">
+          <p>GitHub Actions data requires repository integration</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AI Workbench Lab Dashboard</span>
+    <span id="footer-time"></span>
+  </footer>
+
+  <!-- Skill Detail Modal -->
+  <dialog class="modal" id="skill-modal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3 id="modal-title">Skill Details</h3>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

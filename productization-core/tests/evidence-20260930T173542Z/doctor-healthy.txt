@@ -1,0 +1,11 @@
+STATUS: HEALTHY
+Workbench install looks ready. All required checks passed.
+
+Technical details (for advanced users):
+- INFO environment [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO capability [FACT] recovery=none aiFixable=False
+- INFO permission [FACT] recovery=none aiFixable=False
+- INFO installation [FACT] recovery=none aiFixable=False
+- INFO verification [FACT] recovery=none aiFixable=False
+- INFO version [FACT] recovery=none aiFixable=False

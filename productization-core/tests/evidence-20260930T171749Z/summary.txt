@@ -1,0 +1,6 @@
+TOTAL 71 PASSED 66 FAILED 5
+A5 doctor HEALTHY
+A6 plain result-first
+A7 health.json cached
+E2 doctor HEALTHY after repair
+K1 redacted

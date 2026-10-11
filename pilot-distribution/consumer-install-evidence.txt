@@ -1,0 +1,34 @@
+clone    : C:\laragon\www\ai-workbench-lab\pilot-distribution\pilot-clean-clone
+workroot : C:\Users\DELLLA~1\AppData\Local\Temp\consumer-20261001194055
+PASS S1 runtime refuses to run without its core (no LAB fallback)
+PASS S1 refusal happens even with an explicit source
+PASS S2 install from the clone
+PASS S2 install wrote 24 files, verified
+PASS S3 diagnose HEALTHY
+PASS S3 diagnose plain-language, result-first
+PASS S3 detail adds technical layer
+PASS S4 AI_INFERRED decides without asking
+PASS S4 AI_RECOMMENDED decides silently by default
+PASS S4 HUMAN_REQUIRED must ask the human
+PASS S4 bounded HUMAN_REQUIRED uses the selector, unbounded is text
+PASS S4 cancel is never approval
+PASS S5 safe repair restored the damaged file
+PASS S5 restored byte-identical to the clone payload
+PASS S6 unknown file needs a decision, not 'can wait'
+PASS S6 repair refuses the risky class
+PASS S7 pilot can create a restore point
+PASS S7 rollback refuses without -Confirm
+PASS S7 at least one restore point exists
+PASS S7 rollback fails closed on a broken chain
+PASS S7 chain break surfaced to a human in plain language
+PASS S7 chain break status is BROKEN, not a passing install
+PASS S7 rollback allowed again after an honest restore
+PASS S8 uninstall refuses without -Confirm
+PASS S8 uninstall completes
+PASS S8 user file survived
+PASS S8 pilot files gone
+PASS S9 global AGENTS.md untouched
+PASS S9 global opencode.jsonc untouched
+PASS S9 global orchestrator untouched
+PASS S9 no global install/registration artifact
+

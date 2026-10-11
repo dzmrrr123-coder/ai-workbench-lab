@@ -1,0 +1,23 @@
+PASS C1 clone HEAD == release commit
+PASS C2 file inventory identical to the verified artifact
+PASS C2 no payload file added or missing in the clone
+PASS C2 clone carries .gitattributes for byte-exact checkout
+FAIL C3 every payload file byte-identical after clone :: PACKAGE-MANIFEST.txt, wb-doctrine-pilot-1.1.0.zip, wb-doctrine-pilot-1.1.0.zip.sha256
+PASS C3 .gitattributes preserved LF bytes (no CRLF rewrite)
+FAIL C4 clone archive checksum == release manifest :: clone=d82ce8bd884553cb39873da6a81ae3fa9af15faadc8b2c7ea8cb0a2275e7fa38 manifest=7dd9aae6383061c55afb170192b76f4e05b6fe968511cbce618390ff8b5b1367
+PASS C5 VERSION == 1.1.0
+PASS C5 clone contains README.md
+PASS C5 clone contains CHECKLIST.md
+PASS C5 clone contains CHANGELOG.md
+PASS C5 clone contains PACKAGE-MANIFEST.txt
+PASS C5 clone contains doctrine
+PASS C5 clone contains wb-runtime
+PASS C5 clone contains .gitattributes
+PASS C6 runtime core/src/*.ps1 intact
+PASS C6 runtime fixtures intact
+PASS C6 doctrine has no executable content
+PASS C7 no LAB absolute path outside the guarded fallback
+PASS C7 wb core resolution is guarded
+PASS C7 wb prefers its shipped core
+PASS C8 shipped manifest self-verifies from the clone
+remote: C:\laragon\www\ai-workbench-lab\pilot-distribution\private-remote\wb-doctrine-pilot.git

@@ -1,0 +1,182 @@
+{
+    "status":  "PILOT_BLOCKED",
+    "statusReason":  "v1.2.0 pushed and verified on the hosted private repository. Blocked only on granting the named pilot user read-only access, which needs a GitHub API token this session deliberately does not extract.",
+    "state":  {
+                  "RELEASE_READY":  true,
+                  "RELEASE_VERIFIED":  true,
+                  "PILOT_PACKAGE_READY":  true,
+                  "DISTRIBUTION_READY":  true,
+                  "DISTRIBUTED":  true,
+                  "INSTALLED":  false,
+                  "PILOT_ACTIVE":  false
+              },
+    "version":  {
+                    "previous":  "1.1.0",
+                    "current":  "1.2.0",
+                    "increment":  "MINOR",
+                    "rationale":  "adds shipped capability (Design Intelligence V3 companions, SOUL, decision routing, output-integrity guard) and fixes one critical runtime defect; nothing breaks, nothing removed, no migration required"
+                },
+    "immutability":  {
+                         "v1_1_0_tagObject":  "5db4353397100d942dcbbff5f78083f6313f5094",
+                         "v1_1_0_peelsTo":  "e6e1849c982102c7da73c9cb6a076bf802e6b8f6",
+                         "main":  "e6e1849c982102c7da73c9cb6a076bf802e6b8f6",
+                         "mainUnchanged":  true,
+                         "v1_1_0_unchanged":  true,
+                         "forcedPush":  false,
+                         "retagged":  false,
+                         "note":  "v1.2.0 was pushed as a NEW branch release/v1.2.0 and a NEW tag. main was deliberately left at the v1.1.0 commit: a new root commit on main would have orphaned v1.1.0 history, which would violate immutability."
+                     },
+    "release":  {
+                    "commit":  "f24ea41cc1de01414b10943be9032cd24e656e40",
+                    "tag":  "v1.2.0",
+                    "archive":  "wb-workbench-pilot-1.2.0.zip",
+                    "archiveSha256":  "ba3f013ad2ace2d06f2805c42986194e48d6ce8081c0e2d3a0ea73e39179dc41",
+                    "archiveBytes":  100361,
+                    "checksumManifestSha256":  "484f391a693e88defb6ae60920cf46b3371f207dc691a0f916983dcbd0186aa2",
+                    "doctrineFiles":  28,
+                    "runtimeFiles":  10,
+                    "signed":  false,
+                    "signatureLimitation":  "checksum proves the file is unchanged, not publisher authenticity; private repository access is the only publisher control"
+                },
+    "sourceBaseline":  {
+                           "AGENTS.md":  "33E5C5CAF9AB14AF64F70947B410908467792D099B24FB84074B07E584EF81C2",
+                           "opencodeJsonc":  "4C8D44CE2888E65714034E82F89D1A589AE5B563E123370594B3C40FAAA59308",
+                           "orchestrator":  "5827A32EFD8C49B34F8A34997CE29AC6BC7BB81563DD583776D6DD9AD27EA7A4",
+                           "designEngineSkill":  "758C8338A759125E2159F7D43C50F9D6D92C37F51F025F6D9C0A08C02F16FE43",
+                           "soulMd":  "F0D0DD69CAAFA64D747DA067B25E91637B87D13FC17019107CBBE978F80D0784",
+                           "antiSlopSkill":  "5E6B84CD4110A8FD4ABBEF8BB83D94C853D68271CB405533965069206F1F737B",
+                           "builtFromCurrentGlobal":  true,
+                           "labDoctrinePackaged":  false
+                       },
+    "verification":  {
+                         "releaseV12":  "46/46",
+                         "cleanCloneInstall":  "PASS - flat layout, 28 files",
+                         "verify":  "443/443",
+                         "verifyV4":  "204/204",
+                         "productCore":  "71/71",
+                         "snapshotChain":  "27/27",
+                         "relPathRegression":  "9/9",
+                         "productTrack":  "25/25",
+                         "lifecycleDrills":  "14/14",
+                         "realLifecycle":  "45/45",
+                         "pilotPackageV110":  "24/24",
+                         "decisionUI":  "19/19",
+                         "designDoctrine":  "50/50",
+                         "surfaceAudit":  "51/52 - deliberate finding D1",
+                         "v3b2Detector":  "10/11 - deliberate finding, transcript corruption in A2/A3",
+                         "assertionsWeakened":  0,
+                         "allFresh":  true
+                     },
+    "releaseFixes":  [
+                         {
+                             "id":  "REL-1",
+                             "title":  "installer produced a corrupt nested layout when the payload path was an 8.3 short path",
+                             "severity":  "critical",
+                             "detail":  "wrong files installed while still reporting INSTALLED and HEALTHY; a user with a short-form home or temp path would have silently received a mis-installed package",
+                             "rootCause":  "FullName.Substring(SourceDir.Length) mixed a short base path with the long path returned by Get-ChildItem, slicing mid-string",
+                             "fix":  "Get-WbCoreRelPath canonicalizes both sides; applied at all 5 substring sites in Installer, Doctor, and the snapshot hash",
+                             "regression":  "productization-core/tests/verify-relpath.ps1 - reproduces the failure and proves the old expression was wrong",
+                             "sameFamilyAs":  "the earlier snapshot content-hash instability, now closed at source"
+                         },
+                         {
+                             "id":  "REL-2",
+                             "title":  "build copied only SKILL.md per skill, so design-engine companions would have shipped as broken references",
+                             "severity":  "high",
+                             "fix":  "build copies every skill file and preserves nested structure; a guard fails the build if any companion is missing or differs",
+                             "regression":  "COMPANION-GUARD in build-payload.ps1"
+                         },
+                         {
+                             "id":  "REL-3",
+                             "title":  "first v1.2.0 build attempt rebuilt payload-v1.1.0 from current global, which would have silently mixed doctrine into a shipped release",
+                             "severity":  "high",
+                             "detail":  "caught by a lifecycle regression, not by inspection",
+                             "fix":  "v1.1.0 is restored from the published immutable source and verified byte-identical; it is never rebuilt from current global",
+                             "regression":  "real-lifecycle L6 + explicit byte-identity check against the published artifact"
+                         },
+                         {
+                             "id":  "REL-4",
+                             "title":  "shipped files contained build-machine paths (a doc comment quoting a real path, and the release manifest naming a build directory)",
+                             "severity":  "medium",
+                             "fix":  "both removed; the path gate stays fail-closed and was not exempted",
+                             "regression":  "release verification R3"
+                         },
+                         {
+                             "id":  "REL-5",
+                             "title":  "archive embedded file modification times, so two builds of identical content produced different checksums",
+                             "severity":  "high",
+                             "detail":  "the release was not reproducible, which is the property a pilot needs most when verifying a download",
+                             "fix":  "entries written in sorted order with a fixed timestamp",
+                             "regression":  "two consecutive builds must produce the same sha256, proven before commit; payload content unchanged"
+                         }
+                     ],
+    "d1d2Disposition":  {
+                            "decision":  "preserved as pilot evidence; neither converted into a global rule",
+                            "reasoning":  "both are contradictions inside generated work, not against Workbench doctrine. A restrictive accent rule written for one artifact, or a mandatory design document for every trivial UI change, would impose Workbench taste on user projects, which the design governance forbids.",
+                            "auditStillFailsOnD1":  true
+                        },
+    "v3b2":  {
+                 "presentInRelease":  true,
+                 "rootCause":  "model-side generation degeneracy at the tail of a long stream; not a Workbench renderer defect",
+                 "mitigation":  "SOUL output-integrity guard + seeded self-tested detector",
+                 "underlyingFaultSolved":  false,
+                 "detectorStillFailing":  true,
+                 "detectorFailureDetail":  "real stray-underscore corruption remains in two probe transcripts and is left visible"
+             },
+    "renderedSurface":  {
+                            "status":  "NOT CURRENTLY REPRODUCED / WAITING FOR REAL SURFACE",
+                            "blocksRelease":  false,
+                            "reason":  "the Workbench has no native web surface; existing evidence covers two real generated surfaces with 11 screenshots and one deliberately failing audit finding"
+                        },
+    "decisionUI":  {
+                       "semanticsVerified":  true,
+                       "hostRenderedAppearanceCaptured":  false,
+                       "reason":  "a host-native menu cannot be screenshotted from this session",
+                       "authorityBypass":  "none - no new capability introduced in this release"
+                   },
+    "security":  {
+                     "secrets":  0,
+                     "telemetry":  false,
+                     "autoUpdate":  false,
+                     "networkBehavior":  "none",
+                     "permissionMutated":  false,
+                     "opencodeJsoncUnchanged":  true,
+                     "globalRegistrationArtifact":  "absent",
+                     "installerAllowlist":  "unchanged; executable content still refused",
+                     "labRuntimeFallback":  "removed earlier; runtime refuses without its own core folder"
+                 },
+    "distribution":  {
+                         "channel":  "private repository (D-03)",
+                         "localRemoteVerified":  true,
+                         "localRemoteRef":  "refs/heads/release/v1.2.0",
+                         "hostedPushDone":  true,
+                         "hostedPushBlocker":  "repository account authentication is an external boundary; hosted ls-remote confirms v1.2.0 is NOT there",
+                         "preDistributionCorrections":  2,
+                         "correctionNote":  "missing .sha256 and a machine path in the shipped manifest; both fixed in a separate commit before anything left this machine, and recorded rather than hidden",
+                         "hostedRefs":  {
+                                            "main":  "e6e1849 (v1.1.0, unchanged)",
+                                            "v1.1.0 tag":  "5db4353 (unchanged)",
+                                            "release/v1.2.0":  "dc927eb",
+                                            "v1.2.0 tag":  "f24ea41 (pins the verified release)"
+                                        },
+                         "hostedContentVerified":  "yes - clean clone from the hosted URL: 48 files, VERSION 1.2.0, archive checksum ba3f013a matches its .sha256, zero build-machine paths, flat install layout",
+                         "hostedPrivacyVerified":  "yes - anonymous page and anonymous tag-archive download both 404",
+                         "pilotUser":  "uwakadi6-svg",
+                         "pilotAccountExists":  true,
+                         "pilotInvited":  false,
+                         "pilotAccessLevel":  "read",
+                         "inviteBlocker":  "adding a collaborator needs a GitHub API token with repo scope; none is set and the Git Credential Manager secret was deliberately not extracted"
+                     },
+    "pendingHumanAction":  [
+                               "grant uwakadi6-svg read-only access: repo Settings -\u003e Collaborators -\u003e Add people -\u003e uwakadi6-svg -\u003e Read",
+                               "after granting, verify the repository is still private and that no other collaborator was added"
+                           ],
+    "knownLimitations":  [
+                             "Windows only; single machine, single PowerShell version - thin evidence",
+                             "unsigned: integrity, not authenticity",
+                             "newest restore-point deletion undetectable locally",
+                             "doctrine plus diagnostics only; no full assistant runtime",
+                             "decision surface has no rendered appearance proof",
+                             "V3-B2 tail degeneration mitigated, not solved",
+                             "two deliberate open findings"
+                         ]
+}

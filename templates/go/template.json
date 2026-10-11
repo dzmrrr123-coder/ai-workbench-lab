@@ -1,0 +1,21 @@
+{
+  "name": "go-template",
+  "description": "Go HTTP API with Chi router, SQLC, PostgreSQL, and clean architecture",
+  "version": "1.0.0",
+  "stack": ["go", "chi", "sqlc", "postgresql", "docker"],
+  "features": ["Chi router", "SQLC for type-safe SQL", "PostgreSQL", "Clean architecture (cmd/internal/pkg)", "Docker + docker-compose", "Wire for DI", "Air for hot reload", "Go test + testify", "GitHub Actions CI", "OpenAPI/Swagger"],
+  "requirements": ["Go 1.22+", "Docker", "PostgreSQL (via Docker)"],
+  "scripts": {
+    "dev": "air",
+    "build": "go build -o bin/server ./cmd/server",
+    "run": "./bin/server",
+    "test": "go test -v ./...",
+    "test:coverage": "go test -coverprofile=coverage.out ./... && go tool cover -html=coverage.out",
+    "sqlc": "sqlc generate",
+    "wire": "wire ./cmd/server",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "migrate:up": "migrate -path migrations -database \"postgres://user:pass@localhost:5432/db?sslmode=disable\" up",
+    "migrate:down": "migrate -path migrations -database \"postgres://user:pass@localhost:5432/db?sslmode=disable\" down"
+  }
+}

@@ -1,0 +1,56 @@
+PASS R1 checksum declared == actual
+PASS R1 sha256sum-compatible format
+PASS R2 extracted to a clean dir
+PASS R2 version is 1.4.0
+PASS R3 no build-machine absolute path in any shipped file
+PASS R4 all manifest hashes verify from the package
+PASS R5 ships skills\design-engine\SKILL.md
+PASS R5 ships skills\design-engine\DESIGN.md
+PASS R5 ships skills\design-engine\SOUL.md
+PASS R5 ships skills\design-engine\VISUAL-QA.md
+PASS R5 ships skills\design-engine\DESIGN-SYNTHESIS.md
+PASS R5 ships skills\anti-slop\SKILL.md
+PASS R5 SOUL carries the output-integrity guard
+PASS R5 SOUL carries the question budget
+PASS R5 SOUL carries the recommendation shape
+PASS R5 DESIGN.md carries tokens + negative constraints
+PASS R5 orchestrator carries decision routing by class
+PASS R5 orchestrator carries the voice section
+PASS R5 anti-slop is a filter with a mandatory replacement
+PASS R6 no permission config, secrets, locks, harness or evidence shipped
+PASS R7 runtime blocks without its core folder
+PRE-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel12-20261002131521\doctrine] len=66 exists=True
+PRE-INSTALL Doc children=agents,skills,AGENTS.md,capability-graph.json,RELEASE-NOTES.md,verification-map.json,version.txt
+POST-INSTALL Doc=[C:\Users\DELLLA~1\AppData\Local\Temp\rel12-20261002131521\doctrine] len=66
+PASS R8 install from the package
+R8 workroot=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261002131522
+R8 source  =C:\Users\DELLLA~1\AppData\Local\Temp\rel12-20261002131521\doctrine
+R8 source file count=28
+R8 source has doctrine subdir=False
+R8 target=C:\Users\DELLLA~1\AppData\Local\Temp\rel12wr-20261002131522\wb
+R8 target exists=True
+R8 target file count=30
+PASS R8 diagnose HEALTHY
+PASS R8 diagnose is plain and result-first
+PASS R8 detail adds the technical layer
+PASS R9 installed tree carries decision routing
+PASS R9 installed tree ships design-engine companions
+PASS R9 installed tree ships SOUL
+PASS R10 safe repair restores a damaged file
+PASS R10 restored byte-identical to the package
+PASS R10 unknown file routed to a human decision
+PASS R10 repair refuses the risky class
+PASS R11 pilot can create a restore point
+PASS R11 rollback refuses without -Confirm
+PASS R11 restore point chain.json present
+PASS R11 chain record has seq, prev, contentHash
+PASS R11 rollback fails closed on a broken chain
+PASS R11 chain break reported BROKEN to a human
+PASS R11 rollback allowed again after an honest restore
+PASS R12 uninstall refuses without -Confirm
+PASS R12 uninstall completes
+PASS R12 user file preserved
+PASS R12 pilot files removed
+PASS R13 global AGENTS.md untouched BY THE LIFECYCLE
+PASS R13 global opencode.jsonc untouched BY THE LIFECYCLE
+PASS R13 no global registration artifact

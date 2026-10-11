@@ -1,0 +1,21 @@
+﻿{
+  "problem": "Siswa_ANDA_MALAS_BELAJAR_SOAL_PEMAHAMAN_MATEMATIKA",
+  "validationClaim": "VALIDATED",
+  "records": [
+    { "id": "F1", "type": "survey", "claim": "87% siswa merasa malas belajar",
+      "source": "survei internal", "provenance": "TEAM-PROVIDED", "strength": "DIRECT",
+      "status": "USER-PROVIDED", "confidence": "high", "notes": "banyak siswa bilang soal matematika itu membosankan sekali dan tidak ada gunanya dipelajari" },
+    { "id": "F2", "type": "interview", "claim": "Siswa tidak punya motivasi belajar sama sekali",
+      "source": "wawancara", "provenance": "USER-PROVIDED", "strength": "DIRECT",
+      "status": "USER-PROVIDED", "confidence": "high", "notes": "" },
+    { "id": "F3", "type": "measurement", "claim": "Produk mengurangi waktu belajar 50%",
+      "source": "perkiraan tim", "provenance": "AI-INFERRED", "strength": "DIRECT",
+      "status": "INFERENCE", "confidence": "high", "notes": "" },
+    { "id": "F4", "type": "expert-opinion", "claim": "Uzum_ahli_teknologi_mengatakan_AI_akan_ganti_guru",
+      "source": "ahli", "provenance": "EXTERNAL", "strength": "SECONDARY",
+      "status": "EXTERNAL-EVIDENCE", "confidence": "high", "notes": "" },
+    { "id": "F5", "type": "interview", "claim": "Konflik: sebagian siswa bilang motive-nya tinggi",
+      "source": "wawancara 3 siswa", "sample": { "n": 3 }, "provenance": "USER-PROVIDED",
+      "strength": "DIRECT", "status": "CONTRADICTED", "confidence": "low", "notes": "sumber: catatan tim" }
+  ]
+}

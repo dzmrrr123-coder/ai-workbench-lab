@@ -1,0 +1,26 @@
+WORKROOT=C:\Users\DELLLA~1\AppData\Local\Temp\wbtrack-20261003T202219Z
+PASS X1-1 missing target result-first
+PASS X1-1 missing target not HEALTHY
+PASS X1-1 default has no technical block
+PASS X1-2 clean install HEALTHY
+PASS X1-2 beginner lines jargon-free
+PASS X1-2 action clarity present
+PASS X1-3 detail adds FACT labels
+PASS X1-3 detail adds authority map
+PASS X1-4 broken -> BROKEN
+PASS X1-4 shows repair route
+PASS X1-4 did not repair without flag
+PASS X1-5 repair REPAIRED
+PASS X1-5 file restored
+PASS X1-5 ends HEALTHY after repair
+PASS X4-1 corrupt identity not auto-repaired
+PASS X4-1 still BROKEN honestly
+PASS X4-2 unsafe manifest not auto-repaired
+PASS X4-2 no escape file created
+PASS X4-3 global target refused
+PASS X4-3 no repair executed out of scope
+PASS X4-4 extra file classified HUMAN
+PASS X4-4 extra file preserved
+PASS X4-4 repair does not delete user file
+PASS N1-1 no telemetry verbs in CLI
+PASS N1-1 no network calls in CLI

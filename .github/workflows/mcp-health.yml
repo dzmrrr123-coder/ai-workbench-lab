@@ -1,0 +1,204 @@
+name: MCP Health Check
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # Every 6 hours
+  workflow_dispatch:
+    inputs:
+      servers:
+        description: 'Comma-separated list of MCP servers to check (empty = all)'
+        type: string
+        required: false
+      verbose:
+        description: 'Verbose output'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write  # For creating health alerts
+
+env:
+  POWERSHELL_TELEMETRY_OPTOUT: 1
+
+jobs:
+  mcp-health:
+    name: MCP Server Health
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        uses: microsoft/powershell@v1
+        with:
+          version: '7.4'
+
+      - name: Load opencode config
+        id: config
+        shell: pwsh
+        run: |
+          $configPath = Join-Path $PWD '.opencode' 'opencode.jsonc'
+          if (-not (Test-Path $configPath)) {
+            $configPath = Join-Path $PWD 'opencode.jsonc'
+          }
+          if (-not (Test-Path $configPath)) {
+            $configPath = Join-Path $env:USERPROFILE '.config' 'opencode' 'opencode.jsonc'
+          }
+          if (Test-Path $configPath) {
+            $config = Get-Content $configPath -Raw | ConvertFrom-Json
+            echo "config_path=$configPath" >> $env:GITHUB_OUTPUT
+            echo "mcp_servers=$($config.mcpServers | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Warning "No opencode.jsonc found"
+            echo "mcp_servers=@" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Check MCP servers
+        id: mcp-check
+        shell: pwsh
+        run: |
+          $serversInput = '${{ github.event.inputs.servers }}'
+          $verbose = '${{ github.event.inputs.verbose }}' -eq 'true'
+          
+          $mcpServers = '${{ steps.config.outputs.mcp_servers }}' | ConvertFrom-Json
+          $results = @()
+          
+          if ($mcpServers.Count -eq 0) {
+            Write-Warning "No MCP servers configured"
+            echo "results=[]" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          
+          $targetServers = @($mcpServers.PSObject.Properties.Name)
+          if ($serversInput) {
+            $targetServers = $serversInput -split ',' | ForEach-Object { $_.Trim() }
+          }
+          
+          foreach ($serverName in $targetServers) {
+            if (-not $mcpServers.$serverName) {
+              Write-Warning "Server '$serverName' not found in config"
+              continue
+            }
+            
+            $server = $mcpServers.$serverName
+            $startTime = Get-Date
+            $result = @{
+              name = $serverName
+              command = $server.command
+              args = $server.args
+              status = "UNKNOWN"
+              latencyMs = 0
+              error = $null
+              tools = @()
+              resources = @()
+            }
+            
+            try {
+              # Test server startup
+              $process = Start-Process -FilePath $server.command -ArgumentList $server.args -NoNewWindow -PassThru -RedirectStandardOutput "stdout.txt" -RedirectStandardError "stderr.txt"
+              Start-Sleep -Milliseconds 2000
+              
+              if (-not $process.HasExited) {
+                $result.status = "HEALTHY"
+                $result.latencyMs = [math]::Round((Get-Date) - $startTime).TotalMilliseconds
+                
+                # Try to list tools if possible (requires MCP protocol)
+                # This is a basic connectivity test
+              } else {
+                $result.status = "FAILED"
+                $result.error = Get-Content "stderr.txt" -Raw
+              }
+              
+              Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+            } catch {
+              $result.status = "ERROR"
+              $result.error = $_.Exception.Message
+            }
+            
+            $results += $result
+            
+            if ($verbose) {
+              Write-Host "[$serverName] Status: $($result.status) Latency: $($result.latencyMs)ms"
+              if ($result.error) { Write-Host "  Error: $($result.error)" }
+            }
+          }
+          
+          echo "results=$($results | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+          
+          # Summary
+          $healthy = ($results | Where-Object { $_.status -eq 'HEALTHY' }).Count
+          $total = $results.Count
+          Write-Host "MCP Health: $healthy/$total healthy"
+          
+          if ($healthy -lt $total) {
+            exit 1
+          }
+
+      - name: Upload health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-health-report
+          path: |
+            mcp-health-report.json
+          retention-days: 30
+
+      - name: Create health alert issue
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const results = '${{ steps.mcp-check.outputs.results }}';
+            const parsed = JSON.parse(results);
+            const unhealthy = parsed.filter(s => s.status !== 'HEALTHY');
+            
+            const body = `## MCP Health Alert
+            
+            **Timestamp:** ${new Date().toISOString()}
+            **Workflow:** ${context.workflow}
+            **Run:** ${context.runId}
+            
+            ### Unhealthy Servers
+            ${unhealthy.map(s => `- **${s.name}**: ${s.status} - ${s.error || 'No error details'}`).join('\n')}
+            
+            ---
+            *Auto-generated by MCP Health Check workflow*`;
+            
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🚨 MCP Health Alert: ${unhealthy.length} server(s) unhealthy`,
+              body: body,
+              labels: ['mcp', 'health', 'alert']
+            });
+
+  mcp-capability-graph:
+    name: Update Capability Graph
+    runs-on: ubuntu-latest
+    needs: mcp-health
+    if: always()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download health report
+        uses: actions/download-artifact@v4
+        with:
+          name: mcp-health-report
+          path: artifacts
+
+      - name: Update capability-graph.json
+        if: hashFiles('artifacts/mcp-health-report.json') != ''
+        shell: bash
+        run: |
+          # This would update the capability graph with fresh health data
+          # For now, just validate the graph exists
+          if [ -f "v4/CAPABILITY-GRAPH.json" ]; then
+            echo "Capability graph found"
+            cat v4/CAPABILITY-GRAPH.json | jq '.capabilities[] | select(.category=="MCP") | {name, availability, _note}'
+          else
+            echo "Capability graph not found in v4/"
+          fi

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!--
+  LAB specimen: Workbench visual identity rendered as a real surface.
+  Purpose: run the VISUAL-QA.md modernity test, the four-viewport sweep,
+  contrast checks, and interaction-state review against an actual render,
+  because the previous phase had no rendered surface to review.
+
+  This is a SPECIMEN, not a product screen. It composes the components the
+  design system declares: decision surface, status block, recommendation
+  block, diagnostic panel, trust label, lifecycle block.
+  Tokens mirror skills/design-engine/DESIGN.md exactly.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench - design specimen</title>
+<style>
+  /* ---- tokens: from DESIGN.md ---- */
+  :root {
+    --canvas:#0b0c0e; --surface:#101113; --surface-raised:#16181b;
+    --surface-overlay:#1b1e21; --surface-active:#22262a;
+    --text:#e8eaed; --text-secondary:#b6bcc2; --text-muted:#8a9198;
+    --border:#25292d; --border-strong:#333940;
+    --accent:#4dd4e8; --accent-soft:#1d3a40;
+    --focus:#4dd4e8;
+    --success:#5cc98a; --warning:#e0b341; --danger:#e2685f; --info:#5aa9e6;
+
+    --sp-1:2px; --sp-2:4px; --sp-3:8px; --sp-4:12px; --sp-5:16px;
+    --sp-6:24px; --sp-7:32px; --sp-8:48px;
+
+    --r-xs:2px; --r-sm:4px; --r-md:6px; --r-lg:8px;
+
+    --ui: Inter, "Inter Variable", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Berkeley Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+
+    --dur:140ms;
+  }
+  /* ---- light theme: semantic names remap, names do not change ---- */
+  [data-theme="light"] {
+    --canvas:#f7f7f6; --surface:#ffffff; --surface-raised:#ffffff;
+    --surface-overlay:#ffffff; --surface-active:#eeefee;
+    --text:#16181b; --text-secondary:#4a5058; --text-muted:#6d757e;
+    --border:#e2e4e6; --border-strong:#c9ced3;
+    --accent:#0f6f80; --accent-soft:#dff2f5;
+    --focus:#0f6f80;
+    --success:#1c7a4a; --warning:#8a6100; --danger:#b03a2e; --info:#1f5f96;
+  }
+
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background:var(--canvas); color:var(--text);
+    font-family:var(--ui); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition:none !important; animation:none !important; }
+  }
+  code, .mono { font-family:var(--mono); font-size:13px; }
+
+  /* ---- layout: signature element = the status rail ---- */
+  .wrap { max-width:1180px; margin:0 auto; padding:var(--sp-8) var(--sp-6); }
+  .page { display:grid; grid-template-columns:200px 1fr; gap:var(--sp-8); align-items:start; }
+  @media (max-width:900px){ .page { grid-template-columns:1fr; gap:var(--sp-6); } }
+
+  .rail {
+    position:sticky; top:var(--sp-6);
+    border-left:2px solid var(--border-strong);
+    padding-left:var(--sp-4);
+    display:flex; flex-direction:column; gap:var(--sp-5);
+  }
+  .rail .rail-item {
+    border-left:2px solid transparent; margin-left:-2px; padding:var(--sp-1) 0 var(--sp-1) var(--sp-4);
+    color:var(--text-muted); font-size:13px; cursor:default;
+  }
+  .rail .rail-item[data-current="true"] {
+    border-left-color:var(--accent); color:var(--text); font-weight:510;
+  }
+  .rail-title { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); }
+
+  .stack { display:flex; flex-direction:column; gap:var(--sp-7); min-width:0; }
+
+  h1 { font-size:28px; font-weight:590; letter-spacing:-.4px; margin:0 0 var(--sp-2); line-height:1.2; }
+  h2 { font-size:17px; font-weight:510; margin:0 0 var(--sp-3); letter-spacing:0; }
+  h3 { font-size:14px; font-weight:510; margin:0 0 var(--sp-2); color:var(--text-secondary); }
+  p  { margin:0 0 var(--sp-3); color:var(--text-secondary); max-width:68ch; }
+  .lede { color:var(--text-secondary); font-size:15px; }
+  .muted { color:var(--text-muted); font-size:13px; }
+  .eyebrow {
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted); margin-bottom:var(--sp-2);
+  }
+
+  section { scroll-margin-top:var(--sp-6); }
+
+  .panel {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--r-lg); padding:var(--sp-6);
+  }
+  .panel + .panel { margin-top:var(--sp-5); }
+
+  /* ---- trust labels: FACT / ASSUMPTION / RECOMMENDATION / UNKNOWN ---- */
+  .trust { display:inline-flex; align-items:center; gap:var(--sp-2); font-size:12px;
+           letter-spacing:.04em; text-transform:uppercase; border-radius:var(--r-sm);
+           padding:2px var(--sp-3); border:1px solid var(--border-strong); color:var(--text-secondary); }
+  .trust::before { content:""; width:6px; height:6px; border-radius:var(--r-xs); background:currentColor; }
+  .trust[data-kind="fact"]            { color:var(--info);    border-color:var(--info); }
+  .trust[data-kind="assumption"]      { color:var(--warning); border-color:var(--warning); border-style:dashed; }
+  .trust[data-kind="recommendation"]  { color:var(--accent);  border-color:var(--accent); }
+  .trust[data-kind="unknown"]         { color:var(--text-muted); border-style:dotted; }
+  .trust-row { display:flex; flex-wrap:wrap; gap:var(--sp-3); margin-bottom:var(--sp-4); }
+
+  /* ---- status block: STATE + one plain sentence + one action ---- */
+  .status { display:flex; gap:var(--sp-4); align-items:flex-start;
+            border:1px solid var(--border); border-radius:var(--r-md);
+            padding:var(--sp-4) var(--sp-5); background:var(--surface); }
+  .status .marker { width:3px; align-self:stretch; border-radius:var(--r-xs); background:var(--text-muted); flex:none; }
+  .status .body { min-width:0; }
+  .status .state { font-family:var(--mono); font-size:12px; letter-spacing:.08em; margin-bottom:var(--sp-2); }
+  .status .plain { color:var(--text); margin:0 0 var(--sp-2); max-width:64ch; }
+  .status .action { font-size:14px; color:var(--text-secondary); }
+  .status[data-state="healthy"]  .marker { background:var(--success); } .status[data-state="healthy"]  .state { color:var(--success); }
+  .status[data-state="degraded"] .marker { background:var(--warning); } .status[data-state="degraded"] .state { color:var(--warning); }
+  .status[data-state="broken"]   .marker { background:var(--danger);  } .status[data-state="broken"]   .state { color:var(--danger); }
+  .status[data-state="unknown"]  .marker { background:var(--text-muted); } .status[data-state="unknown"] .state { color:var(--text-muted); }
+
+  /* ---- buttons: one primary per region ---- */
+  .btn {
+    font-family:var(--ui); font-size:14px; font-weight:510;
+    border-radius:var(--r-md); border:1px solid var(--border-strong);
+    background:var(--surface-raised); color:var(--text);
+    padding:var(--sp-3) var(--sp-5); cursor:pointer;
+    transition:background var(--dur) ease-out, border-color var(--dur) ease-out;
+    min-height:36px;
+  }
+  .btn:hover  { background:var(--surface-active); }
+  .btn:active { transform:translateY(1px); }
+  .btn:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; }
+  .btn-primary { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .btn-primary:hover { background:var(--accent-soft); border-color:var(--accent); filter:brightness(1.15); }
+  .btn-ghost { background:transparent; border-color:transparent; color:var(--text-secondary); }
+  .btn-ghost:hover { background:var(--surface-active); color:var(--text); }
+  .row { display:flex; gap:var(--sp-3); flex-wrap:wrap; align-items:center; }
+
+  /* ---- decision surface: flagship ---- */
+  .decision { border:1px solid var(--border-strong); border-radius:var(--r-lg);
+              background:var(--surface-overlay); overflow:hidden; }
+  .decision-head { padding:var(--sp-5) var(--sp-5) var(--sp-4); border-bottom:1px solid var(--border); }
+  .decision-head .eyebrow { color:var(--accent); }
+  .decision-title { font-size:17px; font-weight:510; margin-bottom:var(--sp-2); }
+  .decision-context { font-size:14px; color:var(--text-secondary); max-width:60ch; margin:0; }
+  .options { list-style:none; margin:0; padding:var(--sp-3) 0; }
+  .option { display:flex; gap:var(--sp-4); align-items:flex-start;
+           padding:var(--sp-3) var(--sp-5); border-left:2px solid transparent; cursor:pointer; }
+  .option:hover { background:var(--surface-active); }
+  .option:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+  .option[data-selected="true"] { border-left-color:var(--accent); background:var(--surface-raised); }
+  .option .radio { width:14px; height:14px; border-radius:50%; border:1px solid var(--border-strong);
+                   margin-top:4px; flex:none; display:grid; place-items:center; }
+  .option[data-selected="true"] .radio { border-color:var(--accent); }
+  .option[data-selected="true"] .radio::after { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .option .label { display:block; color:var(--text); }
+  .option .explain { display:block; font-size:13px; color:var(--text-secondary); margin-top:2px; }
+  .option .flag { display:inline-flex; gap:var(--sp-2); align-items:center; font-size:12px;
+                  letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin-bottom:2px; }
+  .hints { display:flex; flex-wrap:wrap; gap:var(--sp-5); padding:var(--sp-4) var(--sp-5);
+           border-top:1px solid var(--border); background:var(--surface); font-size:13px; color:var(--text-muted); }
+  kbd { font-family:var(--mono); font-size:12px; border:1px solid var(--border-strong);
+        border-radius:var(--r-sm); padding:1px 6px; color:var(--text-secondary); background:var(--surface-raised); }
+
+  /* ---- recommendation block ---- */
+  .rec { border-left:2px solid var(--accent); padding-left:var(--sp-5); }
+  .rec dl { display:grid; grid-template-columns:120px 1fr; gap:var(--sp-3) var(--sp-5); margin:0; }
+  .rec dt { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding-top:2px; }
+  .rec dd { margin:0; color:var(--text-secondary); }
+  .rec dd.lead { color:var(--text); }
+
+  /* ---- diagnostic panel: plain result then technical detail ---- */
+  .diag { border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); }
+  .diag > summary { cursor:pointer; padding:var(--sp-4) var(--sp-5); list-style:none;
+                    display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); }
+  .diag > summary::-webkit-details-marker { display:none; }
+  .diag > summary:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+  .diag .chev { color:var(--text-muted); transition:transform var(--dur) ease-out; }
+  .diag[open] .chev { transform:rotate(90deg); }
+  .diag .detail { padding:0 var(--sp-5) var(--sp-5); }
+  .diag pre { font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--text-secondary);
+              background:var(--canvas); border:1px solid var(--border); border-radius:var(--r-sm);
+              padding:var(--sp-4); margin:0; overflow-x:auto; }
+
+  /* ---- lifecycle ---- */
+  .life { list-style:none; display:flex; flex-wrap:wrap; gap:var(--sp-3); margin:0; padding:0; }
+  .life li { font-family:var(--mono); font-size:12px; padding:4px var(--sp-3);
+             border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text-muted); }
+  .life li[data-done="true"] { color:var(--text-secondary); border-color:var(--border-strong); }
+  .life li[data-active="true"] { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+
+  /* ---- empty state ---- */
+  .empty { border:1px dashed var(--border-strong); border-radius:var(--r-md);
+           padding:var(--sp-7) var(--sp-6); text-align:center; }
+  .empty h3 { color:var(--text); font-size:15px; margin-bottom:var(--sp-2); }
+  .empty p { margin:0 auto var(--sp-5); max-width:52ch; font-size:14px; }
+
+  .theme-toggle { display:flex; gap:var(--sp-2); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-5); }
+  @media (max-width:760px){ .grid2 { grid-template-columns:1fr; } .wrap { padding:var(--sp-6) var(--sp-4); } }
+</style>
+</head>
+<body data-theme="dark">
+<div class="wrap">
+  <header style="margin-bottom:var(--sp-7)">
+    <div class="row" style="justify-content:space-between; align-items:flex-start">
+      <div>
+        <div class="eyebrow">specimen</div>
+        <h1>Workbench visual identity</h1>
+        <p class="lede">Every component below is rendered from the token layer in
+          <code>skills/design-engine/DESIGN.md</code>. Nothing here is decoration without a task.</p>
+      </div>
+      <div class="theme-toggle">
+        <button class="btn btn-ghost" id="themeBtn" type="button">Light theme</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <!-- signature: status rail -->
+    <nav class="rail" aria-label="Sections">
+      <div class="rail-title">Sections</div>
+      <div class="rail-item" data-current="true">Decision surface</div>
+      <div class="rail-item">Status</div>
+      <div class="rail-item">Recommendation</div>
+      <div class="rail-item">Diagnostics</div>
+      <div class="rail-item">Lifecycle</div>
+      <div class="rail-item">Empty state</div>
+    </nav>
+
+    <main class="stack">
+
+      <section id="decision">
+        <div class="eyebrow">flagship component</div>
+        <h2>Decision surface</h2>
+        <p>One bounded human decision. Keyboard-first, usable without a mouse. The
+          recommendation is marked through structure and one accent, not a shouting badge.</p>
+
+        <div class="decision" role="radiogroup" aria-label="Pilot distribution channel">
+          <div class="decision-head">
+            <div class="eyebrow">decision</div>
+            <div class="decision-title">Which channel should carry the pilot package?</div>
+            <p class="decision-context">The package is built and verified. The channel
+              decides who can read it, so this one is yours.</p>
+          </div>
+          <ul class="options">
+            <li class="option" data-selected="true" tabindex="0" role="radio" aria-checked="true">
+              <span class="radio" aria-hidden="true"></span>
+              <span>
+                <span class="flag">Recommended</span>
+                <span class="label">Private repository</span>
+                <span class="explain">Version tags and controlled read access for the pilot group.</span>
+              </span>
+            </li>
+            <li class="option" tabindex="0" role="radio" aria-checked="false">
+              <span class="radio" aria-hidden="true"></span>
+              <span>
+                <span class="label">Shared drive</span>
+                <span class="explain">Least tooling, but no version history and no access control.</span>
+              </span>
+            </li>
+            <li class="option" tabindex="0" role="radio" aria-checked="false">
+              <span class="radio" aria-hidden="true"></span>
+              <span>
+                <span class="label">USB / direct copy</span>
+                <span class="explain">Fully offline. Manual per-person delivery.</span>
+              </span>
+            </li>
+            <li class="option" tabindex="0" role="radio" aria-checked="false">
+              <span class="radio" aria-hidden="true"></span>
+              <span>
+                <span class="label">Custom / Other</span>
+                <span class="explain">Only if a channel outside this list genuinely applies.</span>
+              </span>
+            </li>
+          </ul>
+          <div class="hints">
+            <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+            <span><kbd>Enter</kbd> Select</span>
+            <span><kbd>Esc</kbd> Cancel</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="status">
+        <div class="eyebrow">status block</div>
+        <h2>State, one sentence, one action</h2>
+        <div class="stack" style="gap:var(--sp-4)">
+          <div class="status" data-state="healthy">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="body">
+              <div class="state">HEALTHY</div>
+              <p class="plain">The Workbench install is ready. All required checks passed.</p>
+              <div class="action">What you need to do: nothing.</div>
+            </div>
+          </div>
+          <div class="status" data-state="degraded">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="body">
+              <div class="state">DEGRADED</div>
+              <p class="plain">An unfamiliar file sits next to the install. Workbench will not
+                delete it, because it may be one of yours.</p>
+              <div class="action">Decide whether <code>stray-file.md</code> should stay.</div>
+            </div>
+          </div>
+          <div class="status" data-state="broken">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="body">
+              <div class="state">BROKEN</div>
+              <p class="plain">Restore points were changed outside the tool, so older ones cannot
+                be trusted. Rollback is blocked until you decide.</p>
+              <div class="action">Send the message to support rather than forcing a rollback.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommendation">
+        <div class="eyebrow">recommendation block</div>
+        <h2>Recommendation, why, trade-off, action</h2>
+        <div class="rec">
+          <dl>
+            <dt>Recommendation</dt>
+            <dd class="lead">Use the private repository for the pilot.</dd>
+            <dt>Why</dt>
+            <dd>It gives version tags and per-person read access, which the other options do not.</dd>
+            <dt>Trade-off</dt>
+            <dd>Someone needs to create the repository and grant access before a pilot can clone.</dd>
+            <dt>Action</dt>
+            <dd>I am preparing the repository content now. You will only need to publish it.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="diagnostics">
+        <div class="eyebrow">diagnostic panel</div>
+        <h2>Plain result first, technical depth on request</h2>
+        <details class="diag">
+          <summary>
+            <span>Manifest verified &mdash; 24 files match the recorded hashes</span>
+            <span class="chev" aria-hidden="true">&rsaquo;</span>
+          </summary>
+          <div class="detail">
+            <pre>install-manifest.json   version 1.1.0   lifecycle VERIFIED
+agents/orchestrator.md    5827A32E  ok
+AGENTS.md                 33E5C5CA  ok
+opencode.jsonc            not shipped (developer-owned)
+restore points            2, chain intact</pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="lifecycle">
+        <div class="eyebrow">lifecycle block</div>
+        <h2>Honest progress, no fake percentage</h2>
+        <ul class="life">
+          <li data-done="true">discover</li>
+          <li data-done="true">precheck</li>
+          <li data-done="true">install</li>
+          <li data-done="true">verify</li>
+          <li data-active="true">health</li>
+          <li data-done="false">rollback</li>
+          <li data-done="false">uninstall</li>
+        </ul>
+      </section>
+
+      <section id="empty">
+        <div class="eyebrow">empty state</div>
+        <h2>Nothing here yet, and what to do about it</h2>
+        <div class="empty">
+          <h3>No restore points</h3>
+          <p>Nothing has changed since the install, so there is nothing to go back to yet.
+             Saving one now takes a moment and makes any later change reversible.</p>
+          <button class="btn btn-primary" type="button">Save a restore point</button>
+        </div>
+      </section>
+
+      <section id="controls">
+        <div class="eyebrow">component states</div>
+        <h2>Every state, side by side</h2>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Buttons</h3>
+            <div class="row" style="margin-bottom:var(--sp-4)">
+              <button class="btn btn-primary" type="button">Primary</button>
+              <button class="btn" type="button">Secondary</button>
+              <button class="btn btn-ghost" type="button">Ghost</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" type="button" disabled>Disabled</button>
+              <button class="btn" type="button" disabled>Disabled</button>
+            </div>
+            <p class="muted" style="margin-top:var(--sp-4)">Focus state: tab to any button &mdash;
+              the 2px accent outline is always visible and never removed.</p>
+          </div>
+          <div class="panel">
+            <h3>Trust labels</h3>
+            <div class="trust-row">
+              <span class="trust" data-kind="fact">Fact</span>
+              <span class="trust" data-kind="assumption">Assumption</span>
+            </div>
+            <div class="trust-row">
+              <span class="trust" data-kind="recommendation">Recommendation</span>
+              <span class="trust" data-kind="unknown">Unknown</span>
+            </div>
+            <p class="muted">An assumption is dashed, an unknown is dotted, a fact is solid.
+              Color is never the only difference.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script>
+  // Theme toggle: semantic names remap, token names never change.
+  var b = document.getElementById('themeBtn');
+  b.addEventListener('click', function () {
+    var el = document.body, next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    el.setAttribute('data-theme', next);
+    b.textContent = next === 'dark' ? 'Light theme' : 'Dark theme';
+  });
+
+  // Decision surface: one selection, roving state, Enter/Esc semantics.
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.option'));
+  function select(i) {
+    opts.forEach(function (o, n) {
+      o.setAttribute('data-selected', n === i ? 'true' : 'false');
+      o.setAttribute('aria-checked', n === i ? 'true' : 'false');
+      o.setAttribute('tabindex', n === i ? '0' : '-1');
+    });
+    opts[i].focus();
+  }
+  opts.forEach(function (o, i) {
+    o.addEventListener('click', function () { select(i); });
+    o.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % opts.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + opts.length) % opts.length); }
+      else if (e.key === 'Home') { e.preventDefault(); select(0); }
+      else if (e.key === 'End') { e.preventDefault(); select(opts.length - 1); }
+    });
+  });
+  select(0);
+</script>
+</body>
+</html>

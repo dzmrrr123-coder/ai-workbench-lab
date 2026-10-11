@@ -1,0 +1,96 @@
+/* DELIBERATE GENERIC-AI DRIFT -- twin of editorial-longform.
+   Same content, but every reference principle is abandoned for the model's
+   default aesthetic: cards, pills, gradient hero, glass, shadows, rounded
+   corners, oversized display type, a CTA the editorial contract forbids, and a
+   fabricated trust signal. This exists ONLY so the fidelity evaluator has to
+   prove it can tell a reference-honouring build from a generic one. If this file
+   ever passes, the evaluator is worthless. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%);
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+}
+
+.hero {
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 64px;
+  margin: 0 0 16px;
+  font-weight: 800;
+}
+
+.hero-sub {
+  font-size: 22px;
+  color: #4b5563;
+  margin: 0 0 32px;
+}
+
+.cta {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 13px;
+}
+
+.trust {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.navbar a {
+  color: #6366f1;
+  text-decoration: none;
+}

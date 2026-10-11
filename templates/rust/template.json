@@ -1,0 +1,22 @@
+{
+  "name": "rust-template",
+  "description": "Rust async HTTP API with Axum, SQLx, PostgreSQL, and clean architecture",
+  "version": "1.0.0",
+  "stack": ["rust", "axum", "sqlx", "postgresql", "tokio", "tower", "serde"],
+  "features": ["Axum router", "SQLx compile-time checked queries", "PostgreSQL with async", "Tokio runtime", "Tower middleware", "Serde serialization", "Thiserror + Anyhow for errors", "Tracing for logging", "Cargo watch for hot reload", "Docker + docker-compose", "GitHub Actions CI", "OpenAPI/Swagger with utoipa"],
+  "requirements": ["Rust 1.75+", "Docker", "PostgreSQL (via Docker)"],
+  "scripts": {
+    "dev": "cargo watch -x run",
+    "build": "cargo build --release",
+    "run": "cargo run",
+    "test": "cargo test",
+    "test:coverage": "cargo tarpaulin --out Html",
+    "sqlx:prepare": "cargo sqlx prepare",
+    "sqlx:migrate": "sqlx migrate run",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "fmt": "cargo fmt",
+    "clippy": "cargo clippy -- -D warnings",
+    "check": "cargo check"
+  }
+}

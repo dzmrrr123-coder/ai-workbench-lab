@@ -1,0 +1,27 @@
+{
+  "_note": "Verification impact-evidence map (global, BATCH PROMOTED 2026-09-30; source: lab v4/IMPACT-EVIDENCE-MAP.json). Change -> dimensions -> minimum evidence -> modality -> tier. Minimums never below AGENTS.md section 7 table. Descriptive only: grants nothing, changes no access.",
+  "version": "1.0.0-batch",
+  "dimensions": ["functionality", "security", "data", "ui", "responsive", "accessibility", "performance", "integration", "observability", "deployment", "documentation", "visual-quality"],
+  "evidenceStates": ["FRESH", "REUSABLE", "STALE", "INVALID"],
+  "reusePreconditions": ["affected boundary unchanged", "same scope", "same environment assumptions", "no conflicting change"],
+  "retriggerOn": ["trust boundary crossed", "authorization crossed", "data boundary crossed", "schema changed", "architecture changed", "public contract changed", "behavior-altering dependency or toolchain change", "compaction or rebuild invalidated evidence"],
+  "rows": [
+    { "change": "source-only (wording, comments)", "dimensions": ["documentation"], "minimumEvidence": "diff read; no suite", "modality": "filesystem", "capability": "filesystem", "tier": "FAST" },
+    { "change": "ui copy/styles, no layout change", "dimensions": ["ui"], "minimumEvidence": "diff read; project build if assets compile", "modality": "filesystem", "capability": "filesystem", "tier": "FAST" },
+    { "change": "frontend behavior/layout/interaction", "dimensions": ["ui", "functionality"], "minimumEvidence": "project build + rendered check", "modality": "browser/screenshot", "capability": "playwright-browser", "tier": "STANDARD" },
+    { "change": "responsive layout as the change", "dimensions": ["ui", "responsive"], "minimumEvidence": "three-viewport sweep (narrowest + desktop + one intermediate)", "modality": "browser/screenshot", "capability": "playwright-browser", "tier": "STANDARD" },
+    { "change": "backend/domain logic", "dimensions": ["functionality"], "minimumEvidence": "smallest relevant test, then relevant suite", "modality": "execute program", "capability": "shell", "tier": "STANDARD" },
+    { "change": "schema/migration", "dimensions": ["data", "functionality"], "minimumEvidence": "migration path test + rollback notes; never destructive without approval", "modality": "schema inspection", "capability": "database", "tier": "DEEP" },
+    { "change": "routes/middleware/authorization", "dimensions": ["security", "functionality"], "minimumEvidence": "route + permission checks + relevant suite", "modality": "execute program", "capability": "shell", "tier": "DEEP" },
+    { "change": "auth/identity/compliance/irreversible security", "dimensions": ["security", "functionality", "data"], "minimumEvidence": "security-focused verification + human gate before crossing + migration/rollback plan", "modality": "execute program", "capability": "security-skill", "tier": "CRITICAL" },
+    { "change": "3d scene/object", "dimensions": ["ui", "functionality"], "minimumEvidence": "scene/object inspection; if Blender unavailable, code review + mark live 3D NOT VERIFIED", "modality": "scene inspection", "capability": "blender", "tier": "STANDARD" },
+    { "change": "production composition", "dimensions": ["integration", "deployment", "observability"], "minimumEvidence": "integration verification", "modality": "execute program", "capability": "shell", "tier": "DEEP" },
+    { "change": "production configuration", "dimensions": ["deployment", "security", "integration", "observability"], "minimumEvidence": "config diff + integration check + rollback notes", "modality": "execute program", "capability": "shell", "tier": "DEEP" },
+    { "change": "mcp/tool integration", "dimensions": ["integration", "functionality"], "minimumEvidence": "contract check + fallback proof; never fake tool result", "modality": "tool-native check", "capability": "external-integration", "tier": "STANDARD" },
+    { "change": "major ui redesign", "dimensions": ["ui", "responsive", "accessibility", "visual-quality"], "minimumEvidence": "rendered sweep + accessibility checklist + distinctiveness pass", "modality": "browser/screenshot", "capability": "playwright-browser", "tier": "DEEP" },
+    { "change": "performance change", "dimensions": ["performance", "functionality"], "minimumEvidence": "before/after measurement + relevant suite", "modality": "execute program", "capability": "shell", "tier": "STANDARD" },
+    { "change": "major cross-domain/architecture", "dimensions": ["functionality", "security", "data", "ui", "integration", "deployment"], "minimumEvidence": "broad regression + review + release boundary", "modality": "mixed", "capability": "reviewer", "tier": "DEEP" }
+  ],
+  "depthRule": "FAST = targeted check + affected dimensions. STANDARD = relevant suite + affected dimensions. DEEP = all affected dimensions, fresh evidence, review pass. CRITICAL = DEEP + explicit human gate before the crossing step. Depth follows risk x reversibility x blast radius, never file count alone. Never full regression as ritual; never source inspection as proof when a runtime check is required.",
+  "honestyRule": "Never verified without evidence. Never skipped without why. BLOCKED and NOT VERIFIED never degrade into PASS. A check that could not run is NOT VERIFIED with cause."
+}

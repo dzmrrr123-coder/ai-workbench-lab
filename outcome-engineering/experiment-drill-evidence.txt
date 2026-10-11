@@ -1,0 +1,13 @@
+PASS D1 checkpoint holds every main file
+PASS D1 checkpoint is fingerprinted
+PASS D1 checkpoint fingerprint matches main at capture time
+PASS D2 experiment is a separate directory
+PASS D2 experiment is not inside MAIN
+PASS D3 MAIN byte-identical after the experiment was written
+PASS D3 experiment really differs from MAIN
+PASS D4 REJECTED returns MAIN to the checkpoint, byte-identical
+PASS D5 MERGED makes MAIN match the experiment
+PASS D5 merge is a real change from the checkpoint
+PASS D5 the checkpoint is still available after merging
+PASS D6 a path escaping the experiment directory is refused
+PASS D7 no .git directory was created (checkpoint is not a commit)

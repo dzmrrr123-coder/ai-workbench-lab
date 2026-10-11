@@ -1,0 +1,11 @@
+PASS detector: probe evidence present to scan
+FAIL detector: current probe replies are clean (V3-B2 run 2 did not reproduce) :: V3-A2-advanced-tradeoff.md:stray-underscore-escape, V3-A3-advanced-design.md:stray-underscore-escape
+PASS detector: catches a seeded V3-B2 corruption
+PASS fix: SOUL requires a short, closed ending
+PASS fix: SOUL forbids a long trailing offer list
+PASS fix: SOUL forbids self-referential drafting notes in user-facing text
+PASS fix: SOUL forbids invented citation markers
+PASS fix: guard is about output integrity, not authority
+PASS fix: no permission or gate language smuggled in
+PASS no unrelated change: orchestrator still has 21 sections
+PASS no unrelated change: jsonc still frozen

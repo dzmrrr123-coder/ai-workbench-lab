@@ -1,0 +1,12 @@
+PASS skills root has skill directories
+PASS every skill directory ships a SKILL.md
+PASS every SKILL.md opens with YAML frontmatter
+PASS required field 'name' present
+PASS name matches its directory exactly
+PASS name is lowercase-hyphen-case only
+PASS name is at most 64 characters
+PASS name avoids reserved words
+PASS required field 'description' present and non-empty
+PASS description is at most 1024 characters
+PASS description contains no XML tags
+PASS skill names are unique

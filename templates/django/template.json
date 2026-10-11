@@ -1,0 +1,25 @@
+{
+  "name": "django-template",
+  "description": "Django REST Framework API with PostgreSQL, Celery, Redis, and clean architecture",
+  "version": "1.0.0",
+  "stack": ["django", "djangorestframework", "postgresql", "celery", "redis", "docker"],
+  "features": ["Django 5.x LTS", "Django REST Framework", "PostgreSQL", "Celery + Redis for async tasks", "Django-allauth for auth", "Django-filter for filtering", "drf-spectacular for OpenAPI", "Pytest for testing", "Black + Ruff for formatting", "Docker + docker-compose", "GitHub Actions CI", "Custom user model"],
+  "requirements": ["Python 3.11+", "Docker", "PostgreSQL (via Docker)", "Redis (via Docker)"],
+  "scripts": {
+    "dev": "python manage.py runserver",
+    "build": "docker-compose build",
+    "test": "pytest",
+    "test:coverage": "pytest --cov=apps --cov-report=html",
+    "lint": "ruff check . && black --check .",
+    "format": "ruff check --fix . && black .",
+    "migrate": "python manage.py migrate",
+    "makemigrations": "python manage.py makemigrations",
+    "createsuperuser": "python manage.py createsuperuser",
+    "collectstatic": "python manage.py collectstatic --noinput",
+    "celery": "celery -A config worker -l info",
+    "celery:beat": "celery -A config beat -l info",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "shell": "python manage.py shell_plus"
+  }
+}

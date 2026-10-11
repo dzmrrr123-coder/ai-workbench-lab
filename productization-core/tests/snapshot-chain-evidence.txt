@@ -1,0 +1,27 @@
+PASS C1 chain record written
+PASS C1 genesis prev
+PASS C1 seq starts at 1
+PASS C1 chain intact
+PASS C2 seq increments
+PASS C2 prev links to previous snapshot
+PASS C2 chain intact after update+snapshot
+PASS C3 content tamper detected
+PASS C4 doctor surfaces chain error
+PASS C4 doctor says do not auto-repair
+PASS C4 doctor wording is beginner-safe
+PASS C5 repair did not auto-restore tampered snapshot
+PASS C6 rollback refused on broken chain
+PASS C6 refusal names the chain break
+PASS C7 chain intact after byte-exact restore
+PASS C7 rollback allowed when chain intact
+PASS C8 chain intact before removal
+PASS C8 middle snapshot removed breaks the link
+PASS C8b newest-snapshot removal reads as truncation (known limit)
+PASS C9 self-consistent forgery still breaks the link
+PASS C9 rollback refused on forged chain
+PASS C11 retention pruned the oldest snapshot(s)
+PASS C11 pruned history does not break the chain
+PASS C11 chain reports truncated history
+PASS C11 doctor stays HEALTHY after pruning
+PASS C12 tamper in retained window still detected
+PASS C10 no global config touched
