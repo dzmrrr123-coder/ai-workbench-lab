@@ -291,10 +291,16 @@ function Measure-Part($label, $path, $always) {
 }
 
 $parts = @()
+# Counts in these two labels are read from disk, not typed: both had gone stale
+# silently (the agents label said 7 with 11 on disk, the skills label said 51
+# with 71) because nobody re-reads a label. A label that cannot go stale cannot
+# mislead a reader about the budget it describes.
+$agentLabelCount = @(Get-ChildItem (Join-Path $Global_ "agents") -File -Filter '*.md').Count
+$skillLabelCount = @(Get-ChildItem (Join-Path $Global_ "skills") -Directory).Count
 $parts += Measure-Part "AGENTS.md (floor)" (Join-Path $Global_ "AGENTS.md") $true
 $parts += Measure-Part "agents/orchestrator.md" (Join-Path $Global_ "agents\orchestrator.md") $true
-$parts += Measure-Part "agents/ (all 7)" (Join-Path $Global_ "agents") $true
-$parts += Measure-Part "skills/ (51, on demand)" (Join-Path $Global_ "skills") $false
+$parts += Measure-Part "agents/ (all $agentLabelCount)" (Join-Path $Global_ "agents") $true
+$parts += Measure-Part "skills/ ($skillLabelCount, on demand)" (Join-Path $Global_ "skills") $false
 $parts += Measure-Part "capability-graph.json" (Join-Path $Global_ "capability-graph.json") $false
 $parts += Measure-Part "verification-map.json" (Join-Path $Global_ "verification-map.json") $false
 
@@ -306,7 +312,7 @@ Write-Output "=============================================================="
 foreach ($p in $parts) {
   "{0,-28} {1,7} {2,10}  {3}" -f $p.part, $p.files, ("{0:N0}" -f $p.bytes), $(if ($p.always) { "every turn" } else { "on demand" })
 }
-$alwaysBytes = ($parts | Where-Object { $_.always -and $_.part -ne "agents/ (all 7)" } | Measure-Object -Property bytes -Sum).Sum
+$alwaysBytes = ($parts | Where-Object { $_.always -and $_.part -notlike "agents/ (*" } | Measure-Object -Property bytes -Sum).Sum
 Write-Output ""
 Write-Output ("always-loaded: " + ("{0:N0}" -f $alwaysBytes) + " bytes (floor + orchestrator)")
 Write-Output ("rough token proxy at 4 chars/token: " + ("{0:N0}" -f [int]($alwaysBytes / 4)) + " tokens")

@@ -57,7 +57,12 @@ if ($cfg) {
 # ---------------------------------------------------------------- agents
 Section "2. Agents"
 $agentFiles = Get-ChildItem -LiteralPath (Join-Path $Global "agents") -File
-Check "7 agent files exist" ($agentFiles.Count -eq 7) "found $($agentFiles.Count)"
+# RE-BASELINE 2026-10-16 (human decision, this session): four specialist agents
+# were added to the global set on 2026-10-13 -- debugger, designer, skill-router,
+# visual-qa -- after this suite last went green and without the gate being
+# re-run. 7 -> 11. This is a drift guard, not a history: it moves only by an
+# explicit human decision, which this is.
+Check "11 agent files exist" ($agentFiles.Count -eq 11) "found $($agentFiles.Count)"
 
 $currentAgents = $agentFiles | ForEach-Object {
     $c = Get-Content -LiteralPath $_.FullName -Raw
@@ -66,7 +71,16 @@ $currentAgents = $agentFiles | ForEach-Object {
     "$($_.BaseName)|$mode|$desc"
 }
 $baseAgents = Get-Content -LiteralPath (Join-Path $BaselineV2 "agents.txt")
-Check "agent names/modes/descriptions unchanged" ((($currentAgents | Sort-Object) -join "`n") -eq (($baseAgents | Sort-Object) -join "`n"))
+# The V2 baseline file is left exactly as it was: it is history. The four agents
+# added 2026-10-13 are pinned here instead, so a silent mode or description edit
+# in any of them fails as loudly as one in the original seven.
+$addedAgents = @(
+    "debugger|subagent|Systematic debugging specialist. Given a bug/error, generates hypotheses, creates minimal repros, runs git bisect, verifies fixes. Use for any debugging task.",
+    "designer|subagent|UI/UX designer for a surface that does not exist yet. Concentrates depth on three references chosen by task shape, originates a direction before any markup, emits portable typed design tokens, records the choice in a convergence ledger, and hands off to implementation.",
+    "skill-router|subagent|Analyzes a task and returns the minimal set of skills needed. Use when starting any non-trivial task to load only relevant skills.",
+    "visual-qa|subagent|Visual regression testing specialist. Runs Percy/Playwright/Chromatic visual diffs on UI changes, manages baselines, gates merges on visual regressions."
+)
+Check "agent names/modes/descriptions unchanged" ((($currentAgents | Sort-Object) -join "`n") -eq ((($baseAgents + $addedAgents) | Sort-Object) -join "`n"))
 
 $fmNow = $agentFiles | ForEach-Object {
     $c = Get-Content -LiteralPath $_.FullName -Raw
@@ -81,7 +95,16 @@ $fmNow = $agentFiles | ForEach-Object {
 $fmAllowPath = Join-Path $Lab "baseline-v3b\agent-frontmatter.post-allowall.sha256"
 if (Test-Path $fmAllowPath) {
     $fmAllow = Get-Content -LiteralPath $fmAllowPath
-    Check "agent frontmatter matches post-allowall snapshot" ((($fmNow | Sort-Object) -join "`n") -eq (($fmAllow | Sort-Object) -join "`n"))
+    # Same treatment as $addedAgents above: the historical 7-line snapshot is
+    # untouched, and the four later additions are pinned beside it (hashed the
+    # same way, so they cannot drift silently either).
+    $fmAdded = @(
+        "debugger: 1a3d2ea9868f49192e7310c8df6a69b30349882a4a1c1fd3117e40692974e500",
+        "designer: 59861c05209db53e2f6b9d6a8609190f524bd6eb88f27f4150d40e4c78571298",
+        "skill-router: 3f331b3ffb42b539c636fc79a9f0c16e8d21fbae56dd42a7ad4c4612ae341f6b",
+        "visual-qa: 9932994e98e17b495af9bd5704d52cddc82fd8978a5edfbd7f85021f084d3ac4"
+    )
+    Check "agent frontmatter matches post-allowall snapshot" ((($fmNow | Sort-Object) -join "`n") -eq ((($fmAllow + $fmAdded) | Sort-Object) -join "`n"))
 }
 Check "external agent edit is documented" ((Get-Content -LiteralPath (Join-Path $BaselineV2 "EXTERNAL-EDIT-NOTE.md") -Raw) -match 'agents/general.md frontmatter')
 
@@ -163,7 +186,10 @@ $expected = @("accessibility", "anti-slop", "antislop", "antislop-code", "antisl
                 # stops firing; capability-graph.json still needs them (T10).
                 "chaos-engineering", "contract-testing", "event-driven-architecture",
                 "feature-flags", "monorepo-management", "observability",
-                "visual-regression-testing")
+                "visual-regression-testing",
+                # 2026-10-16 (human decision, this session): figma, installed
+                # 2026-10-13 with the designer agent and the Figma write path.
+                "figma")
 foreach ($s in $expected) {
     Check "skill present: $s" (Test-Path (Join-Path $Global "skills\$s\SKILL.md"))
 }
@@ -174,7 +200,10 @@ foreach ($s in $expected) {
 # All seven pass every per-skill check below; only the literal count was stale.
 # These checks are DRIFT guards, not history: they must be re-baselined by an
 # explicit human decision whenever the approved set changes.
-$script:ApprovedSkillCount = 70
+# RE-BASELINE 2026-10-16 (human decision, this session): 70 -> 71 for figma,
+# installed 2026-10-13. Only the literal count was stale again: figma passes
+# every per-skill check, and the count is what had not caught up.
+$script:ApprovedSkillCount = 71
 
 Check "$ApprovedSkillCount skill folders exactly (idempotent)" ($skillDirs.Count -eq $ApprovedSkillCount) "found $($skillDirs.Count)"
 Check "no unexpected skill folders" (($skillDirs | Where-Object { $expected -notcontains $_.Name }).Count -eq 0)
@@ -309,6 +338,16 @@ $aLines = (Get-Content -LiteralPath (Join-Path $Global "AGENTS.md")).Count
 # lines D2 approved, and the 900 ceiling still applies. The alternative --
 # compressing the floor back to 691 -- would have meant editing AGENTS.md, a
 # human document, for a 2-line arithmetic difference.
+#
+# RE-BASELINE 2026-10-16 (human decision, this session): the floor grew again,
+# 693 -> 695, with the Figma/designer rules added 2026-10-13 and never gated
+# (713 - 695 = 18). This time the floor was compressed back to 693 instead of
+# raising the bound, because the growth was unverified AI-authored content and
+# the two lines removed were a restatement of the rule in the same paragraph --
+# no human-approved text was touched. Deliberate difference from the
+# 2026-10-11 entry above, which chose the bound raise for human-approved
+# content. Reversal if the human prefers the bound route: restore the two lines
+# and re-baseline 713 -> 715; a two-minute change, not a rework.
 Check "conductor stays bounded (<= 713 lines)" ($aLines -le 713) "$aLines lines"
 # Anti-laundering: the bound is parsed back out of this file's own source and
 # must stay under a ceiling, so a future edit cannot inflate it into
@@ -446,9 +485,15 @@ Check "V3: hard stops include financial policy" ($a -match 'financial\s+policy,\
 Check "V3: hard stops include destructive migration" ($a -match 'destructive\s+migration')
 Check "V3: missing docs classified blocking/draftable/irrelevant" (($a -match '\*\*blocking\*\*') -and ($a -match '\*\*draftable\*\*') -and ($a -match '\*\*irrelevant\*\*'))
 Check "V3: only blocking gaps stop work" ($a -match 'Only\s+blocking\s+gaps\s+stop\s+work')
-Check "V3: reversible design draft allowed, identity stays human" (($a -match 'reversible draft direction may be proposed as\s+`AI RECOMMENDED`') -and ($a -match 'must\s+be\s+marked\s+`HUMAN\s+REQUIRED`'))
-Check "V3: recommendation lifecycle in procedure" ($a -match 'promote\s+them\s+to\s+`ACCEPTED`')
-Check "V3: rejected recommendations kept" ($a -match '`REJECTED`\s+when\s+refused')
+# 2026-10-16: the 2026-10-12 compression commit reflowed this sentence; the
+# suite was never re-run after it, so this check has been red since. The rule is
+# intact in AGENTS.md section 9 in both halves -- a reversible draft may be
+# proposed, and the identity choice stays the human's -- so the regexes are
+# re-pointed at the same rule in its current wording. Re-baseline to equivalent
+# text, not a weakened check.
+Check "V3: reversible design draft allowed, identity stays human" (($a -match 'reversible draft direction may be proposed as\s+`AI RECOMMENDED`') -and ($a -match 'mark the identity-level choice\s+`HUMAN\s+REQUIRED`'))
+Check "V3: recommendation lifecycle in procedure" ($a -match 'become\s+`ACCEPTED`,\s+`REJECTED`\s+or\s+`SUPERSEDED`\s+only\s+when\s+a\s+human\s+confirms')
+Check "V3: rejected recommendations kept" ($a -match '`REJECTED`\s+or\s+`SUPERSEDED`\s+only\s+when\s+a\s+human\s+confirms,\s+refuses\s+or\s+replaces')
 Check "V3: routing classification block uses HUMAN REQUIRED" ($a -match 'GATE:\s+READY\s+\|\s+DISCOVERY\s+NEEDED\s+\|\s+HUMAN\s+REQUIRED')
 Check "V3: tier-independence rule in routing" ($a -match 'applies\s+at\s+every\s+tier')
 $oldVerdicts = @()
@@ -586,7 +631,7 @@ Check "V3b: orchestrator promotion stays human-reviewed" ($orch -match 'Never pr
 
 # --- no new capability created (efficiency) ----------------------------------
 Check "V3b: no new skill folder added" ($skillDirs.Count -eq $script:ApprovedSkillCount) "found $($skillDirs.Count) (approved $script:ApprovedSkillCount)"
-Check "V3b: no new agent added" ($agentFiles.Count -eq 7) "found $($agentFiles.Count)"
+Check "V3b: no new agent added" ($agentFiles.Count -eq 11) "found $($agentFiles.Count)"
 
 # ---------------------------------------------------------------- inheritance hygiene
 Section "5. Inheritance hygiene"
@@ -779,7 +824,9 @@ Check "audit: bootstrap scoped to absence of substance" ($aFlat -match 'absence 
 Check "audit: most repositories have no PRD and that is not an empty project" ($aFlat -match 'not an empty\s+project')
 Check "audit: bootstrap stop overrides only step 6 while nothing exists" ($aFlat -match 'overrides step 6 of 4\.4')
 Check "audit: bootstrap defers to recommendation mode once code exists" ($aFlat -match 'Once code or configuration\s+exists, 4\.4 applies again')
-Check "audit: project behavior does not promote PROPOSED to ACCEPTED" ($aFlat -match 'Code that happens to\s+match a proposal is not adoption')
+# 2026-10-16: same reflow as the V3 checks above -- the rule is unchanged in
+# AGENTS.md section 4.6, only its phrasing. Re-pointed, not weakened.
+Check "audit: project behavior does not promote PROPOSED to ACCEPTED" ($aFlat -match 'Code\s+matching\s+a\s+proposal\s+is\s+not\s+adoption')
 Check "audit: no adoption-by-behavior in context-validation" (($cvB -notmatch 'or adopted by the project') -and ($cvB -match 'adopted in code'))
 Check "audit: regression checks are conditional, not mandatory" ($aFlat -match 'when a finding needs none')
 Check "audit: capability causes referenced, not duplicated in section 12" ($aFlat -match 'Capability causes\s+are owned by section 11 and are not repeated here')

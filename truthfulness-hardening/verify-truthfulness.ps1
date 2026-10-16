@@ -259,14 +259,19 @@ Write-Host "=== T16 ANTI-BUREAUCRACY: bounded surface ==="
 # Explicit instruction: no second orchestrator, no huge verification system,
 # no telemetry, no hardcoded phrase list as primary defense.
 $agentCount = @(Get-ChildItem (Join-Path $G 'agents') -File -Filter '*.md').Count
-Check "T16 no second orchestrator (agent count unchanged at 7)" ($agentCount -eq 7) ("count=" + $agentCount)
+# RE-BASELINE 2026-10-16 (human decision, this session): 7 -> 11, four
+# specialist agents added 2026-10-13. The claim behind the count is "no second
+# orchestrator": none of the four is primary-mode, so the role stays single.
+Check "T16 no second orchestrator (agent count at its declared baseline, 11)" ($agentCount -eq 11) ("count=" + $agentCount)
 $skillDirs = @(Get-ChildItem (Join-Path $G 'skills') -Directory).Count
 # Re-baselined 63 -> 70 on 2026-10-11: seven skills were added to the global set
 # that morning. This asserts a bound is respected, NOT that no skill was ever
 # added: the real anti-bureaucracy claim is that a new skill extends existing
 # capability rather than becoming a second subsystem, which is checked by the
 # "no new standalone subsystem directory" and duplicate-capability assertions.
-Check "T16 skill count stays within the declared bound (70)" ($skillDirs -eq 70) ("count=" + $skillDirs)
+# RE-BASELINE 2026-10-16 (human decision, this session): bound 70 -> 71 for
+# figma, installed 2026-10-13 with the designer agent.
+Check "T16 skill count stays within the declared bound (71)" ($skillDirs -eq 71) ("count=" + $skillDirs)
 Check "T16 truthfulness lives in existing files, not a new skill dir" (-not (Test-Path (Join-Path $G 'skills\truthfulness')))
 Check "T16 no telemetry/logging directive introduced" (-not ($agents -match 'telemetry') -or $agents -match 'No\s+telemetry')
 

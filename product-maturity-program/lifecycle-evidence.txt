@@ -1,4 +1,4 @@
-WORKROOT=C:\Users\DELLLA~1\AppData\Local\Temp\pcdrill-20261011T175338Z
+WORKROOT=C:\Users\DELLLA~1\AppData\Local\Temp\pcdrill-20261016T024303Z
 PASS D1 install
 PASS D1 update ok and self-verified
 PASS D1 rollback restores version

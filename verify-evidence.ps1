@@ -73,6 +73,11 @@ Check "the recorded run was fully green" $greenAtRecord "a red run must not be a
 
 # map suite name -> script path, so we can ask whether the CHECK ITSELF moved
 $paths = @{
+  # wb-audit is the one suite whose script lives in the global workbench rather
+  # than the lab, so this entry is absolute. It used to be missing entirely,
+  # which made its freshness unjudgeable and printed one permanent NOTVERIFIED
+  # in section 3 (found 2026-10-16). The rest stay lab-relative.
+  "wb-audit"         = (Join-Path $Global_ "scripts\wb-audit.ps1")
   "verify"           = "verify.ps1"
   "truthfulness"     = "truthfulness-hardening\verify-truthfulness.ps1"
   "outcome"          = "outcome-engineering\verify-outcome.ps1"
@@ -90,6 +95,11 @@ $paths = @{
   "solution-mvp"     = "hackathon\verify-solution-mvp.ps1"
   "anti-fabrication" = "hackathon\verify-anti-fabrication.ps1"
 }
+# A map entry may be absolute (the global wb-audit above) or lab-relative.
+function Resolve-SuiteScript([string]$p) {
+  if ([System.IO.Path]::IsPathRooted($p)) { return $p }
+  return (Join-Path $Lab $p)
+}
 
 Section "2. Has the floor moved since that run?"
 # The floor is the always-loaded doctrine. Editing it invalidates every suite
@@ -103,7 +113,7 @@ if ($floorMoved) {
   # Name which suites are now unbacked. Reading the scripts, not a kept list.
   foreach ($s in $state.suites) {
     if (-not $paths.ContainsKey($s.name)) { continue }
-    $scriptPath = Join-Path $Lab $paths[$s.name]
+    $scriptPath = Resolve-SuiteScript $paths[$s.name]
     if (Test-Path $scriptPath) {
       if (Select-String -LiteralPath $scriptPath -Pattern 'AGENTS\.md' -Quiet) {
         NotVerified "$($s.name) recorded green is STALE" "its script reads AGENTS.md and the floor moved"
@@ -119,7 +129,7 @@ Section "3. Has any CHECK ITSELF changed since that run?"
 # verdict describes something that no longer exists.
 foreach ($s in $state.suites) {
   if (-not $paths.ContainsKey($s.name)) { NotVerified "$($s.name)" "no script path is known for this suite, so its freshness cannot be judged"; continue }
-  $scriptPath = Join-Path $Lab $paths[$s.name]
+  $scriptPath = Resolve-SuiteScript $paths[$s.name]
   if (-not (Test-Path $scriptPath)) { NotVerified "$($s.name)" "script not found at " + $paths[$s.name]; continue }
   $mtime = (Get-Item $scriptPath).LastWriteTime
   if ($mtime -gt $ranAt) {

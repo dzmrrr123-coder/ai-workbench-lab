@@ -87,15 +87,19 @@ foreach ($n in $newSubsystem) {
 }
 Check "no new global subsystem directory" ($leaked.Count -eq 0) ("leaked: " + ($leaked -join ","))
 $agentFiles = @(Get-ChildItem -LiteralPath $agentsDir -Filter *.md | Select-Object -ExpandProperty Name)
-Check "still exactly 7 agents" ($agentFiles.Count -eq 7) ("found " + $agentFiles.Count + ": " + ($agentFiles -join ","))
+# RE-BASELINE 2026-10-16 (human decision, this session): four specialist agents
+# were added 2026-10-13 (debugger, designer, skill-router, visual-qa). 7 -> 11.
+Check "still exactly 11 agents" ($agentFiles.Count -eq 11) ("found " + $agentFiles.Count + ": " + ($agentFiles -join ","))
 $skillDirs = @(Get-ChildItem -LiteralPath (Join-Path $Global "skills") -Directory | Select-Object -ExpandProperty Name)
 # 63 = 51 (recorded inventory) + 11 installed but never listed + image-sourcing
 # (2026-10-09, human decision in conversation).
 # Re-baselined 63 -> 70 on 2026-10-11: seven further skills were added to the
 # global set that morning (chaos-engineering, contract-testing,
 # event-driven-architecture, feature-flags, monorepo-management, observability,
-# visual-regression-testing). Still an exact tripwire: 71 fails.
-$ApprovedSkillCount = 70
+# visual-regression-testing). Still an exact tripwire: 72 fails.
+# RE-BASELINE 2026-10-16 (human decision, this session): 70 -> 71 for figma,
+# installed 2026-10-13 with the designer agent and the Figma write path.
+$ApprovedSkillCount = 71
 Check "still exactly $ApprovedSkillCount skills" ($skillDirs.Count -eq $ApprovedSkillCount) ("found " + $skillDirs.Count)
 Check "overlay declines duplicate subsystems" ($o -match 'declined on the evidence') "extend-not-rebuild must be explicit"
 Check "gap map counts E/P/G/R" ($g -match 'Count:\s*18 E . 11 P . 2 G . 1 R') "the tally must stay honest"
@@ -214,7 +218,9 @@ Check "G3 keeps the common case silent" ($a -match 'only\s*\r?\n?expansion trigg
 Check "G3 requires naming declined work" ($a -match 'deliberately\s*\r?\n?did \*not\* do') "declined work is reported"
 # The promoted rules must not have cost autonomy: the anchors are unchanged.
 Check "promotion did not soften the autonomy tier" ($a -match 'Low-risk\s*\r?\n?reversible work stays autonomous') "the key anchor survived"
-Check "promotion did not add a subsystem" ($agentFiles.Count -eq 7 -and $skillDirs.Count -eq $ApprovedSkillCount) "still 7 agents / $ApprovedSkillCount skills"
+# The claim is "no subsystem was added": both counts still match the declared
+# baseline (11 agents / 71 skills as of the 2026-10-16 re-baseline).
+Check "promotion did not add a subsystem" ($agentFiles.Count -eq 11 -and $skillDirs.Count -eq $ApprovedSkillCount) "still 11 agents / $ApprovedSkillCount skills"
 
 
 Write-Output "--- P2 PROMOTED TO GLOBAL: G4 experiments, live-drill verified ---"
