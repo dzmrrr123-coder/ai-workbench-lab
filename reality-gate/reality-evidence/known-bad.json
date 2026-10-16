@@ -1,7 +1,7 @@
 {
   "fixture": "known-bad",
   "url": "http://127.0.0.1:8791/known-bad/index.html",
-  "probedAt": "2026-10-16T02:42:16.392Z",
+  "probedAt": "2026-10-16T03:11:12.625Z",
   "engine": "msedge (installed channel, no browser download)",
   "viewports": [
     {

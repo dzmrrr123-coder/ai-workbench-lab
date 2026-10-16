@@ -1,7 +1,7 @@
 {
   "fixture": "conformant",
   "url": "http://127.0.0.1:8791/conformant/index.html",
-  "probedAt": "2026-10-16T02:42:25.052Z",
+  "probedAt": "2026-10-16T03:11:22.025Z",
   "engine": "msedge (installed channel, no browser download)",
   "viewports": [
     {

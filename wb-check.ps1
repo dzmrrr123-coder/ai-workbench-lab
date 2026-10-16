@@ -329,6 +329,40 @@ if ($failed.Count -eq 0) {
   $state | ConvertTo-Json -Depth 5 | Set-Content $StateFile -Encoding UTF8
   Write-Output ""
   Write-Output ("GREEN - state written to " + (Split-Path -Leaf $StateFile))
+
+  # Floor-freshness mark for the global repo's pre-commit hook (2026-10-16).
+  #
+  # The floor is always-loaded and six gate suites read it, so one AGENTS.md edit
+  # stales all six at once - and nothing re-runs them by itself. On 2026-10-12 the
+  # floor changed three minutes after a green run and four suites stayed red for
+  # four days. The hook cannot know a green run happened unless the run leaves a
+  # mark, so a green run leaves one in the repo it validated: the gitignored
+  # .workbench/last-gate.json. The key is the git object id of AGENTS.md, so the
+  # hook compares like for like with no line-ending guesswork (this repo stores
+  # bytes verbatim: `* -text`).
+  #
+  # Written on GREEN only, for the same reason the state file above is: a red run
+  # must not be able to leave something a later reader could mistake for verified.
+  # Never fatal to the gate - this mark is a convenience for the hook, not a check.
+  $stampPath = Join-Path (Join-Path $Global_ ".workbench") "last-gate.json"
+  $floorBlob = ""
+  try { $floorBlob = (@(& git -C $Global_ hash-object -- AGENTS.md 2>$null) | Select-Object -First 1) } catch { $floorBlob = "" }
+  if ($floorBlob -and "$floorBlob" -match '^[0-9a-f]{40}$') {
+    $stamp = [pscustomobject]@{
+      floorBlob  = "$floorBlob"
+      floorLines = @(Get-Content -LiteralPath (Join-Path $Global_ "AGENTS.md")).Count
+      ranAt      = (Get-Date).ToString("o")
+      status     = "GREEN"
+      suites     = "$(@($results).Count)/$(@($results).Count)"
+      command    = "powershell -NoProfile -ExecutionPolicy Bypass -File " + ((Join-Path $Lab "wb-check.ps1").Replace('\','/')) + $(if ($args -contains "-Full") { " -Full" } else { "" })
+      writtenBy  = "wb-check.ps1 (ai-workbench-lab)"
+    }
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $stampPath) | Out-Null
+    $stamp | ConvertTo-Json -Depth 4 | Set-Content $stampPath -Encoding UTF8
+    Write-Output ("floor mark  : " + "$floorBlob".Substring(0,16) + " -> .workbench\last-gate.json (global, gitignored)")
+  } else {
+    Write-Output "floor mark  : SKIPPED - git could not hash AGENTS.md, so the hook has no mark to compare"
+  }
   Write-Output ("NOT MEASURED: how fast this makes real work. Only how long the checks take.")
   exit 0
 } else {

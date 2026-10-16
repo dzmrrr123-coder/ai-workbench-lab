@@ -1,12 +1,12 @@
 ﻿{
-    "ranAt":  "2026-10-16T09:43:51.2553487+07:00",
+    "ranAt":  "2026-10-16T10:13:01.3556302+07:00",
     "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
     "suites":  [
                    {
                        "name":  "wb-audit",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  6761,
+                       "durationMs":  12817,
                        "summary":  "RESULT: 1 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  true
@@ -15,7 +15,7 @@
                        "name":  "verify",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  20831,
+                       "durationMs":  36493,
                        "summary":  "RESULT: 674 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  true
@@ -24,7 +24,7 @@
                        "name":  "truthfulness",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1963,
+                       "durationMs":  2996,
                        "summary":  "TOTAL: 87 PASSED: 87 FAILED: 0 WARN: 0",
                        "exit":  0,
                        "readsFloor":  true
@@ -33,7 +33,7 @@
                        "name":  "outcome",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1271,
+                       "durationMs":  1715,
                        "summary":  "RESULT: 77 passed, 0 failed, 4 resolved, 0 pending",
                        "exit":  0,
                        "readsFloor":  true
@@ -42,7 +42,7 @@
                        "name":  "reality",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  22963,
+                       "durationMs":  28074,
                        "summary":  "RESULT: 32 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  false
@@ -51,7 +51,7 @@
                        "name":  "design-v3",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1160,
+                       "durationMs":  1727,
                        "summary":  "TOTAL: 50 PASSED: 50 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  true
@@ -60,7 +60,7 @@
                        "name":  "decision-ui",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1178,
+                       "durationMs":  1640,
                        "summary":  "TOTAL: 19 PASSED: 19 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  false
@@ -69,7 +69,7 @@
                        "name":  "design-direction",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1144,
+                       "durationMs":  1653,
                        "summary":  "RESULT: 18 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -78,7 +78,7 @@
                        "name":  "design-commitment",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1526,
+                       "durationMs":  1580,
                        "summary":  "RESULT: 26 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -87,7 +87,7 @@
                        "name":  "track-belajar",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  27504,
+                       "durationMs":  29000,
                        "summary":  "RESULT: 21 passed, 0 failed, 0 not-verified",
                        "exit":  0,
                        "readsFloor":  false
@@ -96,7 +96,7 @@
                        "name":  "skills-spec",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1933,
+                       "durationMs":  2181,
                        "summary":  "TOTAL: 12 PASSED: 12 FAILED: 0 :: 1 recommendation(s) not met (non-blocking)",
                        "exit":  0,
                        "readsFloor":  false
@@ -105,7 +105,7 @@
                        "name":  "evidence-ledger",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1688,
+                       "durationMs":  1886,
                        "summary":  "RESULT: 16 passed, 0 blocked, 1 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -114,7 +114,7 @@
                        "name":  "problem-brief",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1908,
+                       "durationMs":  1632,
                        "summary":  "RESULT: 20 passed, 0 blocked, 1 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -123,7 +123,7 @@
                        "name":  "solution-mvp",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  1874,
+                       "durationMs":  1588,
                        "summary":  "RESULT: 21 passed, 0 blocked, 0 noted",
                        "exit":  0,
                        "readsFloor":  false
@@ -132,7 +132,7 @@
                        "name":  "anti-fabrication",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  5680,
+                       "durationMs":  5242,
                        "summary":  "RESULT: 3 passed, 0 failed",
                        "exit":  0,
                        "readsFloor":  false
@@ -141,7 +141,7 @@
                        "name":  "lifecycle-drills",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  13134,
+                       "durationMs":  16543,
                        "summary":  "TOTAL: 14 PASSED: 14 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  false
@@ -150,7 +150,7 @@
                        "name":  "release-v15",
                        "status":  "PASS",
                        "floorSha":  "E8B5103DB29FBCAC8F94E0C19BB1B4E5806D61503EDF90701EA660BA5815BE1F",
-                       "durationMs":  35206,
+                       "durationMs":  39454,
                        "summary":  "TOTAL: 64 PASSED: 64 FAILED: 0",
                        "exit":  0,
                        "readsFloor":  true
