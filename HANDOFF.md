@@ -30,11 +30,13 @@ and PR templates are writing aids, not extra gates.
 
 | Role | Does | Cannot |
 |---|---|---|
-| Local agent | discovery, planning, small verified changes, review of returned work | long unattended runs, huge context |
-| Remote agent | long execution, large reads, parallel tasks, work while the laptop is off | merge to `main`, approve a trust boundary, spend money |
-| Human | merge, secrets, money, product direction, accept risk | — these stay yours by design |
+| Local agent (orchestrator) | discovery, planning, verified changes, review of returned work, **merge after verification when the human delegates it** | approve a trust boundary, spend money |
+| Remote agent | long execution, large reads, parallel tasks, work while the laptop is off | merge, approve a trust boundary, spend money |
+| Human | account access and auth, secrets, money, product direction, accept risk, merge **unless delegated** | — these stay yours by design |
 
-The laptop being off changes *who executes*, never *who is accountable*.
+The laptop being off changes *who executes*, never *who is accountable*. Merge authority is
+the one right the human can hand over: it is delegated to the local agent only after the
+review and the re-run in step 6, and the delegation is recorded (§2.1).
 
 ## 2. The loop
 
@@ -52,7 +54,7 @@ LOCAL                  REMOTE                      GITHUB
   │ ◀──────────────────── 5 CI runs ────────────── status checks
   │
   ├─ 6 review + re-run the load-bearing check
-  └─ 7 human merges ─────────────────────────────▶ main
+  └─ 7 merge (human, or the local agent when delegated) ─▶ main
 ```
 
 1. **Handoff (local).** Commit the files **in scope** — *uncommitted work does not
@@ -67,8 +69,27 @@ LOCAL                  REMOTE                      GITHUB
 5. **Gate (CI).** Red = stop, no exceptions. Green is not a merge.
 6. **Review (local).** Re-run the check the completion claim depends on. A checkpoint and
    a PR are claims, not sources (AGENTS.md §7.2).
-7. **Merge (human).** Only the human merges. Then delete the branch and update or delete
-   `CHECKPOINT.md`.
+7. **Merge (human, or the local agent when delegated).** By default only the human merges.
+   If the human delegates it (§2.1), the local agent merges **only after** step 6 passed on
+   fresh evidence. Then delete the branch and update or delete `CHECKPOINT.md`.
+
+## 2.1 Merge authority
+
+Default: the human merges. A standing instruction such as "otomatis aja" delegates the
+merge to the local agent, under three conditions that never move:
+
+1. **Step 6 ran fresh.** The check the completion claim depends on was re-run by the local
+   agent after the last commit. No green PR body, no CI badge, and no specialist report
+   substitutes for that run.
+2. **The merge is recorded.** Merge commit hash, the checks that justified it, and the
+   branch deleted afterwards.
+3. **The platform's own auto-merge stays off.** Delegation is a human decision applied by
+   the orchestrator after review — not GitHub merging on a green check. A red or missing CI
+   run still stops the merge.
+
+What delegation never covers: account access and browser approval, secrets, money, product
+direction, security or data boundaries, and any irreversible operation. Those stay
+`HUMAN REQUIRED` regardless of how the merge is handled.
 
 ## 3. The checkpoint contract
 
@@ -109,7 +130,8 @@ not change:
    If it cannot, the claim is `UNVERIFIED`, not `PASS`.
 5. **Connectors / MCP (400+): enable none initially.** Add one only when a task needs it.
    Each connector is both a data-exfiltration surface and a permission you grant.
-6. **Start with one concurrent agent, no auto-merge.**
+6. **Start with one concurrent agent, platform auto-merge off.** Merge authority may be
+   delegated to the local agent (§2.1); that is a reviewed merge, not auto-merge on green.
 
 ## 6. What to send — the brief
 
