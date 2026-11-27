@@ -100,7 +100,7 @@ if ($fieldLine.ContainsKey("COMPLETED")) {
   $blockLine = 0
   $blockHead = ""
   $inBlock = $false
-  foreach ($i in ($start..($end - 1))) {
+  for ($i = $start; $i -lt $end; $i++) {
     $line = $lines[$i]
     $trimmed = $line.TrimStart()
     if ($trimmed.StartsWith("- ")) {
