@@ -191,6 +191,10 @@ A handover touching, say, `aruna-resort-landing/` gets a green check that says n
 about that folder. Until a per-project workflow exists, the PR must paste that project's
 own check commands and output, and the human must read them.
 
+**Remote clones only contain committed files.** Checks that depend on gitignored paths
+(e.g. `fixtures/`) cannot run there; mark them `UNVERIFIED` remotely and run them locally
+after merge.
+
 ## 9. Failure modes
 
 | Symptom | Cause | Fix |
@@ -201,6 +205,7 @@ own check commands and output, and the human must read them.
 | Agent rewrote unrelated files | brief had no scope list | add May / Must-not lists |
 | Agent invented product decisions | task written as steps with no non-goals | restate outcome + non-goals; humans decide |
 | Context ran out mid-task | huge reads, no checkpoint | write `CHECKPOINT.md` before the run, not after |
+| Remote agent ignores the project rules | `AGENTS.md` is untracked — a clone only contains committed files | run `git ls-files AGENTS.md` before the handoff; commit it |
 
 ## 10. One rule
 
