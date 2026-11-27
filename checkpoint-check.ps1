@@ -9,6 +9,11 @@
 # and RESUME carries the single next step. A checkpoint without those is a
 # summary, not a handoff: the next agent cannot tell what was proved.
 #
+# Bullet rule: a bullet is any line (at any indentation) whose first non-space
+# characters are "- ", and its block includes the wrapped continuation lines
+# that follow it (blank or indented). The block must contain `evidence:` with
+# non-whitespace text after the colon; a bare `evidence:` proves nothing.
+#
 # WHAT THIS DOES NOT COVER
 #   - whether the evidence is true, fresh, or sufficient -- only that the field
 #     is present; a fabricated `evidence:` passes this check
@@ -91,11 +96,32 @@ if ($fieldLine.ContainsKey("COMPLETED")) {
   for ($i = $start; $i -lt $lines.Count; $i++) {
     if (Test-FieldLine $lines[$i]) { $end = $i; break }
   }
-  for ($i = $start; $i -lt $end; $i++) {
-    if (-not $lines[$i].StartsWith("- ")) { continue }
-    if ($lines[$i].IndexOf("evidence:", [System.StringComparison]::OrdinalIgnoreCase) -lt 0) {
-      $problems.Add("COMPLETED bullet without 'evidence:' (line " + ($i + 1) + "): " + $lines[$i])
+  $block = ""
+  $blockLine = 0
+  $blockHead = ""
+  $inBlock = $false
+  foreach ($i in ($start..($end - 1))) {
+    $line = $lines[$i]
+    $trimmed = $line.TrimStart()
+    if ($trimmed.StartsWith("- ")) {
+      if ($inBlock -and ($block -inotmatch 'evidence:\s*\S')) {
+        $problems.Add("COMPLETED bullet without 'evidence:' (line " + $blockLine + "): " + $blockHead)
+      }
+      $inBlock = $true
+      $block = $line
+      $blockLine = $i + 1
+      $blockHead = $line
+    } elseif ($inBlock -and ($line.Trim().Length -eq 0 -or $line -cmatch '^\s')) {
+      $block = $block + " " + $line
+    } elseif ($inBlock) {
+      if ($block -inotmatch 'evidence:\s*\S') {
+        $problems.Add("COMPLETED bullet without 'evidence:' (line " + $blockLine + "): " + $blockHead)
+      }
+      $inBlock = $false
     }
+  }
+  if ($inBlock -and ($block -inotmatch 'evidence:\s*\S')) {
+    $problems.Add("COMPLETED bullet without 'evidence:' (line " + $blockLine + "): " + $blockHead)
   }
 }
 

@@ -9,12 +9,16 @@ COMPLETED:
 - Added `fixtures/checkpoint/missing-evidence.md` — evidence: validator → `FAIL: COMPLETED bullet without 'evidence:' (line 7): - Wrote the failing fixtures ...`, exit 1 (fresh)
 - Probed the edges — evidence: missing file → `FAIL: checkpoint file not found`, exit 1; empty file → nine field failures, exit 1; empty `RESUME:` → named failure, exit 1; uppercase `EVIDENCE:` → PASS; evidence-less bullet outside COMPLETED → PASS (fresh)
 - Committed the validator and fixtures — evidence: `git show --stat 8e03be1` → 4 files changed, 180 insertions
+- Independent verification round (fresh agent, pwsh 7.4.6 on Linux, no trust of prior claims) — evidence: all four DoD commands rerun, same outputs and exit codes as above
+- Adversarial round found three defects in the bullet check — evidence: `fixtures/checkpoint/indented-bullet.md` printed `PASS` exit 0 before the fix (indented bullet escaped the check); `fixtures/checkpoint/empty-evidence.md` printed `PASS` exit 0 before the fix (bare `evidence:` counted as proof); `fixtures/checkpoint/continuation-evidence.md` printed `FAIL` exit 1 before the fix (evidence on a wrapped continuation line rejected)
+- Fixed the bullet rule — evidence: post-fix runs below; the fix treats any indented `- ` line as a bullet, scans the whole bullet block including continuation lines, and requires non-whitespace after `evidence:`
 
 ACTIVE: none - task complete
 
 CHANGED:
-- `checkpoint-check.ps1` - new validator (root script, no dependencies, PowerShell 5.1)
+- `checkpoint-check.ps1` - new validator (root script, no dependencies, PowerShell 5.1); bullet rule rewritten in the verification round: indented `- ` lines are bullets, bullet blocks include wrapped continuation lines, `evidence:` must have non-whitespace after the colon
 - `fixtures/checkpoint/valid.md`, `fixtures/checkpoint/missing-resume.md`, `fixtures/checkpoint/missing-evidence.md` - new fixtures
+- `fixtures/checkpoint/indented-bullet.md`, `fixtures/checkpoint/empty-evidence.md`, `fixtures/checkpoint/continuation-evidence.md` - fixtures added by the verification round, one per defect, each recorded failing before the fix
 - `CHECKPOINT.md` - this update
 
 DECISIONS:
@@ -36,5 +40,9 @@ EVIDENCE:
 - `checkpoint-check.ps1 -Path .\fixtures\checkpoint\missing-evidence.md` - fresh (run now) - `FAIL: COMPLETED bullet without 'evidence:' (line 7)`, exit 1
 - `checkpoint-check.ps1 -Path .\CHECKPOINT.template.md` - fresh (run now) - `PASS: .\CHECKPOINT.template.md`, exit 0
 - edge probes: missing file, empty file, empty RESUME, uppercase EVIDENCE, evidence-less bullet outside COMPLETED - fresh (run now) - each behaved as specified
+- `pwsh 7.4.6 checkpoint-check.ps1 -Path fixtures/checkpoint/indented-bullet.md` - fresh (run now, post-fix) - `FAIL: COMPLETED bullet without 'evidence:' (line 7)`, exit 1; pre-fix it printed `PASS`, exit 0
+- `pwsh 7.4.6 checkpoint-check.ps1 -Path fixtures/checkpoint/empty-evidence.md` - fresh (run now, post-fix) - `FAIL: COMPLETED bullet without 'evidence:' (line 6)`, exit 1; pre-fix it printed `PASS`, exit 0
+- `pwsh 7.4.6 checkpoint-check.ps1 -Path fixtures/checkpoint/continuation-evidence.md` - fresh (run now, post-fix) - `PASS`, exit 0; pre-fix it printed `FAIL ... (line 6)`, exit 1
+- environment difference - the prior round ran Windows PowerShell 5.1; this round ran pwsh 7.4.6 on Linux with identical results on all seven fixtures plus the template
 
-RESUME: none - task complete
+RESUME: none - fix committed on `mini-code/checkpoint-validator-fixes`, PR open into `handoff/checkpoint-validator`
